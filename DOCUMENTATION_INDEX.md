@@ -20,6 +20,7 @@ The README is the public front door. These guides have different jobs; use the o
 | Plan the Singularity City simulation, Digiten-scale measurements, reusable/reskinnable creator shops, adoption, and a first vertical slice | [Simulated economies and creator commerce](docs/SIMULATED_ECONOMIES_AND_CREATOR_COMMERCE.md) |
 | Inspect the first test-owned proof of one canonical shop reused across two Experience placements with different skins | [Creator shop composition proof](docs/CREATOR_SHOP_COMPOSITION_PROOF.md) and [its tests](tests/TheSingularityWorkshop.Economy.Tests/CreatorShopCompositionTests.cs) |
 | Build the creator-owned merch storefront direction, reusable catalog, independent hosting, and optional Creator Exchange discovery | [Economy #36 — Creator-owned merch shops](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36), [Shop connectors](docs/SHOP_CONNECTORS.md), and [creator shop composition proof](docs/CREATOR_SHOP_COMPOSITION_PROOF.md) |
+| Design the provider-neutral catalog contract for creator-owned physical/digital products, variants, SKUs, portability, hosting, and lifecycle authority | [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md) |
 | See what exists now versus the intended architecture | [Economy architecture](docs/ARCHITECTURE.md) |
 | Design reusable RPG weapon, magic, consumable, faction, and player-market stores | [Game store patterns](docs/GAME_STORE_PATTERNS.md) |
 | Try the shortest source-checked shop example | [README: See it in a minute](README.md#-04-see-it-in-a-minute) |
