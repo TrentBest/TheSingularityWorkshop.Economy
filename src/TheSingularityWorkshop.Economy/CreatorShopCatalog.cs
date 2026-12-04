@@ -87,7 +87,7 @@ public static class CreatorShopCatalog
 
     private static ProductDocument ToDocument(CommerceItem product) => new()
     {
-        Id = product.Id.Value.Value,
+        Id = product.Id.Value,
         SellerId = product.Seller.Value,
         Name = product.Name,
         PriceAmount = product.Price.Amount,
