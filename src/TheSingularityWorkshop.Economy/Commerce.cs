@@ -165,7 +165,7 @@ public sealed record MarketplaceOffer
     {
         id = Id;
         item = Item;
-        marketplace = marketplace;
+        marketplace = Marketplace;
         createdAt = CreatedAt;
     }
 }
