@@ -37,7 +37,7 @@ A product without variants is valid. A physical shirt with size/color choices is
 
 ## Portable catalog boundary
 
-The local vertical slice needs deterministic export/import with these properties:
+The intended portable catalog contract needs deterministic export/import with these properties. The first implemented schema currently covers only the fields listed in the implementation status below; the remaining conceptual fields are future work:
 
 1. Export includes a schema identifier and one initial schema version, shop identity, creator/owner identity, products, variants, offers, media references, and declared fulfillment metadata.
 2. IDs survive a round trip unchanged. Importing the same catalog twice is idempotent when the canonical IDs and content agree.
@@ -124,4 +124,4 @@ The next local implementation increment now adds `CreatorShopCatalog`:
 
 This first schema deliberately serializes only data represented by the current domain model: shop metadata, products, current `CommerceItem.Price`, product kind, external/MicroBundle references, and variants/options. Offers, media collections, availability observations, fulfillment declarations, and durable conflict-safe storage are not yet implemented. Unknown optional JSON properties are ignored by the current reader; no forward-compatibility guarantee is made for unknown required semantics.
 
-Latest source increment: catalog implementation and focused tests are on `development`; the workflow checks for this increment are pending. Pages deployment remains manually gated. Sith Policy remains blocked by the extra branch described in the repository's agent instructions.
+Latest verified source increment: `c80225dbaa5fa5ec5f4bf110c25470b7cb583ee5`. The focused catalog tests cover deterministic ordering, identity round trips, same-content idempotency, shop identity/content conflicts, unsupported schemas, seller/owner mismatch, and malformed documents. .NET Tests run [47288273459](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273459) passed all 208 tests and both package-documentation checks. Pages build [47288274279](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288274279) passed; its deployment job was skipped. Sith Policy run [47288273710](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273710) remains blocked by the extra `feature/production-capability` branch. Pages deployment remains manually gated.
