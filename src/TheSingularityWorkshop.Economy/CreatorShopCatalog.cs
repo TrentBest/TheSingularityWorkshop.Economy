@@ -53,6 +53,8 @@ public static class CreatorShopCatalog
         var document = JsonSerializer.Deserialize<CatalogDocument>(json, JsonOptions)
             ?? throw new JsonException("The creator shop catalog document is empty.");
 
+        if (string.IsNullOrWhiteSpace(document.Schema))
+            throw new JsonException("The creator shop catalog is missing its schema identifier.");
         if (!string.Equals(document.Schema, SchemaId, StringComparison.Ordinal))
             throw new NotSupportedException("The creator shop catalog schema identifier is not supported.");
         if (document.SchemaVersion != CurrentSchemaVersion)
