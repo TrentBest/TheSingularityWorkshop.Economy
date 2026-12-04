@@ -100,3 +100,17 @@ No live checkout, payment processing, payout, tax calculation/remittance, shippi
 - [Shop connector contract](SHOP_CONNECTORS.md)
 - [Current composition proof and its limitations](CREATOR_SHOP_COMPOSITION_PROOF.md)
 - [Implementation workstream and acceptance tracking](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36)
+
+
+## Implementation status
+
+The first domain increment is now present on `development`:
+
+- `CommerceProductKind` distinguishes physical, digital, service, and bundle products. `Unspecified` remains available for compatibility with existing items whose kind has not been classified.
+- `CommerceVariant` provides a stable variant identity, parent product identity, optional seller SKU, and immutable option values.
+- `CommerceItem` snapshots variants and validates product ownership, duplicate variant IDs, duplicate seller SKUs, and malformed option sets.
+- Focused tests cover the new contracts and legacy construction behavior.
+
+This does **not** yet implement the complete portable catalog contract. In particular, deterministic export/import, schema compatibility, conflict-safe persistence, editable creator tooling, offer/availability separation, and storefront rendering remain open work. The existing `CommerceItem.Price` is retained for compatibility; moving pricing into contextual offers requires a separately designed additive migration rather than silently changing existing semantics.
+
+Latest verified source increment: `ae562ccfb9222f66b3ae6952a08eed676b2e45bd`. .NET Tests #475 and Pages build #377 passed; the Pages deployment job was skipped. Sith Policy remains blocked by the extra branch described in the repository's agent instructions.
