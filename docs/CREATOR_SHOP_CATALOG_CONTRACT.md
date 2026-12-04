@@ -113,4 +113,15 @@ The first domain increment is now present on `development`:
 
 This does **not** yet implement the complete portable catalog contract. In particular, deterministic export/import, schema compatibility, conflict-safe persistence, editable creator tooling, offer/availability separation, and storefront rendering remain open work. The existing `CommerceItem.Price` is retained for compatibility; moving pricing into contextual offers requires a separately designed additive migration rather than silently changing existing semantics.
 
-Latest verified source increment: `ae562ccfb9222f66b3ae6952a08eed676b2e45bd`. .NET Tests #475 and Pages build #377 passed; the Pages deployment job was skipped. Sith Policy remains blocked by the extra branch described in the repository's agent instructions.
+The next local implementation increment now adds `CreatorShopCatalog`:
+
+- A versioned schema identifier and initial schema version are explicit in every export.
+- Export ordering is deterministic across products, variants, and variant option keys.
+- Shop, owner, product, and variant IDs round-trip unchanged.
+- Import reconstructs the current shop/product/variant domain model without performing persistence, publication, checkout, stock reservation, payment, or fulfillment.
+- Re-importing identical canonical content into the same shop returns the existing shop unchanged. Different content under the same shop ID, or a different shop ID, is rejected rather than overwritten.
+- Unknown schema identifiers and unsupported schema versions fail closed.
+
+This first schema deliberately serializes only data represented by the current domain model: shop metadata, products, current `CommerceItem.Price`, product kind, external/MicroBundle references, and variants/options. Offers, media collections, availability observations, fulfillment declarations, and durable conflict-safe storage are not yet implemented. Unknown optional JSON properties are ignored by the current reader; no forward-compatibility guarantee is made for unknown required semantics.
+
+Latest source increment: catalog implementation and focused tests are on `development`; the workflow checks for this increment are pending. Pages deployment remains manually gated. Sith Policy remains blocked by the extra branch described in the repository's agent instructions.
