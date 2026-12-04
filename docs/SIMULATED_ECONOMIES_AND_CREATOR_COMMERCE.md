@@ -147,3 +147,31 @@ This slice demonstrates the adoption story and tests the right seams. Expand onl
 - [Economy architecture](ARCHITECTURE.md) — current contracts and future boundaries.
 - [What is Economy?](WHAT_IS_ECONOMY.md) — plain-language conceptual model.
 - [WebPage Experience catalog](https://github.com/TrentBest/WebPage/blob/work/digiten-world-slice/docs/EXPERIENCE_CATALOG.md) — current composition direction on a review branch.
+
+
+## Creator-owned merch storefronts
+
+A creator shop should be able to sell physical merchandise as well as digital creations and services. Think shirts, prints, stickers, books, signed editions, commissioned work, downloadable assets, music, and bundles. This is a creator-operated storefront capability—not a requirement to join one centrally hosted marketplace.
+
+The creator should be able to:
+
+1. Create one canonical shop and catalog, with stable shop and product identities.
+2. Describe physical products with variants/options (such as size, color, edition), seller-defined SKU identity, media, price, and availability observations. Variants are purchasable configurations, not new creator/shop identities.
+3. Choose a fulfillment model per offer: creator-fulfilled, print-on-demand, external merchant/fulfillment provider, digital delivery, or inquiry/service workflow. The chosen provider's actual capabilities must be declared rather than inferred from a product URL.
+4. Host the shop on creator-operated infrastructure, use a selected third-party shop provider, or present the same canonical catalog through more than one compatible host.
+5. Reuse the catalog in different Experience skins and optionally publish a discoverable pointer through Creator Exchange. Discovery must not transfer ownership of the shop or make CreatorNetwork a mandatory host.
+6. Export the catalog and stable identities so the creator can move hosts without rebuilding their products from scratch.
+
+Keep the lifecycle explicit. A catalog item or offer is not an order; an order request is not a payment; provider acceptance is not settlement; stock observation is not reservation; and a tracking URL is not proof of delivery. Order, payment, inventory reservation, fulfillment, shipment, cancellation, refund, and dispute are separate facts with their own evidence and authority. Provider webhooks and retries require signature verification, idempotency, and reconciliation before an outcome is treated as authoritative.
+
+The domain boundary remains intentionally small:
+
+- Economy supplies provider-neutral shop/product/offer identity and economic intent vocabulary. It does not become a database, web server, universal cart, payment processor, shipping engine, or fulfillment operator.
+- The creator's host owns durable catalog storage, storefront presentation, access policy, and the creator's operational choices.
+- Provider adapters declare catalog, checkout, order, stock, fulfillment, refund, and payout capabilities independently. A provider that lacks a capability cannot silently satisfy it.
+- CreatorNetwork is an optional publication/discovery layer for creator-selected origins, rights/provenance declarations, audience policy, and revocation/takedown—not the source of truth for provider orders or creator inventory.
+- Experiences, WebPage, and AnyApp decide how a shop is presented and hosted; a visual skin never creates a second canonical shop.
+
+The first useful proof is deliberately not live checkout. It is a local creator-owned host that can create/edit a catalog, export/import it with stable IDs, and render the same shop in two different Experience presentations. A second proof can adapt one selected provider's catalog and declared fulfillment capabilities. Live payment, payout, tax, shipping-label purchase, or refund execution requires a separately selected provider, explicit owner authorization, secure credentials, operational controls, and qualified legal/tax review. No such execution is implied by the domain model.
+
+The tracked implementation sequence and acceptance criteria live in [Economy #36 — Creator-owned merch shops](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36).
