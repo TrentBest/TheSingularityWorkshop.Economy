@@ -157,6 +157,7 @@ public static class CreatorShopCatalog
 
     private sealed class CatalogDocument
     {
+        public CatalogDocument() { }
         public string? Schema { get; set; }
         public int SchemaVersion { get; set; }
         public ShopDocument? Shop { get; set; }
@@ -164,6 +165,7 @@ public static class CreatorShopCatalog
 
     private sealed class ShopDocument
     {
+        public ShopDocument() { }
         public Guid Id { get; set; }
         public Guid OwnerId { get; set; }
         public string? Name { get; set; }
@@ -172,6 +174,7 @@ public static class CreatorShopCatalog
 
     private sealed class ProductDocument
     {
+        public ProductDocument() { }
         public Guid Id { get; set; }
         public Guid SellerId { get; set; }
         public string? Name { get; set; }
@@ -185,6 +188,7 @@ public static class CreatorShopCatalog
 
     private sealed class VariantDocument
     {
+        public VariantDocument() { }
         public Guid Id { get; set; }
         public string? SellerSku { get; set; }
         public List<OptionDocument>? Options { get; set; }
@@ -192,6 +196,7 @@ public static class CreatorShopCatalog
 
     private sealed class OptionDocument
     {
+        public OptionDocument() { }
         public string? Name { get; set; }
         public string? Value { get; set; }
     }
