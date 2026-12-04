@@ -111,7 +111,7 @@ The first domain increment is now present on `development`:
 - `CommerceItem` snapshots variants and validates product ownership, duplicate variant IDs, duplicate seller SKUs, and malformed option sets.
 - Focused tests cover the new contracts and legacy construction behavior.
 
-This does **not** yet implement the complete portable catalog contract. In particular, deterministic export/import, schema compatibility, conflict-safe persistence, editable creator tooling, offer/availability separation, and storefront rendering remain open work. The existing `CommerceItem.Price` is retained for compatibility; moving pricing into contextual offers requires a separately designed additive migration rather than silently changing existing semantics.
+This does **not** yet implement the complete portable catalog contract. In particular, deterministic export/import, schema compatibility, conflict-safe persistence, offer/availability separation, and storefront rendering remain open work. A first immutable creator editing API is now implemented; it returns new snapshots rather than mutating a catalog in place. The existing `CommerceItem.Price` is retained for compatibility; moving pricing into contextual offers requires a separately designed additive migration rather than silently changing existing semantics.
 
 The next local implementation increment now adds `CreatorShopCatalog`:
 
@@ -125,3 +125,16 @@ The next local implementation increment now adds `CreatorShopCatalog`:
 This first schema deliberately serializes only data represented by the current domain model: shop metadata, products, current `CommerceItem.Price`, product kind, external/MicroBundle references, and variants/options. Offers, media collections, availability observations, fulfillment declarations, and durable conflict-safe storage are not yet implemented. Unknown optional JSON properties are ignored by the current reader; no forward-compatibility guarantee is made for unknown required semantics.
 
 Latest verified source increment: `c80225dbaa5fa5ec5f4bf110c25470b7cb583ee5`. The focused catalog tests cover deterministic ordering, identity round trips, same-content idempotency, shop identity/content conflicts, unsupported schemas, seller/owner mismatch, and malformed documents. .NET Tests run [47288273459](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273459) passed all 208 tests and both package-documentation checks. Pages build [47288274279](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288274279) passed; its deployment job was skipped. Sith Policy run [47288273710](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273710) remains blocked by the extra `feature/production-capability` branch. Pages deployment remains manually gated.
+
+
+### Immutable creator editing API
+
+The next increment adds [CreatorShopCatalogEditor](../src/TheSingularityWorkshop.Economy/CreatorShopCatalogEditor.cs) with explicit snapshot operations:
+
+- Add a product only when its stable product ID is not already present.
+- Replace a product only when that same stable ID already exists; replacement cannot silently become an add or identity change.
+- Remove a product by stable ID; an unknown ID is reported rather than treated as a successful no-op.
+- Rename a shop while preserving its shop ID, owner, and product identities.
+- Every operation returns a new validated `EconomyShop` snapshot. The prior snapshot and its product collection remain unchanged.
+
+The editor has no persistence, concurrency control, storefront renderer, publication, checkout, inventory, payment, or fulfillment behavior. It is a domain editing primitive, not a complete creator application. Tests cover add/replace/remove/rename, stable identity, validation failures, snapshot immutability, and export/import after an edit.
