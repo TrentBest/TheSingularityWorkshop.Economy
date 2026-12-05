@@ -127,17 +127,26 @@ public sealed class SimulationPurchaseBook
                 operationId, itemId, buyerAccountId, listing.SellerAccountId,
                 quantity, listing.UnitPrice, total, occurredAt);
 
+            // A purchase operation owns its ledger operation ID. Reject IDs already consumed
+            // elsewhere, and also detect a concurrent external collision at the Post boundary.
+            if (_ledger.GetReceipt(operationId) is not null)
+                throw new InvalidOperationException(
+                    $"Purchase operation identifier {operationId} is already present in the simulation ledger.");
+
             // Allocate the local operation/history records before the ledger commit. If ledger
             // validation rejects the posting, remove these staged records and leave stock untouched.
             _operations.Add(operationId, (fingerprint, receipt));
             try
             {
                 _history.Add(receipt);
-                _ledger.Post(operationId, new[]
+                var ledgerReceipt = _ledger.Post(operationId, new[]
                 {
                     new SimulationLedgerPosting(buyerAccountId, total.CurrencyId, -total.Value),
                     new SimulationLedgerPosting(listing.SellerAccountId, total.CurrencyId, total.Value)
                 }, occurredAt);
+                if (ledgerReceipt.IsReplay)
+                    throw new InvalidOperationException(
+                        "The purchase operation identifier was concurrently consumed by another ledger operation.");
             }
             catch
             {
