@@ -55,6 +55,8 @@ public sealed class SimulationPurchaseBook
         if (openingQuantity < 0)
             throw new ArgumentOutOfRangeException(nameof(openingQuantity));
 
+        _ledger.ValidateAccountOwner(sellerAccountId, item.Seller);
+
         lock (_sync)
         {
             if (_listings.ContainsKey(item.Id))
