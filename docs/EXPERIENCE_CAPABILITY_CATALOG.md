@@ -73,7 +73,7 @@ The shared economic foundation should make different operations understandable a
 
 Examples of named operations include:
 
-- **Production:** consume materials and capacity; create a declared output quantity; record waste, yield, and provenance.
+- **Production:** consume materials and capacity; credit declared yield and recoverable by-products; record non-recoverable waste/loss and provenance without making that loss available as stock.
 - **Project finance:** define funding sources, budget baselines, spending authority, commitments, incurred costs, invoices, forecasts, and closeout without treating every record as a cash movement.
 - **Training:** consume currency, materials, time, or capacity; advance a unit's declared training state.
 - **Purchase:** quote, reserve availability, accept an order, post value movement, and record fulfillment separately.
