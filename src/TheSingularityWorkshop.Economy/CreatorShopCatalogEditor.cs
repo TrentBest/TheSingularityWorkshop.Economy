@@ -66,6 +66,97 @@ public static class CreatorShopCatalogEditor
     public static EconomyShop SetCatalogState(EconomyShop shop, CommerceItemId productId, CommerceCatalogEntryState state) =>
         UpdateProduct(shop, productId, product => Copy(product, catalogState: state));
 
+    /// <summary>Adds a variant while preserving all existing variant identities.</summary>
+    public static EconomyShop AddVariant(EconomyShop shop, CommerceItemId productId, CommerceVariant variant)
+    {
+        ArgumentNullException.ThrowIfNull(variant);
+        return UpdateProduct(shop, productId, product =>
+        {
+            if (variant.ProductId != productId)
+                throw new ArgumentException("A variant must belong to the target product.", nameof(variant));
+            if (product.Variants.Any(existing => existing.Id == variant.Id))
+                throw new InvalidOperationException($"Variant '{variant.Id}' already exists on product '{productId.Value}'.");
+            return Copy(product, variants: product.Variants.Append(variant).ToArray(), replaceVariants: true);
+        });
+    }
+
+    /// <summary>Replaces a variant while retaining its stable identity and parent product.</summary>
+    public static EconomyShop ReplaceVariant(
+        EconomyShop shop,
+        CommerceItemId productId,
+        Guid variantId,
+        CommerceVariant replacement)
+    {
+        ArgumentNullException.ThrowIfNull(replacement);
+        if (variantId == Guid.Empty)
+            throw new ArgumentException("A variant identifier is required.", nameof(variantId));
+        if (replacement.Id != variantId)
+            throw new ArgumentException("A replacement must retain the variant's stable identifier.", nameof(replacement));
+        if (replacement.ProductId != productId)
+            throw new ArgumentException("A variant must belong to the target product.", nameof(replacement));
+
+        return UpdateProduct(shop, productId, product =>
+        {
+            var variants = product.Variants.ToArray();
+            var index = Array.FindIndex(variants, existing => existing.Id == variantId);
+            if (index < 0)
+                throw new KeyNotFoundException($"Variant '{variantId}' does not exist on product '{productId.Value}'.");
+            variants[index] = replacement;
+            return Copy(product, variants: variants, replaceVariants: true);
+        });
+    }
+
+    /// <summary>Removes a variant by its stable identity.</summary>
+    public static EconomyShop RemoveVariant(EconomyShop shop, CommerceItemId productId, Guid variantId)
+    {
+        if (variantId == Guid.Empty)
+            throw new ArgumentException("A variant identifier is required.", nameof(variantId));
+        return UpdateProduct(shop, productId, product =>
+        {
+            var variants = product.Variants.Where(variant => variant.Id != variantId).ToArray();
+            if (variants.Length == product.Variants.Count)
+                throw new KeyNotFoundException($"Variant '{variantId}' does not exist on product '{productId.Value}'.");
+            return Copy(product, variants: variants, replaceVariants: true);
+        });
+    }
+
+    /// <summary>Sets or clears a variant's seller SKU without changing its identity or options.</summary>
+    public static EconomyShop SetVariantSku(
+        EconomyShop shop,
+        CommerceItemId productId,
+        Guid variantId,
+        string? sellerSku) =>
+        UpdateVariant(shop, productId, variantId, variant =>
+            new CommerceVariant(variant.Id, variant.ProductId, sellerSku, variant.Options));
+
+    /// <summary>Replaces a variant's option values while preserving its identity and seller SKU.</summary>
+    public static EconomyShop SetVariantOptions(
+        EconomyShop shop,
+        CommerceItemId productId,
+        Guid variantId,
+        IReadOnlyDictionary<string, string>? options) =>
+        UpdateVariant(shop, productId, variantId, variant =>
+            new CommerceVariant(variant.Id, variant.ProductId, variant.SellerSku, options));
+
+    private static EconomyShop UpdateVariant(
+        EconomyShop shop,
+        CommerceItemId productId,
+        Guid variantId,
+        Func<CommerceVariant, CommerceVariant> update)
+    {
+        if (variantId == Guid.Empty)
+            throw new ArgumentException("A variant identifier is required.", nameof(variantId));
+        return UpdateProduct(shop, productId, product =>
+        {
+            var variants = product.Variants.ToArray();
+            var index = Array.FindIndex(variants, variant => variant.Id == variantId);
+            if (index < 0)
+                throw new KeyNotFoundException($"Variant '{variantId}' does not exist on product '{productId.Value}'.");
+            variants[index] = update(variants[index]);
+            return Copy(product, variants: variants, replaceVariants: true);
+        });
+    }
+
     /// <summary>Removes an existing product by stable identity.</summary>
     public static EconomyShop RemoveProduct(EconomyShop shop, CommerceItemId productId)
     {
@@ -125,10 +216,12 @@ public static class CreatorShopCatalogEditor
         IReadOnlyList<string>? tags = null,
         IReadOnlyList<CommerceMediaReference>? media = null,
         CommerceCatalogEntryState? catalogState = null,
+        IReadOnlyList<CommerceVariant>? variants = null,
         bool replaceDescription = false,
         bool replaceCategory = false,
         bool replaceTags = false,
-        bool replaceMedia = false) =>
+        bool replaceMedia = false,
+        bool replaceVariants = false) =>
         new(
             product.Id,
             product.Seller,
@@ -137,7 +230,7 @@ public static class CreatorShopCatalogEditor
             product.ExternalReference,
             product.MicroBundleReference,
             product.Kind,
-            product.Variants,
+            replaceVariants ? variants : product.Variants,
             replaceDescription ? description : product.Description,
             replaceCategory ? category : product.Category,
             replaceTags ? tags : product.Tags,
