@@ -52,6 +52,7 @@ public sealed class ProductionRecipe
     private readonly IReadOnlyList<ProductionResourceQuantity> _capacity;
     private readonly IReadOnlyList<ProductionResourceQuantity> _outputs;
     private readonly IReadOnlyList<ProductionResourceQuantity> _waste;
+    private readonly IReadOnlyList<ProductionResourceQuantity> _byproducts;
 
     public ProductionRecipe(
         string id,
@@ -59,7 +60,8 @@ public sealed class ProductionRecipe
         IEnumerable<ProductionResourceQuantity> inputs,
         IEnumerable<ProductionResourceQuantity> capacity,
         IEnumerable<ProductionResourceQuantity> outputs,
-        IEnumerable<ProductionResourceQuantity>? waste = null)
+        IEnumerable<ProductionResourceQuantity>? waste = null,
+        IEnumerable<ProductionResourceQuantity>? byproducts = null)
     {
         if (string.IsNullOrWhiteSpace(id))
             throw new ArgumentException("A production recipe identifier is required.", nameof(id));
@@ -70,6 +72,7 @@ public sealed class ProductionRecipe
         var capacitySnapshot = Snapshot(capacity, nameof(capacity));
         var outputSnapshot = Snapshot(outputs, nameof(outputs));
         var wasteSnapshot = Snapshot(waste ?? Array.Empty<ProductionResourceQuantity>(), nameof(waste));
+        var byproductSnapshot = Snapshot(byproducts ?? Array.Empty<ProductionResourceQuantity>(), nameof(byproducts));
 
         if (inputSnapshot.Length == 0)
             throw new ArgumentException("A production recipe must consume at least one input resource.", nameof(inputs));
@@ -82,6 +85,7 @@ public sealed class ProductionRecipe
         _capacity = Array.AsReadOnly(capacitySnapshot);
         _outputs = Array.AsReadOnly(outputSnapshot);
         _waste = Array.AsReadOnly(wasteSnapshot);
+        _byproducts = Array.AsReadOnly(byproductSnapshot);
         Fingerprint = BuildFingerprint();
     }
 
@@ -91,6 +95,7 @@ public sealed class ProductionRecipe
     public IReadOnlyList<ProductionResourceQuantity> Capacity => _capacity;
     public IReadOnlyList<ProductionResourceQuantity> Outputs => _outputs;
     public IReadOnlyList<ProductionResourceQuantity> Waste => _waste;
+    public IReadOnlyList<ProductionResourceQuantity> Byproducts => _byproducts;
 
     internal string Fingerprint { get; }
 
@@ -118,7 +123,7 @@ public sealed class ProductionRecipe
                     return $"{resource.Length}:{resource}{quantity.Length}:{quantity}";
                 }));
 
-        return $"{Id.Length}:{Id}{Version.Length}:{Version}I{Format(_inputs)}C{Format(_capacity)}O{Format(_outputs)}W{Format(_waste)}";
+        return $"{Id.Length}:{Id}{Version.Length}:{Version}I{Format(_inputs)}C{Format(_capacity)}O{Format(_outputs)}W{Format(_waste)}B{Format(_byproducts)}";
     }
 }
 
@@ -128,7 +133,8 @@ public enum ProductionProvenanceKind
     Input,
     Capacity,
     Yield,
-    Waste
+    Waste,
+    Byproduct
 }
 
 /// <summary>Traceable resource quantity consumed or produced by one production operation.</summary>
@@ -153,6 +159,7 @@ public sealed class ProductionRunReceipt
         IEnumerable<ProductionResourceQuantity> capacity,
         IEnumerable<ProductionResourceQuantity> yield,
         IEnumerable<ProductionResourceQuantity> waste,
+        IEnumerable<ProductionResourceQuantity> byproducts,
         IEnumerable<ProductionProvenance> provenance,
         bool isReplay = false)
     {
@@ -165,6 +172,7 @@ public sealed class ProductionRunReceipt
         Capacity = Array.AsReadOnly(capacity.ToArray());
         Yield = Array.AsReadOnly(yield.ToArray());
         Waste = Array.AsReadOnly(waste.ToArray());
+        Byproducts = Array.AsReadOnly(byproducts.ToArray());
         Provenance = Array.AsReadOnly(provenance.ToArray());
         IsReplay = isReplay;
     }
@@ -178,12 +186,13 @@ public sealed class ProductionRunReceipt
     public IReadOnlyList<ProductionResourceQuantity> Capacity { get; }
     public IReadOnlyList<ProductionResourceQuantity> Yield { get; }
     public IReadOnlyList<ProductionResourceQuantity> Waste { get; }
+    public IReadOnlyList<ProductionResourceQuantity> Byproducts { get; }
     public IReadOnlyList<ProductionProvenance> Provenance { get; }
     public bool IsReplay { get; }
 
     internal ProductionRunReceipt AsReplay() =>
         new(OperationId, RecipeId, RecipeVersion, Batches, OccurredAt,
-            Inputs, Capacity, Yield, Waste, Provenance, isReplay: true);
+            Inputs, Capacity, Yield, Waste, Byproducts, Provenance, isReplay: true);
 }
 
 /// <summary>
@@ -264,6 +273,7 @@ public sealed class ProductionInventory
             var capacity = Scale(recipe.Capacity, batches);
             var yield = Scale(recipe.Outputs, batches);
             var waste = Scale(recipe.Waste, batches);
+            var byproducts = Scale(recipe.Byproducts, batches);
 
             // Inputs and capacity must exist before the run begins; outputs cannot bootstrap their own inputs.
             var consumed = new Dictionary<ProductionResourceId, decimal>();
@@ -294,7 +304,7 @@ public sealed class ProductionInventory
             AddDelta(deltas, inputs, -1m);
             AddDelta(deltas, capacity, -1m);
             AddDelta(deltas, yield, 1m);
-            AddDelta(deltas, waste, 1m);
+            AddDelta(deltas, byproducts, 1m);
 
             var nextBalances = new Dictionary<ProductionResourceId, decimal>();
             foreach (var delta in deltas)
@@ -312,10 +322,11 @@ public sealed class ProductionInventory
             AddProvenance(provenance, operationId, recipe, capacity, ProductionProvenanceKind.Capacity);
             AddProvenance(provenance, operationId, recipe, yield, ProductionProvenanceKind.Yield);
             AddProvenance(provenance, operationId, recipe, waste, ProductionProvenanceKind.Waste);
+            AddProvenance(provenance, operationId, recipe, byproducts, ProductionProvenanceKind.Byproduct);
 
             var receipt = new ProductionRunReceipt(
                 operationId, recipe.Id, recipe.Version, batches, occurredAt,
-                inputs, capacity, yield, waste, provenance);
+                inputs, capacity, yield, waste, byproducts, provenance);
 
             // No inventory or operation state changes until every scaled quantity and balance validates.
             foreach (var balance in nextBalances)
