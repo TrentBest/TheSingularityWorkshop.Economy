@@ -167,7 +167,7 @@ public sealed class ProductionTests
         var receipts = await Task.WhenAll(Enumerable.Range(0, 16).Select(_ =>
             Task.Run(() => inventory.Execute(operationId, recipe, 1, DateTimeOffset.UnixEpoch))));
 
-        Assert.Single(receipts.Where(receipt => !receipt.IsReplay));
+        Assert.Single(receipts, receipt => !receipt.IsReplay);
         Assert.Equal(15, receipts.Count(receipt => receipt.IsReplay));
         Assert.Equal(1m, inventory.GetBalance(Sword));
         Assert.Single(inventory.History);
