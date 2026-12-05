@@ -15,6 +15,43 @@ public enum CommerceProductKind
     Bundle = 4
 }
 
+/// <summary>
+/// Describes the creator's intended catalog state. Active means eligible for inclusion in a
+/// creator-selected presentation; it does not mean publicly hosted, published, in stock, or purchasable.
+/// </summary>
+public enum CommerceCatalogEntryState
+{
+    Unspecified = 0,
+    Draft = 1,
+    Active = 2,
+    Archived = 3
+}
+
+/// <summary>A stable pointer to creator-supplied media; the referenced bytes are not stored here.</summary>
+public sealed record CommerceMediaReference
+{
+    public CommerceMediaReference(Guid id, Uri uri, string? mediaType = null, string? altText = null)
+    {
+        if (id == Guid.Empty)
+            throw new ArgumentException("A media reference identifier is required.", nameof(id));
+        ArgumentNullException.ThrowIfNull(uri);
+        if (mediaType is not null && string.IsNullOrWhiteSpace(mediaType))
+            throw new ArgumentException("A media type must be non-empty when supplied.", nameof(mediaType));
+        if (altText is not null && string.IsNullOrWhiteSpace(altText))
+            throw new ArgumentException("Alternative text must be non-empty when supplied.", nameof(altText));
+
+        Id = id;
+        Uri = uri;
+        MediaType = mediaType?.Trim();
+        AltText = altText?.Trim();
+    }
+
+    public Guid Id { get; }
+    public Uri Uri { get; }
+    public string? MediaType { get; }
+    public string? AltText { get; }
+}
+
 /// <summary>A creator-defined configuration of a product, with identity independent of its seller SKU.</summary>
 public sealed record CommerceVariant
 {
@@ -69,7 +106,12 @@ public sealed record CommerceItem
         Uri? externalReference = null,
         string? microBundleReference = null,
         CommerceProductKind kind = CommerceProductKind.Unspecified,
-        IReadOnlyList<CommerceVariant>? variants = null)
+        IReadOnlyList<CommerceVariant>? variants = null,
+        string? description = null,
+        string? category = null,
+        IReadOnlyList<string>? tags = null,
+        IReadOnlyList<CommerceMediaReference>? media = null,
+        CommerceCatalogEntryState catalogState = CommerceCatalogEntryState.Unspecified)
     {
         if (id.Value == Guid.Empty)
             throw new ArgumentException("A commerce item identifier is required.", nameof(id));
@@ -80,8 +122,14 @@ public sealed record CommerceItem
             throw new ArgumentException("A commerce item requires a valid non-negative price.", nameof(price));
         if (microBundleReference is not null && string.IsNullOrWhiteSpace(microBundleReference))
             throw new ArgumentException("A MicroBundle reference must be non-empty when supplied.", nameof(microBundleReference));
+        if (description is not null && string.IsNullOrWhiteSpace(description))
+            throw new ArgumentException("A product description must be non-empty when supplied.", nameof(description));
+        if (category is not null && string.IsNullOrWhiteSpace(category))
+            throw new ArgumentException("A product category must be non-empty when supplied.", nameof(category));
         if (!Enum.IsDefined(kind))
             throw new ArgumentOutOfRangeException(nameof(kind), "The commerce product kind is not supported.");
+        if (!Enum.IsDefined(catalogState))
+            throw new ArgumentOutOfRangeException(nameof(catalogState), "The catalog entry state is not supported.");
 
         var variantSnapshot = variants?.ToArray() ?? Array.Empty<CommerceVariant>();
         if (variantSnapshot.Any(variant => variant is null))
@@ -95,6 +143,20 @@ public sealed record CommerceItem
         if (skus.Distinct(StringComparer.OrdinalIgnoreCase).Count() != skus.Count())
             throw new ArgumentException("Seller SKUs must be unique within a product.", nameof(variants));
 
+        var tagSnapshot = tags?.Select(tag =>
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(tag);
+            return tag.Trim();
+        }).ToArray() ?? Array.Empty<string>();
+        if (tagSnapshot.Distinct(StringComparer.OrdinalIgnoreCase).Count() != tagSnapshot.Length)
+            throw new ArgumentException("Product tags must be unique regardless of casing.", nameof(tags));
+
+        var mediaSnapshot = media?.ToArray() ?? Array.Empty<CommerceMediaReference>();
+        if (mediaSnapshot.Any(reference => reference is null))
+            throw new ArgumentException("A product cannot contain null media references.", nameof(media));
+        if (mediaSnapshot.Select(reference => reference.Id).Distinct().Count() != mediaSnapshot.Length)
+            throw new ArgumentException("Media reference identifiers must be unique within a product.", nameof(media));
+
         Id = id;
         Seller = seller;
         Name = name.Trim();
@@ -103,6 +165,11 @@ public sealed record CommerceItem
         MicroBundleReference = microBundleReference?.Trim();
         Kind = kind;
         Variants = Array.AsReadOnly(variantSnapshot);
+        Description = description?.Trim();
+        Category = category?.Trim();
+        Tags = Array.AsReadOnly(tagSnapshot);
+        Media = Array.AsReadOnly(mediaSnapshot);
+        CatalogState = catalogState;
     }
 
     public CommerceItemId Id { get; }
@@ -113,6 +180,11 @@ public sealed record CommerceItem
     public string? MicroBundleReference { get; }
     public CommerceProductKind Kind { get; }
     public IReadOnlyList<CommerceVariant> Variants { get; }
+    public string? Description { get; }
+    public string? Category { get; }
+    public IReadOnlyList<string> Tags { get; }
+    public IReadOnlyList<CommerceMediaReference> Media { get; }
+    public CommerceCatalogEntryState CatalogState { get; }
 
     public void Deconstruct(
         out CommerceItemId id,
