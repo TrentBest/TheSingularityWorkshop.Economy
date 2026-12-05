@@ -6,6 +6,54 @@
 
 **Status: direction and proof plan for the exploratory Economy alpha.** This document clarifies the intended product path. It does not claim that the full city simulation, creator storefront builder, reskinning pipeline, scale test, or real-money integration is already implemented.
 
+
+## How to read this book
+
+- **Player path:** follow the Digiten's day: work, earn a fictional wage, choose a need, travel to a shop, inspect an offer, and complete or fail a purchase. Focus on visible choices and consequences; no knowledge of ledger internals is required.
+- **Game Master / Workshop path:** inspect actor and account identity, currency definition, offer and seller ownership, stock observations, operation IDs, ledger postings, replay behavior, and the evidence behind each state change. Use the source and tests linked below when authoring a scenario.
+- **Builder / developer path:** start with the domain ownership map, then the implemented transaction boundary and its limits. Do not infer a hosted storefront, durable inventory, or provider checkout from the simulation API.
+
+## Behavior ownership and adapter status
+
+Economy is authoritative for simulated currency/account identities, ledger postings, purchase receipts, seller-account ownership validation, and the process-local stock mutation coordinated by `SimulationPurchaseBook`. The Experience or world host owns citizen identity, needs, policy, inventory meaning outside the purchase listing, authorization, trip intent, and presentation. City owns civic places and resident context; transportation and Physics own route and physical movement; FSM_Execution owns workflow lifecycle. CreatorNetwork discovery is optional and does not own a shop's canonical identity.
+
+| View | Status | What is actually supported |
+|---|---|---|
+| Authoritative economic behavior | **Implemented, process-local** | `SimulationLedger` and `SimulationPurchaseBook` enforce typed fictional-currency postings, seller ownership, stock checks, operation identity, and exact replay for a single-item purchase |
+| Digital adapter | **Implemented narrowly** | .NET callers can execute the purchase against current ledger/listing state; tests exercise success, insufficient funds, unavailable stock, overflow, precision rejection, replay, and conflicting operation IDs |
+| Tabletop adapter | **Not yet calibrated** | No dice procedure or calibrated paper adapter is claimed. A GM may manually inspect the same declared inputs and arithmetic as a teaching aid, but that is not a separately validated rules adapter |
+| Compiled SURPS behavior package | **Planned** | No shared compiled behavior artifact, provider-binding cache, or SURPS runtime integration is claimed |
+| Hosted creator storefront / external checkout | **Not implemented** | Hosting, carts, durable orders, payment, fulfillment, shipping, refunds, and provider execution remain outside this slice |
+
+The digital implementation is not a second economic truth: it is the current executable form of the purchase invariant. A future tabletop procedure must be derived from that same behavior during Workshop calibration, with its assumptions and validation evidence recorded. Never turn a die roll into authority for a balance or stock mutation.
+
+## Worked mechanic: one simulated shop purchase
+
+This example is grounded in `SimulationPurchaseBookTests`; it is a narrow executable transaction, not a complete Digiten day or storefront.
+
+**Before:** a buyer account has 100 units of one typed fictional currency. A seller account belongs to the same `EconomyEntityId` named as the item's seller. The listing offers one item at 12 units each and has 5 units of process-local stock.
+
+**Intent:** the Experience asks to buy quantity 2 and supplies a unique operation ID. The Experience does not debit a balance or remove stock itself.
+
+**Evaluation and commit:** Economy revalidates the listing, seller ownership, buyer/seller distinction, quantity, stock, currency precision, and operation identity. It calculates a total of 24 and posts a balanced buyer debit / seller credit to the simulation ledger. Only after the ledger accepts the posting does the purchase book reduce its private stock count and retain the receipt.
+
+**Successful outcome:**
+
+| Evidence | Before | After |
+|---|---:|---:|
+| Buyer balance | 100 | 76 |
+| Seller balance | 0 | 24 |
+| Listing stock | 5 | 3 |
+| Purchase history | 0 receipts | 1 receipt |
+
+An exact retry with the same operation ID and request returns the original outcome marked as a replay; it does not debit, credit, decrement stock, or append another receipt. Reusing that ID for a different request is rejected.
+
+**Rejected outcome:** if the buyer has only 10 units, the 12-unit purchase fails. Buyer and seller balances, stock, purchase history, and ledger operation history remain unchanged. Insufficient stock, invalid seller ownership, precision rejection, and overflowing totals likewise fail without a partial purchase.
+
+**World consequence:** the Experience may now grant the purchased entitlement or update its own inventory according to its policy. That follow-on effect is not automatic in Economy and must not be described as delivered merely because a purchase receipt exists. A trip arriving at a shop is also not proof of purchase.
+
+**Implementation evidence:** [SimulationPurchaseBook source](../src/TheSingularityWorkshop.Economy/SimulationPurchaseBook.cs), [purchase invariant tests](../tests/TheSingularityWorkshop.Economy.Tests/SimulationPurchaseBookTests.cs), and [API contract](API/SimulationPurchaseBook.md). The primitive is process-local and single-item; it is not durable, distributed, multi-item, or a real-money checkout.
+
 ## The first economy is a world that works
 
 Economy is first about **simulated economies**: worlds in which entities have identities, work, needs, shops, goods, offers, and money-like values. Singularity City is the reference world. Digitens are its digital citizens; the interesting scale question is how many can participate in a persistent, observable economy while the simulation remains useful and responsive.
