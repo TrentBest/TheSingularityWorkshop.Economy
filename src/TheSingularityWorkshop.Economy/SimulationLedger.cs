@@ -345,6 +345,20 @@ public sealed class SimulationLedger
         }
     }
 
+    /// <summary>Validates that a registered account belongs to the expected economic entity.</summary>
+    internal void ValidateAccountOwner(Guid accountId, EconomyEntityId owner)
+    {
+        if (owner.Value == Guid.Empty)
+            throw new ArgumentException("An account owner is required.", nameof(owner));
+
+        lock (_sync)
+        {
+            var account = GetAccount(accountId);
+            if (account.Owner != owner)
+                throw new InvalidOperationException("The account owner does not match the commerce seller.");
+        }
+    }
+
     /// <summary>Returns the balance derived from the account's journal postings.</summary>
     public decimal GetBalance(Guid accountId)
     {
