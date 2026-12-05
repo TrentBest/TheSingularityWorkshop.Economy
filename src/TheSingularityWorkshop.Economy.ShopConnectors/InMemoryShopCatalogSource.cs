@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+
 namespace TheSingularityWorkshop.Economy.ShopConnectors;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace TheSingularityWorkshop.Economy.ShopConnectors;
 /// </summary>
 public sealed class InMemoryShopCatalogSource : IShopCatalogSource
 {
-    private readonly Dictionary<string, ProviderShopSnapshot> _shops = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, ProviderShopSnapshot> _shops = new(StringComparer.Ordinal);
 
     public InMemoryShopCatalogSource(IEnumerable<ProviderShopSnapshot>? initialShops = null)
     {
