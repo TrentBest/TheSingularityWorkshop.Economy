@@ -59,13 +59,35 @@ public sealed class ProductionTests
         Assert.Equal(16m, inventory.GetBalance(Coal));
         Assert.Equal(12m, inventory.GetBalance(Labor));
         Assert.Equal(2m, inventory.GetBalance(Sword));
-        Assert.Equal(1m, inventory.GetBalance(Slag));
+        Assert.Equal(0m, inventory.GetBalance(Slag));
         Assert.Contains(receipt.Provenance, item =>
             item.ResourceId == Ore && item.Kind == ProductionProvenanceKind.Input && item.Quantity == 6m);
         Assert.Contains(receipt.Provenance, item =>
             item.ResourceId == Sword && item.Kind == ProductionProvenanceKind.Yield && item.Quantity == 2m);
         Assert.Contains(receipt.Provenance, item =>
             item.ResourceId == Slag && item.Kind == ProductionProvenanceKind.Waste && item.Quantity == 1m);
+    }
+
+    [Fact]
+    public void CreditsRecoverableByproductsButDoesNotAddRecordedWasteToInventory()
+    {
+        var inventory = Inventory();
+        var recipe = new ProductionRecipe(
+            "blacksmith.iron-sword", "1.1",
+            new[] { new ProductionResourceQuantity(Ore, 3m), new ProductionResourceQuantity(Coal, 2m) },
+            new[] { new ProductionResourceQuantity(Labor, 1.5m) },
+            new[] { new ProductionResourceQuantity(Sword, 1m) },
+            waste: new[] { new ProductionResourceQuantity(Slag, 0.25m) },
+            byproducts: new[] { new ProductionResourceQuantity(new ProductionResourceId("material.recoverable-slag"), 0.5m) });
+
+        var receipt = inventory.Execute(Guid.NewGuid(), recipe, 2, DateTimeOffset.UnixEpoch);
+
+        Assert.Equal(0m, inventory.GetBalance(Slag));
+        Assert.Equal(1m, inventory.GetBalance(new ProductionResourceId("material.recoverable-slag")));
+        Assert.Single(receipt.Waste);
+        Assert.Single(receipt.Byproducts);
+        Assert.Contains(receipt.Provenance, item => item.Kind == ProductionProvenanceKind.Waste);
+        Assert.Contains(receipt.Provenance, item => item.Kind == ProductionProvenanceKind.Byproduct);
     }
 
     [Fact]
@@ -133,6 +155,60 @@ public sealed class ProductionTests
 
         Assert.Empty(inventory.History);
         Assert.Equal(0m, inventory.GetBalance(Sword));
+    }
+
+    [Fact]
+    public async Task ConcurrentDuplicateOperationsApplyProductionExactlyOnce()
+    {
+        var inventory = Inventory();
+        var operationId = Guid.NewGuid();
+        var recipe = SwordRecipe();
+
+        var receipts = await Task.WhenAll(Enumerable.Range(0, 16).Select(_ =>
+            Task.Run(() => inventory.Execute(operationId, recipe, 1, DateTimeOffset.UnixEpoch))));
+
+        Assert.Single(receipts.Where(receipt => !receipt.IsReplay));
+        Assert.Equal(15, receipts.Count(receipt => receipt.IsReplay));
+        Assert.Equal(1m, inventory.GetBalance(Sword));
+        Assert.Single(inventory.History);
+    }
+
+    [Fact]
+    public void RejectsScaledQuantityOverflowWithoutPartialMutation()
+    {
+        var inventory = new ProductionInventory(new[] { new ProductionResourceQuantity(Ore, 5m) });
+        var recipe = new ProductionRecipe("overflow.output", "1",
+            new[] { new ProductionResourceQuantity(Ore, 1m) },
+            Array.Empty<ProductionResourceQuantity>(),
+            new[] { new ProductionResourceQuantity(Sword, decimal.MaxValue) });
+
+        Assert.Throws<OverflowException>(() =>
+            inventory.Execute(Guid.NewGuid(), recipe, 2, DateTimeOffset.UnixEpoch));
+
+        Assert.Equal(5m, inventory.GetBalance(Ore));
+        Assert.Equal(0m, inventory.GetBalance(Sword));
+        Assert.Empty(inventory.History);
+    }
+
+    [Fact]
+    public void RejectsResultingBalanceOverflowWithoutPartialMutation()
+    {
+        var inventory = new ProductionInventory(new[]
+        {
+            new ProductionResourceQuantity(Ore, 1m),
+            new ProductionResourceQuantity(Sword, decimal.MaxValue)
+        });
+        var recipe = new ProductionRecipe("overflow.balance", "1",
+            new[] { new ProductionResourceQuantity(Ore, 1m) },
+            Array.Empty<ProductionResourceQuantity>(),
+            new[] { new ProductionResourceQuantity(Sword, 1m) });
+
+        Assert.Throws<OverflowException>(() =>
+            inventory.Execute(Guid.NewGuid(), recipe, 1, DateTimeOffset.UnixEpoch));
+
+        Assert.Equal(1m, inventory.GetBalance(Ore));
+        Assert.Equal(decimal.MaxValue, inventory.GetBalance(Sword));
+        Assert.Empty(inventory.History);
     }
 
     [Fact]
