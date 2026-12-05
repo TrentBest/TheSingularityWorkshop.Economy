@@ -1,6 +1,6 @@
 # Experience Capability Catalog and Composition
 
-**Status: declarative catalog/composition contracts implemented; experimental process-local production execution implemented; broader product architecture and runtime plan.** The current library provides in-memory descriptors and composition validation. It does not provide a production capability browser, manifest resolver, editor, MicroBundle loader, or runtime activation service.
+**Status: declarative catalog/composition contracts implemented; experimental process-local production execution implemented with a narrow independent RTS affordability-preview consumer; broader product architecture and runtime plan.** The current library provides in-memory descriptors and composition validation. It does not provide a production capability browser, manifest resolver, editor, MicroBundle loader, or runtime activation service.
 
 ## The toy-store principle
 
@@ -156,16 +156,16 @@ Do not put a globe renderer in Economy. Do not infer a player's precise location
 
 ## Current proof versus intended platform
 
-Already implemented in the repository are reusable shop and commerce primitives, a process-local typed fictional-currency ledger, creator-shop composition contract tests, a process-local production recipe/inventory executor with atomic updates and idempotent receipts, casino wager accounting and deterministic blackjack lifecycle, plus generic competitor/team/competition foundations, deterministic single-elimination progression, and an immutable Elo-style competition ladder.
+Already implemented in the repository are reusable shop and commerce primitives, a process-local typed fictional-currency ledger, creator-shop composition contract tests, a process-local production recipe/inventory executor with atomic updates and idempotent receipts, and a separate SingularityBot RTS affordability-preview adapter that consumes this production contract using authoritative SC2 observation snapshots. Casino wager accounting and deterministic blackjack lifecycle, plus generic competitor/team/competition foundations, deterministic single-elimination progression, and an immutable Elo-style competition ladder are also implemented.
 
-The creator-shop composition proof is a test-owned fixture, not a production editor or runtime catalog. The ladder is a rating/progression primitive, not matchmaking; hosts must validate referenced evidence. Tournament brackets are not yet a full tournament administration service. Poker, fantasy roster policy, durable production inventory, production scheduling, training workflows, scenario presets, capability discovery/activation, regional aggregation, globe visualization, and the society capability families are not implemented by this document. The society entries in the reference composition tests are metadata fixtures only.
+The creator-shop composition proof is a test-owned fixture, not a production editor or runtime catalog. The RTS consumer validates bounded resource/capacity affordability only; it does not provide durable inventory, queue lifecycle, command authority, or observed-progress reconciliation. The ladder is a rating/progression primitive, not matchmaking; hosts must validate referenced evidence. Tournament brackets are not yet a full tournament administration service. Poker, fantasy roster policy, durable production inventory, production scheduling within Economy, training workflows, scenario presets, capability discovery/activation, regional aggregation, globe visualization, and the society capability families are not implemented by this document. The society entries in the reference composition tests are metadata fixtures only.
 
 ## Implementation sequence
 
 1. Finish tournament administration and validated result provenance under issue #21.
 2. Define capability descriptor and Experience composition contracts without building a universal editor.
 3. Prove optional composition with two sharply different reference Experiences.
-4. Validate the experimental production executor with a second independent consumer; then design training as a separate capability.
+4. Keep the narrow SingularityBot affordability-preview integration as second-consumer evidence for the generic production contract. Retain experimental status until longer-lived production state, queue lifecycle, and host-side execution/reconciliation boundaries are independently validated; then design training as a separate capability.
 5. Add explicit scenario configuration and event history for narrative economic distortion.
 6. Add region assignment and aggregation to competition results; leave globe rendering to the Experience/Visualize layer.
 7. Add activity adapters (poker, sports, gladiators, creator challenges) independently of the shared transaction core.
