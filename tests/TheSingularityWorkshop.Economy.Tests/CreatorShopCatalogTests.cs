@@ -155,6 +155,36 @@ public sealed class CreatorShopCatalogTests
     }
 
     [Fact]
+    public void ImportAcceptsEarlierVersionOneCatalogWithoutOptionalVariantOrListingFields()
+    {
+        var owner = EconomyEntityId.New();
+        var productId = CommerceItemId.New();
+        var shop = new EconomyShop(Guid.NewGuid(), owner, "Legacy shop", new[]
+        {
+            new CommerceItem(productId, owner, "Legacy item", new Money(7m, "USD"))
+        });
+        var json = JsonNode.Parse(CreatorShopCatalog.Export(shop))!;
+        var product = json["shop"]!["products"]![0]!.AsObject();
+        product.Remove("variants");
+        product.Remove("description");
+        product.Remove("category");
+        product.Remove("tags");
+        product.Remove("media");
+        product.Remove("catalogState");
+
+        var imported = CreatorShopCatalog.Import(json.ToJsonString());
+        var result = Assert.Single(imported.Products);
+
+        Assert.Equal(productId, result.Id);
+        Assert.Empty(result.Variants);
+        Assert.Null(result.Description);
+        Assert.Null(result.Category);
+        Assert.Empty(result.Tags);
+        Assert.Empty(result.Media);
+        Assert.Equal(CommerceCatalogEntryState.Unspecified, result.CatalogState);
+    }
+
+    [Fact]
     public void ImportRejectsMalformedAndEmptyDocuments()
     {
         Assert.Throws<ArgumentException>(() => CreatorShopCatalog.Import(" "));
