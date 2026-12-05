@@ -46,8 +46,9 @@ public sealed class SimulationPurchaseBookTests
         Assert.Equal(24m, fixture.Ledger.GetBalance(fixture.Seller.Id));
         Assert.Equal(3, fixture.Book.GetAvailableQuantity(fixture.Item.Id));
         Assert.Single(fixture.Book.History);
-        Assert.Equal(operationId, Assert.Single(fixture.Ledger.GetEntries(fixture.Buyer.Id).Where(
-            entry => entry.OperationId == operationId)).OperationId);
+        Assert.Equal(operationId, Assert.Single(
+            fixture.Ledger.GetEntries(fixture.Buyer.Id),
+            entry => entry.OperationId == operationId).OperationId);
     }
 
     [Fact]
