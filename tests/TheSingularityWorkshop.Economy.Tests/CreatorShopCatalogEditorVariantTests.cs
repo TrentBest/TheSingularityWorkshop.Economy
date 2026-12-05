@@ -73,7 +73,7 @@ public sealed class CreatorShopCatalogEditorVariantTests
         var replacement = new CommerceVariant(added.Id, productId, "TEE-XL",
             new Dictionary<string, string> { ["Size"] = "XL" });
         var replaced = CreatorShopCatalogEditor.ReplaceVariant(withAdded, productId, added.Id, replacement);
-        var found = Assert.Single(Assert.Single(replaced.Products).Variants.Where(v => v.Id == added.Id));
+        var found = Assert.Single(Assert.Single(replaced.Products).Variants, v => v.Id == added.Id);
         Assert.Equal("TEE-XL", found.SellerSku);
         Assert.Equal("XL", found.Options["Size"]);
 
