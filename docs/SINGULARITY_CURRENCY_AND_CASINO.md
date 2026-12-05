@@ -114,3 +114,65 @@ Do not make the Economy package depend upward on WebPage, a particular renderer,
 The existing Economy alpha has reusable commerce vocabulary and design documentation. The WebPage casino page is currently an illustrative client-side experience: its buy-in, wager, payout, and event counters are local demo state; roulette and slots explicitly have no connected odds model, and the journal is not a production ledger. These are useful presentation scaffolds, not proof of an authoritative casino economy.
 
 The multi-account settlement primitive passed repository CI on development commit `e8993166e818a2f5a70db43420433ce8443cb7d7` (42 tests; build 0 warnings/errors). The cashier/wager slice then passed CI with 50 tests. The deterministic BlackjackRules evaluator compares completed supplied hands; BlackjackShoe and BlackjackRound now add an explicit ordered-deck lifecycle, player Hit/Stand actions, immediate bust completion, and a declared hit-soft-17 dealer policy. The shoe rejects duplicate physical cards and invalid ranks/suits; this is currently a single-deck model. The round produces a BlackjackDecision but does not settle wagers itself; the host-owned integration test demonstrates the separate call into CasinoWagerBook.ResolveWager and subsequent payout claim. Development commit `b9148ec8dba609014039af68b1f95d296c169d99` passed all 64 tests (0 failed, 0 skipped), build (0 warnings/errors), package creation without publishing, packaged-documentation verification, and the Pages preview. The round-to-wager integration seam is now tested. The next milestone is a host/session contract and a visible interaction connected to canonical simulation state. The ledger, wager book, shoe, and round remain process-local; durable persistence and crash recovery are separate work.
+
+
+## Living paths: player, GM, and builder
+
+These paths are reading and operating guides over the implemented contracts. They do not imply that a complete casino venue or browser experience is already connected.
+
+### Player path
+
+1. Enter the casino as a participant already known to the host simulation.
+2. Inspect the displayed wallet and the venue's declared buy-in rules.
+3. Buy in through the cashier. The operation is an in-world transfer from the participant wallet to the participant chip account; it is not currency issuance.
+4. Choose a game whose rules, stake, and settlement behavior are disclosed before committing.
+5. Place a wager. The wager book moves the stake into escrow and returns an operation-identified receipt.
+6. Play the round. The game rules produce a decision; the host coordinates that decision with wager resolution.
+7. If the result creates a payout, inspect the amount owed and explicitly claim it. A resolved win is not silently treated as an already-claimed balance.
+8. Cash out unused chips through the cashier and leave with the remaining simulated wallet balance.
+
+The player-facing path is not yet a connected browser flow. In particular, the player should never be shown a successful purchase, wager, game, or payout merely because a presentation animation completed.
+
+### GM / operator path
+
+Before opening a station, verify the canonical participant and account identities, typed currency identity, venue/station rules, cashier accounts, wager escrow, house reserve, payouts-owed account, and the operation-ID policy. During play, inspect the cashier transfer receipt, wager placement receipt, game decision, wager resolution receipt, payout claim receipt, and derived account balances as separate facts.
+
+For reconciliation, compare the sum of account balances before and after each balanced posting, inspect unresolved wagers and unclaimed payouts, and distinguish gross wagers from net house result. A player win can create a payout liability before the player claims it. Do not infer profit from wager volume or infer a completed claim from a resolved game.
+
+The current books and ledger are process-local. The operator path therefore cannot promise restart recovery, a durable audit trail, cross-process coordination, or reconciliation against an external provider.
+
+### Builder / implementer path
+
+Compose the existing primitives rather than putting venue policy into the shared ledger: the ledger owns typed postings and derived balances; the cashier owns the explicit wallet/chip transfer seam; the wager book owns escrow, settlement, payout-owed state, and claims; Blackjack rules/round own the deterministic game decision; the session/host coordinates the round with the wager. The host remains responsible for canonical participant identity, venue policy, presentation, and any world consequence.
+
+## Adapter and evidence status
+
+| Surface | Status | Evidence / boundary |
+|---|---|---|
+| Typed simulated ledger | Implemented, process-local | Issuance, transfer, retirement, balanced multi-account posting, derived balances, operation identity and atomic rejection are covered by repository tests |
+| Casino cashier | Implemented, process-local | One-for-one wallet/chip transfers; no external provider and no real-world conversion |
+| Wager accounting | Implemented, process-local | Escrow, loss/push/win settlement, payouts owed, explicit claim, idempotent operation receipts |
+| Blackjack rules and round | Implemented, deterministic | Supplied ordered shoe, Hit/Stand lifecycle, H17 policy, decision output; no random/shuffled shoe generation |
+| Session / host settlement seam | Implemented narrowly | Session binds a round to its unresolved wager; host-owned integration resolves the decision and separately claims a payout |
+| Digital venue adapter | Not yet implemented | No connected station/venue runtime or browser flow consumes the canonical books |
+| Tabletop adapter | Not yet calibrated | No independently validated paper procedure or dice calibration is claimed |
+| Durable storage / recovery | Not implemented | No persisted ledger, wallet, session, wager, or recovery journal |
+| Multi-process / distributed adapter | Not implemented | No distributed transaction, external writer coordination, or durable idempotency boundary |
+| Real-money / payment adapter | Explicitly out of scope | No payment credentials, deposits, withdrawals, redemption, or real-money gambling |
+
+A deterministic test is evidence for the behavior it exercises; it is not evidence that a user-facing adapter, venue, persistence layer, or production service exists. Keep these statuses separate in any future compiled behavior bundle and in the SURPS living-book manifest.
+
+## Acceptance checks for the next vertical slice
+
+The next meaningful increment is a host-owned, visible player interaction over canonical state. It should demonstrate one participant buying in, playing one deterministic round, resolving one wager, claiming any payout, and cashing out. The UI must read balances and receipts from the same authoritative in-process objects used by the tests; it must not maintain a second set of pretend balances.
+
+The acceptance evidence should include:
+
+- a deterministic end-to-end test covering buy-in, wager, round decision, resolution, claim, and cash-out;
+- rejection tests proving insufficient funds and invalid operations have no partial economic effect;
+- replay tests proving repeated requests do not duplicate postings or claims;
+- a clear distinction between unresolved wager, resolved payout owed, and claimed payout;
+- explicit labels that the currency and all outcomes are simulated and have no real-world value;
+- a truthful statement that process restart loses the current in-memory state until persistence is implemented.
+
+Do not expand into roulette, slots, random shoe generation, creator storefront checkout, or external payment integration before this slice is visible and its accounting evidence is complete.
