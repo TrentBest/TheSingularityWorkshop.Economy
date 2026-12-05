@@ -16,6 +16,8 @@ The first test creates one shop and places it in two consumer-owned Experience r
 
 The second test replaces the presentation record while checking that the canonical shop and catalog identities remain unchanged.
 
+The third test adds an Experience-owned selected variant ID to each placement. Two Experiences can select different stable variants and use different skins while still referencing the exact same canonical shop. It verifies that selection is contextual presentation state: exporting the canonical catalog before and after the placements produces identical content. This is still a test-owned fixture, not a production selection controller or storefront renderer.
+
 This is intentionally a **consumer-owned contract fixture**. `ShopPresentation` and `ExperienceShopPlacement` are private test records, not public Economy API. The tests do not claim to implement a visual editor, saved creator projects, persistent catalog storage, WebPage manifest integration, runtime rendering, inventory, transaction execution, or a city simulation.
 
 ## Next proof steps
