@@ -149,3 +149,9 @@ The next increment extends each product with optional description, category, tag
 - CommerceCatalogEntryState distinguishes unspecified, draft, active, and archived catalog intent. Active means eligible for a creator-selected presentation only; it does not assert public hosting, publication, stock, or purchasability.
 - Description, category, tags, media, and state are serialized deterministically in the existing schema version 1. Existing version-1 documents that omit newer optional fields—including earlier documents without variants—remain importable and default those collections to empty and state to unspecified.
 - This remains metadata and portable references only. There is no binary media storage, media upload, storefront renderer, persistence, offer lifecycle, inventory, checkout, payment, or fulfillment implementation.
+
+### Focused immutable listing edits
+
+The editor now also exposes focused product-listing operations: `RenameProduct`, `SetDescription`, `SetCategory`, `SetTags`, `SetMedia`, and `SetCatalogState`. Each operation identifies the product by its stable `CommerceItemId` and returns a new shop snapshot. The operations preserve the product ID, seller, price, external/MicroBundle references, product kind, and variants; they change only the named listing field. Passing null to description/category clears that optional value, and passing null to tags/media clears the corresponding collection. Invalid values and unknown product IDs fail rather than silently succeeding.
+
+These are domain-level edit primitives, not a creator-facing UI, persistence layer, concurrency-control mechanism, publication workflow, or commerce execution path. Tests cover preservation of canonical identity and price, immutable prior snapshots, collection replacement/clearing, and invalid or missing targets.
