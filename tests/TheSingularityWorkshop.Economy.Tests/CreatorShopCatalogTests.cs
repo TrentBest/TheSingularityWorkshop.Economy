@@ -75,6 +75,42 @@ public sealed class CreatorShopCatalogTests
     }
 
     [Fact]
+    public void EditedVariantSkuAndOptionsSurviveCatalogExportImport()
+    {
+        var owner = EconomyEntityId.New();
+        var productId = CommerceItemId.New();
+        var variantId = Guid.NewGuid();
+        var original = new CommerceVariant(
+            variantId,
+            productId,
+            "TEE-BLK-M",
+            new Dictionary<string, string> { ["Color"] = "Black", ["Size"] = "Medium" });
+        var product = new CommerceItem(
+            productId, owner, "Workshop tee", new Money(28m, "USD"),
+            kind: CommerceProductKind.Physical, variants: new[] { original });
+        var shop = new EconomyShop(Guid.NewGuid(), owner, "Studio", new[] { product });
+
+        var edited = CreatorShopCatalogEditor.SetVariantSku(shop, productId, variantId, "TEE-BLK-L");
+        edited = CreatorShopCatalogEditor.SetVariantOptions(
+            edited, productId, variantId,
+            new Dictionary<string, string> { ["Color"] = "Black", ["Size"] = "Large" });
+
+        var imported = CreatorShopCatalog.Import(CreatorShopCatalog.Export(edited));
+        var importedProduct = Assert.Single(imported.Products);
+        var importedVariant = Assert.Single(importedProduct.Variants);
+
+        Assert.Equal(productId, importedProduct.Id);
+        Assert.Equal(product.Price, importedProduct.Price);
+        Assert.Equal(variantId, importedVariant.Id);
+        Assert.Equal(productId, importedVariant.ProductId);
+        Assert.Equal("TEE-BLK-L", importedVariant.SellerSku);
+        Assert.Equal("Black", importedVariant.Options["Color"]);
+        Assert.Equal("Large", importedVariant.Options["Size"]);
+        Assert.Equal("TEE-BLK-M", Assert.Single(product.Variants).SellerSku);
+        Assert.Equal("Medium", Assert.Single(product.Variants).Options["Size"]);
+    }
+
+    [Fact]
     public void ImportingIdenticalCatalogIntoExistingShopIsIdempotent()
     {
         var owner = EconomyEntityId.New();
