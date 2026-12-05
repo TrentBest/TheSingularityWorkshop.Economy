@@ -158,6 +158,24 @@ public sealed class SimulationPurchaseBookTests
     }
 
     [Fact]
+    public void OperationIdAlreadyUsedByAnotherLedgerOperationCannotConsumeStock()
+    {
+        var fixture = CreateFixture();
+        var operationId = Guid.NewGuid();
+        fixture.Ledger.Transfer(
+            operationId, fixture.Buyer.Id, fixture.Seller.Id,
+            new SimulatedAmount(12m, fixture.Currency.Id), Time);
+
+        Assert.Throws<InvalidOperationException>(() =>
+            fixture.Book.Purchase(operationId, fixture.Item.Id, fixture.Buyer.Id, 1, Time));
+
+        Assert.Equal(88m, fixture.Ledger.GetBalance(fixture.Buyer.Id));
+        Assert.Equal(12m, fixture.Ledger.GetBalance(fixture.Seller.Id));
+        Assert.Equal(5, fixture.Book.GetAvailableQuantity(fixture.Item.Id));
+        Assert.Empty(fixture.Book.History);
+    }
+
+    [Fact]
     public void SellerCannotPurchaseFromItsOwnListing()
     {
         var fixture = CreateFixture();
