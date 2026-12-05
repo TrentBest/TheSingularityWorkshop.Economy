@@ -43,7 +43,7 @@ public sealed record ProductionResourceQuantity
 }
 
 /// <summary>
-/// Immutable recipe describing required inputs and capacity, declared outputs, and recorded waste.
+/// Immutable recipe describing required inputs, consumable capacity, declared outputs, recorded losses, and recoverable by-products.
 /// The recipe contains domain policy only; it does not execute or authorize production.
 /// </summary>
 public sealed class ProductionRecipe
@@ -94,7 +94,9 @@ public sealed class ProductionRecipe
     public IReadOnlyList<ProductionResourceQuantity> Inputs => _inputs;
     public IReadOnlyList<ProductionResourceQuantity> Capacity => _capacity;
     public IReadOnlyList<ProductionResourceQuantity> Outputs => _outputs;
+    /// <summary>Recorded non-recoverable loss; this quantity is not credited to inventory.</summary>
     public IReadOnlyList<ProductionResourceQuantity> Waste => _waste;
+    /// <summary>Recoverable secondary output credited to inventory.</summary>
     public IReadOnlyList<ProductionResourceQuantity> Byproducts => _byproducts;
 
     internal string Fingerprint { get; }
@@ -185,7 +187,9 @@ public sealed class ProductionRunReceipt
     public IReadOnlyList<ProductionResourceQuantity> Inputs { get; }
     public IReadOnlyList<ProductionResourceQuantity> Capacity { get; }
     public IReadOnlyList<ProductionResourceQuantity> Yield { get; }
+    /// <summary>Recorded loss; not added to inventory.</summary>
     public IReadOnlyList<ProductionResourceQuantity> Waste { get; }
+    /// <summary>Recoverable secondary output credited to inventory.</summary>
     public IReadOnlyList<ProductionResourceQuantity> Byproducts { get; }
     public IReadOnlyList<ProductionProvenance> Provenance { get; }
     public bool IsReplay { get; }
