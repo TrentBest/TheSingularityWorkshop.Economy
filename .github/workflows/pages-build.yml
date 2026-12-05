@@ -18,18 +18,18 @@ permissions:
 
 concurrency:
   group: economy-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      pages: write
-      id-token: write
     steps:
       - name: Check out Economy
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -40,8 +40,89 @@ jobs:
           source: ./docs
           destination: ./_site
 
-      - name: Upload the Pages artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Stamp and validate the Workshop experience
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW: ${{ github.workflow }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          output = Path("_site")
+          html_files = sorted(output.rglob("*.html"))
+          if not html_files:
+              raise SystemExit("Pages artifact contains no HTML documents.")
+
+          signature = """
+          <style id="singularity-jazz-hands-style">
+            #singularity-jazz-hands {
+              position: fixed; z-index: 1000; top: 0.75rem; right: 0.9rem;
+              display: inline-flex; align-items: center; gap: .45rem;
+              padding: .45rem .7rem; border: 1px solid #d6a84b;
+              border-radius: 999px; color: #f6d78c;
+              background: rgba(15, 20, 31, .94);
+              font: 700 .7rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+              letter-spacing: .12em; text-decoration: none;
+              box-shadow: 0 0 18px rgba(214, 168, 75, .16);
+            }
+            #singularity-jazz-hands .hands { font-size: 1.05rem; }
+            @media (prefers-reduced-motion: no-preference) {
+              #singularity-jazz-hands { animation: jazz-hands-glow 3.6s ease-in-out infinite; }
+              @keyframes jazz-hands-glow {
+                0%, 100% { box-shadow: 0 0 10px rgba(214, 168, 75, .12); }
+                50% { box-shadow: 0 0 22px rgba(214, 168, 75, .32); }
+              }
+            }
+            @media (max-width: 640px) {
+              #singularity-jazz-hands { top: .45rem; right: .45rem; padding: .35rem .5rem; }
+            }
+          </style>
+          <a id="singularity-jazz-hands" href="https://trentbest.github.io/StoryBuilder/" aria-label="Jazz hands: return to the StoryBuilder Archive"><span class="hands" aria-hidden="true">👐</span><span>JAZZ HANDS</span></a>
+          """
+
+          for page in html_files:
+              source = page.read_text(encoding="utf-8")
+              if 'id="singularity-jazz-hands"' not in source:
+                  if "</head>" not in source or "</body>" not in source:
+                      raise SystemExit(f"Cannot safely stamp complete HTML document: {page}")
+                  source = source.replace("</head>", signature.split("</style>", 1)[0] + "</style></head>", 1)
+                  source = source.replace("</body>", signature.split("</style>", 1)[1] + "</body>", 1)
+                  page.write_text(source, encoding="utf-8")
+              verified = page.read_text(encoding="utf-8")
+              if 'id="singularity-jazz-hands"' not in verified or 'href="https://trentbest.github.io/StoryBuilder/"' not in verified:
+                  raise SystemExit(f"Jazz Hands signature or StoryBuilder return route missing: {page}")
+
+          record = {
+              "schema": "economy.pages-build.v1",
+              "repository": os.environ["REPOSITORY"],
+              "sourceRef": os.environ["SOURCE_REF"],
+              "sourceSha": os.environ["SOURCE_SHA"],
+              "workflow": os.environ["WORKFLOW"],
+              "runId": os.environ["RUN_ID"],
+              "runAttempt": int(os.environ["RUN_ATTEMPT"]),
+              "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
+              "htmlDocumentsValidated": len(html_files),
+              "storyBuilderArchive": "https://trentbest.github.io/StoryBuilder/",
+              "canonicalDestination": "https://trentbest.github.io/TheSingularityWorkshop.Economy/"
+          }
+          (output / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          (output / ".nojekyll").touch()
+          print(f"Validated {len(html_files)} HTML documents and wrote build provenance.")
+          PY
+          test -s _site/index.html
+          test -s _site/build.json
+          grep -F 'economy.pages-build.v1' _site/build.json
+
+      - name: Upload the validated Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
         with:
           path: ./_site
 
@@ -51,4 +132,4 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
