@@ -80,13 +80,63 @@ public sealed class CreatorShopCompositionTests
         Assert.Equal("skin.blueprint-terminal", reskinned.Presentation.SkinId);
     }
 
+    [Fact]
+    public void ExperiencePlacementsCanSelectDifferentVariantsWithoutMutatingCanonicalCatalog()
+    {
+        var owner = EconomyEntityId.New();
+        var productId = CommerceItemId.New();
+        var smallId = Guid.NewGuid();
+        var largeId = Guid.NewGuid();
+        var product = new CommerceItem(
+            productId,
+            owner,
+            "Workshop hoodie",
+            new Money(35m, "USD"),
+            kind: CommerceProductKind.Physical,
+            variants: new[]
+            {
+                new CommerceVariant(smallId, productId, "HOODIE-S", new Dictionary<string, string>
+                {
+                    ["size"] = "Small"
+                }),
+                new CommerceVariant(largeId, productId, "HOODIE-L", new Dictionary<string, string>
+                {
+                    ["size"] = "Large"
+                })
+            });
+        var canonicalShop = EconomyShop.Create(owner, "Creator Workshop", new[] { product });
+        var canonicalCatalog = CreatorShopCatalog.Export(canonicalShop);
+
+        var compactPlacement = new ExperienceShopPlacement(
+            canonicalShop,
+            "experience.creator-store",
+            new ShopPresentation("skin.compact", "Compact"),
+            smallId);
+        var featurePlacement = compactPlacement with
+        {
+            ExperienceId = "experience.featured-store",
+            Presentation = new ShopPresentation("skin.featured", "Featured"),
+            SelectedVariantId = largeId
+        };
+
+        Assert.NotEqual(compactPlacement.ExperienceId, featurePlacement.ExperienceId);
+        Assert.NotEqual(compactPlacement.Presentation.SkinId, featurePlacement.Presentation.SkinId);
+        Assert.Equal(smallId, compactPlacement.SelectedVariantId);
+        Assert.Equal(largeId, featurePlacement.SelectedVariantId);
+        Assert.Same(canonicalShop, compactPlacement.Shop);
+        Assert.Same(canonicalShop, featurePlacement.Shop);
+        Assert.Equal(canonicalCatalog, CreatorShopCatalog.Export(canonicalShop));
+        Assert.Equal(new[] { smallId, largeId }, canonicalShop.Products.Single().Variants.Select(variant => variant.Id));
+    }
+
     // These are intentionally consumer-owned examples, not production Economy API claims.
     private sealed record ShopPresentation(string SkinId, string DisplayName);
 
     private sealed record ExperienceShopPlacement(
         EconomyShop Shop,
         string ExperienceId,
-        ShopPresentation Presentation);
+        ShopPresentation Presentation,
+        Guid? SelectedVariantId = null);
     [Fact]
     public void PublicConstructorTakesAnImmutableCatalogSnapshot()
     {
