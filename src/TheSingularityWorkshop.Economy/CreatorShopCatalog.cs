@@ -18,7 +18,7 @@ public static class CreatorShopCatalog
         WriteIndented = true
     };
 
-    /// <summary>Produces deterministic JSON for shop, product, and variant identities currently in the domain model.</summary>
+    /// <summary>Produces deterministic JSON for shop, product, listing metadata, and variant identities currently in the domain model.</summary>
     public static string Export(EconomyShop shop)
     {
         ArgumentNullException.ThrowIfNull(shop);
@@ -108,7 +108,21 @@ public static class CreatorShopCatalog
                     .Select(option => new OptionDocument { Name = option.Key, Value = option.Value })
                     .ToList()
             })
-            .ToList()
+            .ToList(),
+        Description = product.Description,
+        Category = product.Category,
+        Tags = product.Tags.OrderBy(tag => tag, StringComparer.Ordinal).ToList(),
+        Media = product.Media
+            .OrderBy(reference => reference.Id.ToString("D"), StringComparer.Ordinal)
+            .Select(reference => new MediaDocument
+            {
+                Id = reference.Id,
+                Uri = reference.Uri.ToString(),
+                MediaType = reference.MediaType,
+                AltText = reference.AltText
+            })
+            .ToList(),
+        CatalogState = product.CatalogState
     };
 
     private static CommerceItem FromDocument(ProductDocument product)
@@ -119,18 +133,15 @@ public static class CreatorShopCatalog
             throw new JsonException("Every catalog product requires stable product and seller identities.");
         if (string.IsNullOrWhiteSpace(product.Name) || string.IsNullOrWhiteSpace(product.PriceCurrency))
             throw new JsonException("Every catalog product requires a name and price currency.");
-        if (product.Variants is null)
-            throw new JsonException("Every catalog product requires a variant collection.");
 
-        var variants = product.Variants.Select(variant =>
+        // Variants and their options were added as optional version-1 fields. Missing collections in
+        // older version-1 documents therefore mean empty collections, not an invalid catalog.
+        var variants = (product.Variants ?? new List<VariantDocument>()).Select(variant =>
         {
             if (variant is null)
                 throw new JsonException("A catalog product cannot contain a null variant.");
-            if (variant.Options is null)
-                throw new JsonException("Every catalog variant requires an option collection.");
-
             var options = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var option in variant.Options)
+            foreach (var option in variant.Options ?? new List<OptionDocument>())
             {
                 if (option is null || !options.TryAdd(option.Name ?? string.Empty, option.Value ?? string.Empty))
                     throw new JsonException("Catalog variant option names must be present and unique.");
@@ -146,6 +157,13 @@ public static class CreatorShopCatalog
                 throw new JsonException("A catalog product contains an invalid external reference.");
         }
 
+        var media = (product.Media ?? new List<MediaDocument>()).Select(reference =>
+        {
+            if (reference is null || !Uri.TryCreate(reference.Uri, UriKind.RelativeOrAbsolute, out var uri))
+                throw new JsonException("A catalog product contains an invalid media reference.");
+            return new CommerceMediaReference(reference.Id, uri, reference.MediaType, reference.AltText);
+        }).ToArray();
+
         return new CommerceItem(
             new CommerceItemId(product.Id),
             new EconomyEntityId(product.SellerId),
@@ -154,7 +172,12 @@ public static class CreatorShopCatalog
             externalReference,
             product.MicroBundleReference,
             product.Kind,
-            variants);
+            variants,
+            product.Description,
+            product.Category,
+            product.Tags,
+            media,
+            product.CatalogState);
     }
 
     private sealed class CatalogDocument
@@ -186,6 +209,11 @@ public static class CreatorShopCatalog
         public string? MicroBundleReference { get; set; }
         public CommerceProductKind Kind { get; set; }
         public List<VariantDocument>? Variants { get; set; }
+        public string? Description { get; set; }
+        public string? Category { get; set; }
+        public List<string>? Tags { get; set; }
+        public List<MediaDocument>? Media { get; set; }
+        public CommerceCatalogEntryState CatalogState { get; set; }
     }
 
     private sealed class VariantDocument
@@ -201,5 +229,14 @@ public static class CreatorShopCatalog
         public OptionDocument() { }
         public string? Name { get; set; }
         public string? Value { get; set; }
+    }
+
+    private sealed class MediaDocument
+    {
+        public MediaDocument() { }
+        public Guid Id { get; set; }
+        public string? Uri { get; set; }
+        public string? MediaType { get; set; }
+        public string? AltText { get; set; }
     }
 }
