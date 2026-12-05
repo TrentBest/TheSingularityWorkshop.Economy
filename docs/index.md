@@ -8,6 +8,8 @@ title: Economy Learning Center
 
 # Economy — exchange made explainable
 
+**Enter the Exchange / Market Hall:** inspect how value, accounts, production, and exchange are modeled—then trace each claim to its source and tests. [Return to the StoryBuilder Archive](https://trentbest.github.io/StoryBuilder/) · [Pages experience and deployment evidence](PAGES_EXPERIENCE.md).
+
 **Economy is an exploratory, provider-neutral domain for describing economic activity in simulated worlds and creator commerce.** It is not a bank, payment service, or production financial system.
 
 <p align="center">
