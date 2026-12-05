@@ -40,6 +40,9 @@ jobs:
           source: ./docs
           destination: ./_site
 
+      - name: Make Jekyll output writable for stamping
+        run: sudo chmod -R u+rwX _site
+
       - name: Stamp and validate the Workshop experience
         env:
           SOURCE_SHA: ${{ github.sha }}
