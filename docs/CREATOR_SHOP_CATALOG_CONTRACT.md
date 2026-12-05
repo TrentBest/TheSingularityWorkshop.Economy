@@ -138,3 +138,14 @@ The next increment adds [CreatorShopCatalogEditor](../src/TheSingularityWorkshop
 - Every operation returns a new validated `EconomyShop` snapshot. The prior snapshot and its product collection remain unchanged.
 
 The editor has no persistence, concurrency control, storefront renderer, publication, checkout, inventory, payment, or fulfillment behavior. It is a domain editing primitive, not a complete creator application. Tests cover add/replace/remove/rename, stable identity, validation failures, snapshot immutability, and export/import after an edit.
+
+
+### Creator listing metadata (additive schema version 1)
+
+The next increment extends each product with optional description, category, tags, media references, and a local catalog-entry state. These fields describe creator-authored listing content; they do not change product identity.
+
+- CommerceMediaReference is a stable media pointer (ID, URI, optional media type, optional alternative text). It does not upload, own, validate, or store the referenced bytes.
+- Tags and media references are snapshotted; duplicate tag values (case-insensitive) and duplicate media IDs within one product are rejected.
+- CommerceCatalogEntryState distinguishes unspecified, draft, active, and archived catalog intent. Active means eligible for a creator-selected presentation only; it does not assert public hosting, publication, stock, or purchasability.
+- Description, category, tags, media, and state are serialized deterministically in the existing schema version 1. Existing version-1 documents that omit newer optional fields—including earlier documents without variants—remain importable and default those collections to empty and state to unspecified.
+- This remains metadata and portable references only. There is no binary media storage, media upload, storefront renderer, persistence, offer lifecycle, inventory, checkout, payment, or fulfillment implementation.
