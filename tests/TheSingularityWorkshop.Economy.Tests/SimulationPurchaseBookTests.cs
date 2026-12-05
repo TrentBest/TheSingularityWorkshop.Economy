@@ -34,6 +34,18 @@ public sealed class SimulationPurchaseBookTests
     }
 
     [Fact]
+    public void ListingRejectsSellerAccountOwnedByAnotherEntity()
+    {
+        var fixture = CreateFixture();
+        var item = new CommerceItem(
+            CommerceItemId.New(), EconomyEntityId.New(), "Misattributed item", new Money(12m, "GLD"));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            fixture.Book.RegisterListing(
+                item, fixture.Seller.Id, new SimulatedAmount(12m, fixture.Currency.Id), 1));
+    }
+
+    [Fact]
     public void PurchaseDebitsBuyerCreditsSellerAndDecrementsStockOnce()
     {
         var fixture = CreateFixture();
