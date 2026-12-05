@@ -155,3 +155,11 @@ The next increment extends each product with optional description, category, tag
 The editor now also exposes focused product-listing operations: `RenameProduct`, `SetDescription`, `SetCategory`, `SetTags`, `SetMedia`, and `SetCatalogState`. Each operation identifies the product by its stable `CommerceItemId` and returns a new shop snapshot. The operations preserve the product ID, seller, price, external/MicroBundle references, product kind, and variants; they change only the named listing field. Passing null to description/category clears that optional value, and passing null to tags/media clears the corresponding collection. Invalid values and unknown product IDs fail rather than silently succeeding.
 
 These are domain-level edit primitives, not a creator-facing UI, persistence layer, concurrency-control mechanism, publication workflow, or commerce execution path. Tests cover preservation of canonical identity and price, immutable prior snapshots, collection replacement/clearing, and invalid or missing targets.
+
+### Focused immutable variant edits
+
+The editor now supports variant-level operations: `AddVariant`, `ReplaceVariant`, `RemoveVariant`, `SetVariantSku`, and `SetVariantOptions`. Every operation is scoped by the stable parent `CommerceItemId`; variant replacement must retain the target variant's stable ID and parent product ID. SKU and option edits preserve variant identity, while the `CommerceItem` constructor continues to enforce unique variant IDs, unique non-empty SKUs (case-insensitive), and valid immutable option snapshots.
+
+All operations return a new shop/product snapshot and leave earlier snapshots unchanged. Unknown product or variant IDs fail explicitly. A SKU may be cleared with null; malformed SKU values and collisions with another variant are rejected. This does not create inventory records or imply that SKU values are globally unique across sellers or shops.
+
+Focused tests cover add/replace/remove, SKU and option edits, stable identity and parent ownership, duplicate IDs/SKUs, unknown variants, and preservation of product identity/pricing. The catalog schema remains version 1; no parallel versioned product shape is introduced.
