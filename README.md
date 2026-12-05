@@ -86,6 +86,7 @@ The example follows the shop/product composition covered by the [domain tests](t
 - [Economic ontology and composable models](docs/ECONOMIC_ONTOLOGY_AND_COMPOSABLE_MODELS.md) — the theory/ontology/policy/execution distinction, composable currency aspects, Simoleans example, and optional MicroBundle boundary.
 - [SURPS sourcebook catalogue](docs/books/index.md) and [participation manifest](.surps/participation.json) — Economy's six declared domain books, with proposed roadmaps clearly distinguished from draft contracts.
 - [Game store patterns](docs/GAME_STORE_PATTERNS.md) — current API examples and Experience-owned store rules.
+- [Pages experience and deployment contract](docs/PAGES_EXPERIENCE.md) — Economy's Exchange / Market Hall role, StoryBuilder coordination, Jazz Hands contract, and the gated CiAi artifact path.
 - [Getting started](docs/GETTING_STARTED.md) — create a first shop and understand exactly what the current API does and does not do.
 - [Economy theory learning path](docs/THEORY/README.md) — study value, scarcity, exchange, incentives, and the limits of economic models.
 - [Economic ontology and composable models](docs/ECONOMIC_ONTOLOGY_AND_COMPOSABLE_MODELS.md) — understand the economic vocabulary and how creators can select coherent model aspects.
