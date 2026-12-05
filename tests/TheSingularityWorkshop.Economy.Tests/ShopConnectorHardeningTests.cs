@@ -24,6 +24,33 @@ public sealed class ShopConnectorHardeningTests
     }
 
     [Fact]
+    public async Task InMemoryCatalogSourceSupportsConcurrentUpsertsAndReads()
+    {
+        var source = new InMemoryShopCatalogSource();
+
+        await Task.WhenAll(Enumerable.Range(0, 64).Select(index => Task.Run(() =>
+            source.Upsert(new ProviderShopSnapshot(
+                $"shop-{index}",
+                $"Creator shop {index}",
+                null,
+                DateTimeOffset.UnixEpoch,
+                new[]
+                {
+                    new ProviderCatalogItem($"item-{index}", $"Product {index}", new Money(index, "USD"))
+                })))));
+
+        var snapshots = await Task.WhenAll(Enumerable.Range(0, 64)
+            .Select(index => source.ReadCatalogAsync($"shop-{index}")));
+
+        Assert.Equal(64, snapshots.Length);
+        for (var index = 0; index < snapshots.Length; index++)
+        {
+            Assert.Equal($"shop-{index}", snapshots[index].ExternalShopId);
+            Assert.Equal($"Product {index}", Assert.Single(snapshots[index].Items).Name);
+        }
+    }
+
+    [Fact]
     public async Task DuplicateExternalItemIdsAreRejectedBeforeIdentityMapping()
     {
         var source = new FixtureCatalogSource(
