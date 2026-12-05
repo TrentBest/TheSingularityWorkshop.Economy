@@ -44,6 +44,7 @@ jobs:
           unzip -Z1 "$package" | grep -Fxq 'docs/API/README.md'
           unzip -Z1 "$package" | grep -Fxq 'docs/API/SimulationLedger.md'
           unzip -Z1 "$package" | grep -Fxq 'docs/API/Production.md'
+          unzip -Z1 "$package" | grep -Fxq 'docs/API/SimulationPurchaseBook.md'
           unzip -Z1 "$package" | grep -Fxq 'docs/UML/README.md'
           unzip -Z1 "$package" | grep -Fxq 'docs/UML/SimulationLedgerUML.md'
           unzip -Z1 "$package" | grep -Fxq 'docs/UML/ProductionUML.md'
