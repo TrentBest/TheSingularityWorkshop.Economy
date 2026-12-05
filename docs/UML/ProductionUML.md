@@ -26,6 +26,7 @@ classDiagram
         Capacity
         Outputs
         Waste
+        Byproducts
         Fingerprint
     }
     class ProductionInventory {
@@ -43,6 +44,7 @@ classDiagram
         Capacity
         Yield
         Waste
+        Byproducts
         Provenance
         IsReplay
     }
@@ -88,12 +90,13 @@ sequenceDiagram
 ### Invariants
 
 1. Inputs and capacity decrease inventory.
-2. Yield and waste increase inventory as separately classified outputs.
-3. All scaled quantities and resulting balances validate before any mutation.
-4. The operation ID identifies one recipe definition and batch count within this inventory instance.
-5. An identical replay cannot apply the same production a second time.
-6. A failed attempt does not create a receipt or mutate balances.
-7. Every declared resource flow is represented in receipt provenance.
+2. Yield and recoverable by-products increase inventory as separately classified outputs.
+3. Waste is recorded as non-recoverable loss and does not increase inventory.
+4. All scaled quantities and resulting balances validate before any mutation.
+5. The operation ID identifies one recipe definition and batch count within this inventory instance.
+6. An identical replay cannot apply the same production a second time.
+7. A failed attempt does not create a receipt or mutate balances.
+8. Every declared resource flow is represented in receipt provenance.
 
 ## 04 — Limits
 
