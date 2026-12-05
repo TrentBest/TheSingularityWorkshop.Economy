@@ -13,7 +13,7 @@ The buyer, seller, and their accounts must already exist in the supplied ledger.
 
 A balanced ledger transfer alone does not make a purchase atomic with inventory. Performing `ledger.Transfer(...)` and then independently decrementing an inventory object can leave a buyer charged without receiving the item if the second operation rejects.
 
-The purchase book owns its stock and coordinates it with the ledger under one in-process lock. It validates the listing, buyer/seller distinction, quantity, available stock, checked total, currency identity, precision, and buyer funds before reducing stock. The ledger remains authoritative for monetary postings and its own operation-ID rules.
+The purchase book owns its stock and coordinates it with the ledger under one in-process lock. Listing registration verifies that the supplied seller account belongs to the canonical `CommerceItem.Seller`; purchase execution validates the buyer/seller distinction, quantity, available stock, checked total, currency identity, precision, and buyer funds before reducing stock. The ledger remains authoritative for monetary postings and its own operation-ID rules.
 
 ## 03 — How
 
