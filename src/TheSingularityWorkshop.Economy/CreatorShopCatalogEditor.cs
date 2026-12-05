@@ -56,11 +56,11 @@ public static class CreatorShopCatalogEditor
 
     /// <summary>Replaces the product's tags with an immutable snapshot.</summary>
     public static EconomyShop SetTags(EconomyShop shop, CommerceItemId productId, IReadOnlyList<string>? tags) =>
-        UpdateProduct(shop, productId, product => Copy(product, tags: tags));
+        UpdateProduct(shop, productId, product => Copy(product, tags: tags, replaceTags: true));
 
     /// <summary>Replaces the product's media references with an immutable snapshot.</summary>
     public static EconomyShop SetMedia(EconomyShop shop, CommerceItemId productId, IReadOnlyList<CommerceMediaReference>? media) =>
-        UpdateProduct(shop, productId, product => Copy(product, media: media));
+        UpdateProduct(shop, productId, product => Copy(product, media: media, replaceMedia: true));
 
     /// <summary>Changes catalog presentation intent; this does not publish or make an item purchasable.</summary>
     public static EconomyShop SetCatalogState(EconomyShop shop, CommerceItemId productId, CommerceCatalogEntryState state) =>
@@ -126,7 +126,9 @@ public static class CreatorShopCatalogEditor
         IReadOnlyList<CommerceMediaReference>? media = null,
         CommerceCatalogEntryState? catalogState = null,
         bool replaceDescription = false,
-        bool replaceCategory = false) =>
+        bool replaceCategory = false,
+        bool replaceTags = false,
+        bool replaceMedia = false) =>
         new(
             product.Id,
             product.Seller,
@@ -138,8 +140,8 @@ public static class CreatorShopCatalogEditor
             product.Variants,
             replaceDescription ? description : product.Description,
             replaceCategory ? category : product.Category,
-            tags ?? product.Tags,
-            media ?? product.Media,
+            replaceTags ? tags : product.Tags,
+            replaceMedia ? media : product.Media,
             catalogState ?? product.CatalogState);
 
     private static EconomyShop CreateSnapshot(EconomyShop shop, IEnumerable<CommerceItem> products) =>
