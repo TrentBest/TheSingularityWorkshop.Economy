@@ -26,6 +26,8 @@ title: Economy Learning Center
 ## Explore the implementation
 
 - [API reference index](API/README.md) — public type inventory and per-type documentation coverage.
+- [Core economic primitives](API/CoreEconomicPrimitives.md) — identity, money, transfer intent, fee, provider, execution-observation, and access-recording boundaries.
+- [Core primitives type neighborhood](UML/CoreEconomicPrimitivesUML.md) — source-derived relationships and the intent-to-observation seam.
 - [UML coverage index](UML/README.md) — structural and behavioral view inventory.
 - [SimulationLedger API](API/SimulationLedger.md) — typed fictional currency, issuance, transfer, retirement, and derived balances.
 - [SimulationLedger UML](UML/SimulationLedgerUML.md) — target-centered type neighborhood and use cases.
