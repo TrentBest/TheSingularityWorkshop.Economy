@@ -14,6 +14,8 @@ StoryBuilder owns narrative continuity and the shared destination map. Economy d
 
 The visitor should arrive from the Workshop/StoryBuilder journey, enter the Exchange, and be invited into the [Singularity Casino](casino/) as a flagship venue—not left reading a documentation index. The casino entry offers a local blackjack table, a cashier-style fictional-credit display, and clearly marked future stations. It is a client-side visitor prototype only: no browser state is connected to the C# SimulationLedger, CasinoCashier, CasinoWagerBook, or BlackjackSession. Credits reset with the tab and have no real-world value. The visitor can then follow evidence links to the owning source, tests, documentation, and CI. The site must distinguish implemented, partial, planned, and unverified capabilities. It is not a bank, payment service, production ledger, or real-money casino.
 
+The next integration boundary is specified in [Casino visitor-to-domain host boundary](CASINO_HOST_BOUNDARY.md). That document is a proposed contract, not a running service: Pages is static and cannot host the C# library, while the current ledger, wager book, and session are process-local. A future connected table needs a separately hosted or AnyApp-hosted service, server-owned identity and balances, host-controlled shoe generation, and explicit persistence/recovery gates before public use.
+
 ## Shared visual contract
 
 The site adopts StoryBuilder's [Jazz Hands Visual Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/JAZZ_HANDS_VISUAL_CONTRACT.md):
