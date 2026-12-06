@@ -16,20 +16,20 @@ The current source scope is the 26 C# files under src/TheSingularityWorkshop.Eco
 
 | Source file | Public declarations | Dedicated API page | UML/use-case companion |
 |---|---|---|---|
-| AccessLedger.cs | EconomyAccessKind, EconomyAccessRecord, IEconomyAccessRecorder | Planned | Planned |
+| AccessLedger.cs | EconomyAccessKind, EconomyAccessRecord, IEconomyAccessRecorder | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
 | Commerce.cs | CommerceItemId, CommerceItem, MarketplaceOffer | Planned | Planned |
-| EconomicExecutionResult.cs | EconomicExecutionEnvironment, EconomicExecutionStatus, EconomicExecutionResult | Planned | Planned |
-| EconomyAccount.cs | EconomyAccount | Planned | Planned |
-| EconomyEntity.cs | EconomyEntityId, EconomyEntityKind | Planned | Planned |
+| EconomicExecutionResult.cs | EconomicExecutionEnvironment, EconomicExecutionStatus, EconomicExecutionResult | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
+| EconomyAccount.cs | EconomyAccount | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
+| EconomyEntity.cs | EconomyEntityId, EconomyEntityKind | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
 | EconomyShop.cs | EconomyShop | Planned | Planned |
-| FeePolicy.cs | FeePolicy | Planned | Planned |
-| FinancialProvider.cs | FinancialProviderId, ExternalFinancialConnection, IFinancialProvider | Planned | Planned |
-| Money.cs | Money | Planned | Planned |
+| FeePolicy.cs | FeePolicy | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
+| FinancialProvider.cs | FinancialProviderId, ExternalFinancialConnection, IFinancialProvider | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
+| Money.cs | Money | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
 | CurrencyModelDefinition.cs | CurrencyModelAspect, CurrencyModelIssue, CurrencyModelDefinition | Planned | Planned |
 | CurrencyModelRuntime.cs | CurrencyModelEventKind, CurrencyModelEvent, CurrencyModelRuntime | Planned | Planned |
 | Dice.cs | DiceDefinition, IDiceRandomSource, SystemDiceRandomSource, DiceRoll, DiceRoller | [Dice activity contract](../DICE_ACTIVITY.md) | Planned |
 | DiceRules.cs | DiceRuleKind, DiceRuleDefinition, DiceRuleEvaluation, DiceRuleEvaluator | [Dice activity contract](../DICE_ACTIVITY.md) | Planned |
-| Transfer.cs | TransferKind, EconomyTransfer | Planned | Planned |
+| Transfer.cs | TransferKind, EconomyTransfer | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
 | SimulationLedger.cs | SimulatedCurrencyId, SimulatedCurrency, SimulatedAmount, SimulationAccount, SimulationLedgerOperationKind, SimulationLedgerEntry, SimulationLedgerPosting, SimulationLedgerReceipt, SimulationLedger | [SimulationLedger API](SimulationLedger.md) | [SimulationLedger UML](../UML/SimulationLedgerUML.md) |
 | CasinoWagerBook.cs | CasinoCashier, CasinoWagerOutcome, CasinoWagerBook, CasinoWager | [Casino and ledger API](SimulationLedger.md#casino-custody-and-wager-lifecycle) | [Casino wager UML](../UML/CasinoWagerBookUML.md) |
 | BlackjackRules.cs | BlackjackSuit, BlackjackRank, BlackjackCard, BlackjackHandValue, BlackjackRules, BlackjackDecision | [Blackjack rules API](SimulationLedger.md#blackjack-rules) | [Blackjack rules UML](../UML/BlackjackRulesUML.md) |
@@ -47,6 +47,7 @@ The current source scope is the 26 C# files under src/TheSingularityWorkshop.Eco
 
 ### Current contract references
 
+- [Core economic primitives](CoreEconomicPrimitives.md) — participant/account identity, Money, transfer intent, fee calculation, provider and execution-observation boundaries, and access-event recording.
 - [SimulationLedger API](SimulationLedger.md) — typed simulated currency, wager accounting, blackjack rules, round lifecycle, and the host session/settlement seam.
 - [Casino visitor host boundary](../CASINO_HOST_BOUNDARY.md) — proposed browser-to-host responsibilities, server authority rules, randomness, and hosting gates; not an implemented HTTP API.
 - [Production API](Production.md) — immutable resource recipes, atomic process-local inventory execution, capacity consumption, yield/waste receipts, idempotent operation replay, and provenance.\n- [Simulation Purchase Book API](SimulationPurchaseBook.md) — coordinated process-local stock decrement and typed simulated-currency settlement with idempotent operation replay.
