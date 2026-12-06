@@ -40,11 +40,13 @@
     <None Include="../../docs/THEORY/03-TEAMS-LEAGUES-AND-TOURNAMENTS.md" Pack="true" PackagePath="docs/THEORY/" />
     <None Include="../../docs/THEORY/04-COMPOSABLE-ECONOMIES-AND-EXPERIENCE-CAPABILITIES.md" Pack="true" PackagePath="docs/THEORY/" />
     <None Include="../../docs/API/README.md" Pack="true" PackagePath="docs/API/" />
+    <None Include="../../docs/API/CoreEconomicPrimitives.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/SimulationLedger.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/ProjectFinance.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/Production.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/SimulationPurchaseBook.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/UML/README.md" Pack="true" PackagePath="docs/UML/" />
+    <None Include="../../docs/UML/CoreEconomicPrimitivesUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/SimulationLedgerUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProjectFinanceUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProductionUML.md" Pack="true" PackagePath="docs/UML/" />
