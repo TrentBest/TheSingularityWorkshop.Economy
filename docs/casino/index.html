@@ -68,7 +68,7 @@ permalink: /casino/
  const makeShoe=()=>{shoe=suits.flatMap(suit=>faces.map(face=>({face,suit})));for(let i=shoe.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}};
  const draw=()=>{if(!shoe.length)throw new Error('The deck is exhausted. Start a new hand.');return shoe.pop()};
  const value=c=>c.face==='A'?11:['K','Q','J'].includes(c.face)?10:Number(c.face);
- const handValue=hand=>{let total=hand.reduce((sum,c)=>sum+value(c),0),aces=hand.filter(c=>c.face==='A').length;while(total>21&&aces-->0)total-=10;const soft=hand.some(c=>c.face==='A')&&hand.reduce((sum,c)=>sum+value(c),0)===total;return {total,soft}};
+ const handValue=hand=>{const aces=hand.filter(c=>c.face==='A').length;const base=hand.reduce((sum,c)=>sum+(c.face==='A'?1:value(c)),0);const soft=aces>0&&base+10<=21;return {total:soft?base+10:base,soft}};
  const total=hand=>handValue(hand).total;
  const card=c=>{const d=document.createElement('div');d.className='cardface'+(['♥','♦'].includes(c.suit)?' red':'');d.innerHTML='<span>'+c.face+'<small>'+c.suit+'</small></span><span class="suit">'+c.suit+'</span>';return d};
  const hiddenCard=()=>{const d=document.createElement('div');d.className='cardface back';d.textContent='✦';d.setAttribute('aria-label','Dealer hole card hidden');return d};
