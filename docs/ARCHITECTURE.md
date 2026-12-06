@@ -44,6 +44,8 @@ The diagram is a **target architecture**, not a claim that these components all 
 
 The current public surface includes:
 
+The foundational identity, amount, intent, execution-observation, provider, fee, and access-recording contracts are mapped in the [Core economic primitives API](API/CoreEconomicPrimitives.md) and [type neighborhood](UML/CoreEconomicPrimitivesUML.md). This is an explicit boundary map; it does not promote the provider seam into a working payment integration.
+
 | Existing type | Current responsibility | Important limit |
 |---|---|---|
 | `Money` | Decimal amount and normalized three-letter currency/unit code; same-code addition and subtraction | Not an exchange-rate service, tax calculator, or currency registry |
