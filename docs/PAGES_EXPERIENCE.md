@@ -12,7 +12,7 @@ Economy is the Workshop's Exchange / Market Hall: the domain-owned place to insp
 
 StoryBuilder owns narrative continuity and the shared destination map. Economy does not depend on StoryBuilder at runtime and does not transfer its domain authority to it. Experiences retain their own gameplay rules, authorization, inventory meaning, participant journey, and presentation. City owns civic identity and physical place. A navigation link is not a package dependency or proof of runtime integration.
 
-The visitor should arrive from the Workshop/StoryBuilder journey, enter the Exchange, inspect one concrete economic scenario, and follow evidence links to the owning source, tests, documentation, and CI. The site must distinguish implemented, partial, planned, and unverified capabilities. Fictional currency and casino examples are simulations only; this site is not a bank, payment service, production ledger, or real-money casino.
+The visitor should arrive from the Workshop/StoryBuilder journey, enter the Exchange, and be invited into the [Singularity Casino](casino/) as a flagship venue—not left reading a documentation index. The casino entry offers a local blackjack table, a cashier-style fictional-credit display, and clearly marked future stations. It is a client-side visitor prototype only: no browser state is connected to the C# SimulationLedger, CasinoCashier, CasinoWagerBook, or BlackjackSession. Credits reset with the tab and have no real-world value. The visitor can then follow evidence links to the owning source, tests, documentation, and CI. The site must distinguish implemented, partial, planned, and unverified capabilities. It is not a bank, payment service, production ledger, or real-money casino.
 
 ## Shared visual contract
 
