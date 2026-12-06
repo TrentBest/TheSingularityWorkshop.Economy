@@ -28,6 +28,7 @@
     <None Include="../../docs/GETTING_STARTED.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/GALLERY.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/MARKETS_AND_PLAYGROUNDS.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/CASINO_HOST_BOUNDARY.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/MARKET_ECONOMY_SCENARIO.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/PROJECT_FINANCE_AND_CAPITAL_PLANNING.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/CREATOR_SHOP_CATALOG_CONTRACT.md" Pack="true" PackagePath="docs/" />
