@@ -27,7 +27,7 @@ permalink: /casino/
     .table:before{content:"";position:absolute;inset:16px;border:1px solid #d5b36a66;border-radius:48% / 35%;pointer-events:none}
     .table-label{font-size:.65rem;letter-spacing:.3em;color:#b6cbbd;text-transform:uppercase;margin-bottom:12px}
     .cards{display:flex;gap:10px;min-height:104px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:1}
-    .cardface{width:68px;height:96px;border-radius:8px;background:#f5f0e4;color:#17201d;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font:700 1.2rem Georgia,serif;box-shadow:0 8px 18px #0005;animation:deal .28s ease-out}.cardface.red{color:#b73535}.cardface small{font:1rem Georgia,serif}.cardface .suit{font-size:1.8rem;text-align:center}
+    .cardface{width:68px;height:96px;border-radius:8px;background:#f5f0e4;color:#17201d;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font:700 1.2rem Georgia,serif;box-shadow:0 8px 18px #0005;animation:deal .28s ease-out}.cardface.red{color:#b73535}.cardface.back{background:repeating-linear-gradient(45deg,#142d42,#142d42 5px,#203e55 5px,#203e55 10px);border:2px solid #d5b36a;color:#f0d49a;align-items:center;justify-content:center;font-size:1.8rem}.cardface small{font:1rem Georgia,serif}.cardface .suit{font-size:1.8rem;text-align:center}
     @keyframes deal{from{transform:translateY(-16px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
     .score{z-index:1;color:#f2d79f;font-size:.78rem;margin:8px 0 18px;letter-spacing:.1em}.message{z-index:1;min-height:26px;color:#f6e5bd;text-align:center;font-family:Georgia,serif;font-size:1.12rem}
     .controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:16px;border-top:1px solid #ffffff18;background:#071b19}
@@ -53,7 +53,7 @@ permalink: /casino/
       <div class="controls"><button class="btn primary" id="deal">Deal hand</button><button class="btn" id="hit" disabled>Hit</button><button class="btn" id="stand" disabled>Stand</button><button class="btn" id="newHand" disabled>New hand</button></div>
     </section>
     <aside class="side">
-      <section class="panel"><h3>Your cashier window</h3><div class="sub">Local demo credits · no account or server connection</div><div class="balance" id="balance">1,000</div><div class="sub">Available fictional credits</div><div class="betrow"><label for="bet">Table stake</label><input id="bet" type="number" min="10" max="500" step="10" value="50"></div><div class="sub">Stake range: 10–500 credits. Blackjack pays 3:2 in this visitor prototype; ordinary wins pay 1:1. A push returns the stake.</div></section>
+      <section class="panel"><h3>Your cashier window</h3><div class="sub">Local demo credits · no account or server connection</div><div class="balance" id="balance">1,000</div><div class="sub">Available fictional credits</div><div class="betrow"><label for="bet">Table stake</label><input id="bet" type="number" min="10" max="500" step="10" value="50"></div><div class="sub">Stake range: 10–500 credits. One 52-card deck per hand; dealer hits soft 17. Blackjack pays 3:2, ordinary wins 1:1. No splits or doubles in this first table.</div></section>
       <section class="panel"><h3>On the floor</h3><div class="station"><span>Blackjack · Table 01</span><em>Open</em></div><div class="station closed"><span>Roulette salon</span><em>Coming later</em></div><div class="station closed"><span>Slots gallery</span><em>Coming later</em></div><div class="station closed"><span>Poker room</span><em>Coming later</em></div><p class="sub">The casino is a venue in the wider simulated city—not the whole economy. Workers, businesses, markets and everyday exchange belong in the same world.</p></section>
     </aside>
   </main>
@@ -62,20 +62,54 @@ permalink: /casino/
 </div>
 <script>
 (()=>{
- const $=id=>document.getElementById(id);let balance=1000,active=false,stake=0,player=[],dealer=[];
+ const $=id=>document.getElementById(id);
+ let balance=1000,active=false,stake=0,player=[],dealer=[],shoe=[],dealerRevealed=false;
  const suits=['♠','♥','♦','♣'],faces=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
- const draw=()=>({face:faces[Math.floor(Math.random()*faces.length)],suit:suits[Math.floor(Math.random()*4)]});
+ const makeShoe=()=>{shoe=suits.flatMap(suit=>faces.map(face=>({face,suit})));for(let i=shoe.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}};
+ const draw=()=>{if(!shoe.length)throw new Error('The deck is exhausted. Start a new hand.');return shoe.pop()};
  const value=c=>c.face==='A'?11:['K','Q','J'].includes(c.face)?10:Number(c.face);
- const total=hand=>{let n=hand.reduce((s,c)=>s+value(c),0),aces=hand.filter(c=>c.face==='A').length;while(n>21&&aces-->0)n-=10;return n};
+ const handValue=hand=>{let total=hand.reduce((sum,c)=>sum+value(c),0),aces=hand.filter(c=>c.face==='A').length;while(total>21&&aces-->0)total-=10;const soft=hand.some(c=>c.face==='A')&&hand.reduce((sum,c)=>sum+value(c),0)===total;return {total,soft}};
+ const total=hand=>handValue(hand).total;
  const card=c=>{const d=document.createElement('div');d.className='cardface'+(['♥','♦'].includes(c.suit)?' red':'');d.innerHTML='<span>'+c.face+'<small>'+c.suit+'</small></span><span class="suit">'+c.suit+'</span>';return d};
- const render=()=>{for(const [id,hand] of [['playerCards',player],['dealerCards',dealer]]){$(id).replaceChildren(...hand.map(card))}$('playerScore').textContent=player.length?'YOUR TOTAL · '+total(player):'Your hand waiting';$('dealerScore').textContent=dealer.length?'DEALER TOTAL · '+total(dealer):'Dealer waiting';$('balance').textContent=balance.toLocaleString()};
+ const hiddenCard=()=>{const d=document.createElement('div');d.className='cardface back';d.textContent='✦';d.setAttribute('aria-label','Dealer hole card hidden');return d};
+ const render=()=>{
+  $('playerCards').replaceChildren(...player.map(card));
+  const visibleDealer=dealerRevealed?dealer:[dealer[0],...(dealer.length>1?[null]:[])];
+  $('dealerCards').replaceChildren(...visibleDealer.map(c=>c?card(c):hiddenCard()));
+  $('playerScore').textContent=player.length?'YOUR TOTAL · '+total(player):'Your hand waiting';
+  $('dealerScore').textContent=dealer.length?(dealerRevealed?'DEALER TOTAL · '+total(dealer):'DEALER SHOWING · '+value(dealer[0])):'Dealer waiting';
+  $('balance').textContent=balance.toLocaleString();
+ };
  const buttons=(dealt)=>{$('deal').disabled=dealt;$('hit').disabled=!dealt;$('stand').disabled=!dealt;$('newHand').disabled=dealt};
  const finish=()=>{active=false;buttons(false);$('newHand').disabled=false};
- const settle=()=>{const p=total(player),d=total(dealer);if(p>21){$('message').textContent='Bust. The house takes the stake.'}else if(d>21||p>d){const blackjack=player.length===2&&p===21;const win=stake*(blackjack?2.5:2);balance+=win;$('message').textContent=blackjack?'Blackjack! A 3:2 return is credited.':'You win. Your stake and winnings are returned.'}else if(p===d){balance+=stake;$('message').textContent='Push. Your stake is returned.'}else{$('message').textContent='Dealer wins. The stake stays with the house.'}render();finish()};
- const begin=()=>{const n=Number($('bet').value);if(!Number.isInteger(n)||n<10||n>500||n>balance){$('message').textContent='Choose a whole-number stake from 10 to 500 within your available credits.';return}stake=n;balance-=stake;player=[draw(),draw()];dealer=[draw(),draw()];active=true;buttons(true);$('message').textContent='Your move. Hit for another card or stand on this hand.';render();if(total(player)===21){dealerTurn()}};
- const dealerTurn=()=>{while(total(dealer)<17)dealer.push(draw());render();settle()};
- $('deal').addEventListener('click',begin);$('hit').addEventListener('click',()=>{if(!active)return;player.push(draw());render();if(total(player)>=21){if(total(player)===21)dealerTurn();else settle()}});
- $('stand').addEventListener('click',()=>{if(active)dealerTurn()});$('newHand').addEventListener('click',()=>{player=[];dealer=[];active=false;$('message').textContent='The table is ready for another hand.';buttons(false);$('newHand').disabled=true;render()});
+ const reveal=()=>{dealerRevealed=true;render()};
+ const settle=()=>{
+  reveal();
+  const p=total(player),d=total(dealer),playerNatural=player.length===2&&p===21,dealerNatural=dealer.length===2&&d===21;
+  if(p>21){$('message').textContent='Bust. The house takes the stake.'}
+  else if(playerNatural&&dealerNatural){balance+=stake;$('message').textContent='Both hands are blackjack. Push; your stake is returned.'}
+  else if(playerNatural){balance+=stake*2.5;$('message').textContent='Blackjack! Your stake and 3:2 winnings are returned.'}
+  else if(dealerNatural){$('message').textContent='Dealer blackjack. The stake stays with the house.'}
+  else if(d>21||p>d){balance+=stake*2;$('message').textContent='You win. Your stake and 1:1 winnings are returned.'}
+  else if(p===d){balance+=stake;$('message').textContent='Push. Your stake is returned.'}
+  else{$('message').textContent='Dealer wins. The stake stays with the house.'}
+  render();finish();
+ };
+ const dealerTurn=()=>{
+  reveal();
+  while(handValue(dealer).total<17||(handValue(dealer).total===17&&handValue(dealer).soft))dealer.push(draw());
+  settle();
+ };
+ const begin=()=>{
+  const n=Number($('bet').value);
+  if(!Number.isInteger(n)||n<10||n>500||n>balance){$('message').textContent='Choose a whole-number stake from 10 to 500 within your available credits.';return}
+  makeShoe();stake=n;balance-=stake;player=[draw(),draw()];dealer=[draw(),draw()];dealerRevealed=false;active=true;buttons(true);$('message').textContent='Your move. Hit for another card or stand on this hand.';render();
+  if(total(player)===21||total(dealer)===21)dealerTurn();
+ };
+ $('deal').addEventListener('click',begin);
+ $('hit').addEventListener('click',()=>{if(!active)return;player.push(draw());render();if(total(player)>=21){if(total(player)===21)dealerTurn();else settle()}});
+ $('stand').addEventListener('click',()=>{if(active)dealerTurn()});
+ $('newHand').addEventListener('click',()=>{player=[];dealer=[];shoe=[];dealerRevealed=false;active=false;$('message').textContent='The table is ready for another hand.';buttons(false);$('newHand').disabled=true;render()});
  render();buttons(false);
 })();
 </script>
