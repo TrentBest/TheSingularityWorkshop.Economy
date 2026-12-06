@@ -1,0 +1,83 @@
+---
+layout: null
+title: The Singularity Casino
+permalink: /casino/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Enter the Singularity Casino: a fictional, local-only blackjack experience inside the Singularity Workshop.">
+  <title>The Singularity Casino · Economy Exchange</title>
+  <style>
+    :root{color-scheme:dark;--ink:#f4ead4;--muted:#a8a18f;--gold:#e7bd70;--line:#725c38;--felt:#073b32;--felt2:#0c5947;--panel:#111722;--red:#d77b72}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090b12;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+    body{background:radial-gradient(ellipse at 50% -10%,#46351e 0,transparent 38%),linear-gradient(145deg,#090b12,#101a20 55%,#090b12)}
+    button{font:inherit;cursor:pointer}a{color:var(--gold)}.shell{max-width:1320px;margin:auto;padding:24px clamp(16px,3vw,42px) 48px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #51452f;padding:8px 0 18px}
+    .brand{letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;color:var(--gold)}.brand b{display:block;color:var(--ink);font-size:1.08rem;letter-spacing:.12em;margin-top:5px}
+    .status{border:1px solid #8e713f;border-radius:99px;padding:8px 12px;color:#f2d79f;font-size:.72rem;letter-spacing:.12em}
+    .hero{min-height:230px;display:flex;align-items:end;padding:52px 0 28px;position:relative}.hero:after{content:"";position:absolute;right:3%;top:20px;width:230px;height:180px;border:1px solid #725c38;border-radius:50%;box-shadow:0 0 0 18px #e7bd7008,0 0 0 38px #e7bd7005;pointer-events:none}
+    .eyebrow{color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font-size:.72rem}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.8rem,7vw,6.4rem);line-height:.9;margin:14px 0;max-width:800px}.hero p{color:var(--muted);max-width:620px;line-height:1.6}
+    .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:18px}.room{background:linear-gradient(145deg,#102b29,#06251f 70%,#0b191a);border:1px solid #397466;border-radius:18px;overflow:hidden;min-height:440px;box-shadow:0 24px 90px #0008}
+    .room-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #ffffff18}.room-head h2{font:400 1.4rem Georgia,serif;margin:0}.room-head span{font-size:.7rem;color:#a6c9b9;letter-spacing:.14em}
+    .table{padding:24px;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at center,#0d604c,#073b32 60%,#06251f)}
+    .table:before{content:"";position:absolute;inset:16px;border:1px solid #d5b36a66;border-radius:48% / 35%;pointer-events:none}
+    .table-label{font-size:.65rem;letter-spacing:.3em;color:#b6cbbd;text-transform:uppercase;margin-bottom:12px}
+    .cards{display:flex;gap:10px;min-height:104px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:1}
+    .cardface{width:68px;height:96px;border-radius:8px;background:#f5f0e4;color:#17201d;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font:700 1.2rem Georgia,serif;box-shadow:0 8px 18px #0005;animation:deal .28s ease-out}.cardface.red{color:#b73535}.cardface small{font:1rem Georgia,serif}.cardface .suit{font-size:1.8rem;text-align:center}
+    @keyframes deal{from{transform:translateY(-16px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+    .score{z-index:1;color:#f2d79f;font-size:.78rem;margin:8px 0 18px;letter-spacing:.1em}.message{z-index:1;min-height:26px;color:#f6e5bd;text-align:center;font-family:Georgia,serif;font-size:1.12rem}
+    .controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:16px;border-top:1px solid #ffffff18;background:#071b19}
+    .btn{border:1px solid #967847;background:#1b2630;color:var(--ink);padding:11px 17px;border-radius:8px}.btn.primary{background:linear-gradient(135deg,#e7bd70,#9b7339);color:#17130c;border:0;font-weight:800}.btn:disabled{opacity:.35;cursor:not-allowed}
+    .side{display:flex;flex-direction:column;gap:14px}.panel{background:linear-gradient(145deg,#151d29,#0e131c);border:1px solid #343b43;border-radius:15px;padding:20px}.panel h3{font:400 1.3rem Georgia,serif;margin:0 0 12px}.balance{font:400 2.4rem Georgia,serif;color:var(--gold)}.sub{font-size:.78rem;color:var(--muted);line-height:1.55}.betrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}.betrow input{width:110px;background:#090f16;border:1px solid #59606a;border-radius:7px;color:var(--ink);padding:10px}.station{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #ffffff16;font-size:.85rem}.station em{font-style:normal;color:#9bb7a9}.station.closed em{color:#c28b7d}
+    .disclaimer{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:#e7bd700c;color:#c5bdac;font-size:.77rem;line-height:1.55}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#817d72;font-size:.72rem;margin-top:28px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.hero{min-height:190px}.hero:after{opacity:.35;right:0;width:150px}}@media(max-width:520px){.top{align-items:flex-start}.status{font-size:.6rem}.table{padding:16px}.cardface{width:56px;height:82px}.hero h1{font-size:3.1rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">The Singularity Workshop<b>EXCHANGE · MARKET HALL</b></div><div class="status">SIMULATION ONLY · NO REAL VALUE</div></header>
+  <section class="hero"><div><div class="eyebrow">A night at the edge of the city</div><h1>The Singularity<br>Casino</h1><p>Step inside. Take a seat at the blackjack table. Every chip is fictional, every hand is local to this browser, and every rule is visible before you play.</p></div></section>
+  <main class="layout">
+    <section class="room" aria-label="Blackjack table">
+      <div class="room-head"><h2>Twenty-One · Main Floor</h2><span>TABLE 01 / OPEN</span></div>
+      <div class="table">
+        <div class="table-label">Dealer · House</div><div class="cards" id="dealerCards" aria-label="Dealer cards"></div><div class="score" id="dealerScore">Dealer waiting</div>
+        <div class="message" id="message" aria-live="polite">The table is yours. Set a stake and deal when ready.</div>
+        <div class="score" id="playerScore">Your hand waiting</div><div class="cards" id="playerCards" aria-label="Your cards"></div><div class="table-label">Guest · You</div>
+      </div>
+      <div class="controls"><button class="btn primary" id="deal">Deal hand</button><button class="btn" id="hit" disabled>Hit</button><button class="btn" id="stand" disabled>Stand</button><button class="btn" id="newHand" disabled>New hand</button></div>
+    </section>
+    <aside class="side">
+      <section class="panel"><h3>Your cashier window</h3><div class="sub">Local demo credits · no account or server connection</div><div class="balance" id="balance">1,000</div><div class="sub">Available fictional credits</div><div class="betrow"><label for="bet">Table stake</label><input id="bet" type="number" min="10" max="500" step="10" value="50"></div><div class="sub">Stake range: 10–500 credits. Blackjack pays 3:2 in this visitor prototype; ordinary wins pay 1:1. A push returns the stake.</div></section>
+      <section class="panel"><h3>On the floor</h3><div class="station"><span>Blackjack · Table 01</span><em>Open</em></div><div class="station closed"><span>Roulette salon</span><em>Coming later</em></div><div class="station closed"><span>Slots gallery</span><em>Coming later</em></div><div class="station closed"><span>Poker room</span><em>Coming later</em></div><p class="sub">The casino is a venue in the wider simulated city—not the whole economy. Workers, businesses, markets and everyday exchange belong in the same world.</p></section>
+    </aside>
+  </main>
+  <div class="disclaimer"><strong>Prototype boundary:</strong> this playable table is a client-side visitor demo. Its credits and outcomes exist only in this browser tab and reset on refresh. It is not connected to Economy's C# SimulationLedger, CasinoCashier, CasinoWagerBook or BlackjackSession, and it does not create a durable receipt. No deposits, withdrawals, prizes, redemption or real-money gambling.</div>
+  <footer class="foot"><span><a href="../">Return to the Exchange / Market Hall</a> · <a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder Archive</a></span><span>Economy domain evidence: <a href="../SINGULARITY_CURRENCY_AND_CASINO/">casino contract</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/tree/development/tests">tests</a></span></footer>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);let balance=1000,active=false,stake=0,player=[],dealer=[];
+ const suits=['♠','♥','♦','♣'],faces=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+ const draw=()=>({face:faces[Math.floor(Math.random()*faces.length)],suit:suits[Math.floor(Math.random()*4)]});
+ const value=c=>c.face==='A'?11:['K','Q','J'].includes(c.face)?10:Number(c.face);
+ const total=hand=>{let n=hand.reduce((s,c)=>s+value(c),0),aces=hand.filter(c=>c.face==='A').length;while(n>21&&aces-->0)n-=10;return n};
+ const card=c=>{const d=document.createElement('div');d.className='cardface'+(['♥','♦'].includes(c.suit)?' red':'');d.innerHTML='<span>'+c.face+'<small>'+c.suit+'</small></span><span class="suit">'+c.suit+'</span>';return d};
+ const render=()=>{for(const [id,hand] of [['playerCards',player],['dealerCards',dealer]]){$(id).replaceChildren(...hand.map(card))}$('playerScore').textContent=player.length?'YOUR TOTAL · '+total(player):'Your hand waiting';$('dealerScore').textContent=dealer.length?'DEALER TOTAL · '+total(dealer):'Dealer waiting';$('balance').textContent=balance.toLocaleString()};
+ const buttons=(dealt)=>{$('deal').disabled=dealt;$('hit').disabled=!dealt;$('stand').disabled=!dealt;$('newHand').disabled=dealt};
+ const finish=()=>{active=false;buttons(false);$('newHand').disabled=false};
+ const settle=()=>{const p=total(player),d=total(dealer);if(p>21){$('message').textContent='Bust. The house takes the stake.'}else if(d>21||p>d){const blackjack=player.length===2&&p===21;const win=stake*(blackjack?2.5:2);balance+=win;$('message').textContent=blackjack?'Blackjack! A 3:2 return is credited.':'You win. Your stake and winnings are returned.'}else if(p===d){balance+=stake;$('message').textContent='Push. Your stake is returned.'}else{$('message').textContent='Dealer wins. The stake stays with the house.'}render();finish()};
+ const begin=()=>{const n=Number($('bet').value);if(!Number.isInteger(n)||n<10||n>500||n>balance){$('message').textContent='Choose a whole-number stake from 10 to 500 within your available credits.';return}stake=n;balance-=stake;player=[draw(),draw()];dealer=[draw(),draw()];active=true;buttons(true);$('message').textContent='Your move. Hit for another card or stand on this hand.';render();if(total(player)===21){dealerTurn()}};
+ const dealerTurn=()=>{while(total(dealer)<17)dealer.push(draw());render();settle()};
+ $('deal').addEventListener('click',begin);$('hit').addEventListener('click',()=>{if(!active)return;player.push(draw());render();if(total(player)>=21){if(total(player)===21)dealerTurn();else settle()}});
+ $('stand').addEventListener('click',()=>{if(active)dealerTurn()});$('newHand').addEventListener('click',()=>{player=[];dealer=[];active=false;$('message').textContent='The table is ready for another hand.';buttons(false);$('newHand').disabled=true;render()});
+ render();buttons(false);
+})();
+</script>
+</body>
+</html>
