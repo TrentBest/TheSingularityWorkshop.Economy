@@ -10,7 +10,9 @@ title: Economy Learning Center
 
 **Enter the Exchange / Market Hall:** inspect how value, accounts, production, and exchange are modeled—then trace each claim to its source and tests. [Return to the StoryBuilder Archive](https://trentbest.github.io/StoryBuilder/) · [Pages experience and deployment evidence](PAGES_EXPERIENCE.md).
 
-**Enter the [Singularity Casino](casino/) for a playable, local-only blackjack visitor prototype. Its fictional credits are not connected to the C# ledger; the prototype boundary is explained at the table.**\n\n**Economy is an exploratory, provider-neutral domain for describing economic activity in simulated worlds and creator commerce.** It is not a bank, payment service, or production financial system.
+**Enter the [Singularity Casino](casino/) for a playable, local-only blackjack visitor prototype. Its fictional credits are not connected to the C# ledger; the prototype boundary is explained at the table.**
+
+**Economy is an exploratory, provider-neutral domain for describing economic activity in simulated worlds and creator commerce.** It is not a bank, payment service, or production financial system.
 
 <p align="center">
   <img src="assets/economy-boundary.svg" alt="An Experience owns presentation and policy; Economy provides shared commerce vocabulary, while simulation and any future external-provider execution remain distinct." width="100%" />
