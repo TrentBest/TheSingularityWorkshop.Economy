@@ -44,7 +44,7 @@ The current source scope is the 26 C# files under src/TheSingularityWorkshop.Eco
 | Production.cs | ProductionResourceId, ProductionResourceQuantity, ProductionRecipe, ProductionProvenanceKind, ProductionProvenance, ProductionRunReceipt, ProductionInventory | [Production API](Production.md) | [Production UML](../UML/ProductionUML.md) |
 | SimulationPurchaseBook.cs | SimulationPurchaseReceipt, SimulationPurchaseBook | [Simulation Purchase Book API](SimulationPurchaseBook.md) | Planned |
 
-**Coverage status:** the combined SimulationLedger API page covers its ledger and casino declarations; the Dice activity contract documents the dice-specific surface; the ProjectFinance API page documents the initial project/budget/funding/cost/invoice/payment vocabulary; the Production API page documents the experimental process-local recipe/inventory executor. Individual pages remain incomplete for the wider public surface. No repository-wide documentation generator is claimed.
+**Coverage status:** [Core economic primitives](CoreEconomicPrimitives.md) covers participant/account identity, Money, transfer intent, fee calculation, execution observations, provider and access-recording boundaries; the combined SimulationLedger API page covers its ledger and casino declarations; the Dice activity contract documents the dice-specific surface; the ProjectFinance API page documents the initial project/budget/funding/cost/invoice/payment vocabulary; the Production API page documents the experimental process-local recipe/inventory executor. Individual pages remain incomplete for the wider public surface. No repository-wide documentation generator is claimed.
 
 ### Current contract references
 
