@@ -48,6 +48,7 @@ The current source scope is the 26 C# files under src/TheSingularityWorkshop.Eco
 ### Current contract references
 
 - [SimulationLedger API](SimulationLedger.md) — typed simulated currency, wager accounting, blackjack rules, round lifecycle, and the host session/settlement seam.
+- [Casino visitor host boundary](../CASINO_HOST_BOUNDARY.md) — proposed browser-to-host responsibilities, server authority rules, randomness, and hosting gates; not an implemented HTTP API.
 - [Production API](Production.md) — immutable resource recipes, atomic process-local inventory execution, capacity consumption, yield/waste receipts, idempotent operation replay, and provenance.\n- [Simulation Purchase Book API](SimulationPurchaseBook.md) — coordinated process-local stock decrement and typed simulated-currency settlement with idempotent operation replay.
 - [Competition and team contracts](../UML/CompetitionUML.md) — competitor identity, immutable team rosters, competition registration, capacity, lifecycle, and Elo-style ladder ratings.
 - [Tournament bracket contract](../UML/TournamentBracketUML.md) — deterministic single-elimination seeding, byes, validated winner advancement, optional result identity/timestamp/evidence-reference provenance, and immutable bracket snapshots.
