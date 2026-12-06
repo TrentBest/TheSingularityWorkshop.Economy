@@ -53,7 +53,7 @@ permalink: /casino/
       <div class="controls"><button class="btn primary" id="deal">Deal hand</button><button class="btn" id="hit" disabled>Hit</button><button class="btn" id="stand" disabled>Stand</button><button class="btn" id="newHand" disabled>New hand</button></div>
     </section>
     <aside class="side">
-      <section class="panel"><h3>Your cashier window</h3><div class="sub">Local demo credits · no account or server connection</div><div class="balance" id="balance">1,000</div><div class="sub">Available fictional credits</div><div class="betrow"><label for="bet">Table stake</label><input id="bet" type="number" min="10" max="500" step="10" value="50"></div><div class="sub">Stake range: 10–500 credits. One 52-card deck per hand; dealer hits soft 17. Blackjack pays 3:2, ordinary wins 1:1. No splits or doubles in this first table.</div></section>
+      <section class="panel"><h3>Your cashier window</h3><div class="sub">Local demo credits · no account or server connection</div><div class="balance" id="balance">1,000</div><div class="sub">Available fictional credits</div><div class="betrow"><label for="bet">Table stake</label><input id="bet" type="number" min="10" max="500" step="10" value="50"></div><div class="sub">Stake range: 10–500 credits. One 52-card deck per hand; dealer hits soft 17. Wins, including natural blackjack, pay even money in this first rules slice. No splits or doubles in this first table.</div></section>
       <section class="panel"><h3>On the floor</h3><div class="station"><span>Blackjack · Table 01</span><em>Open</em></div><div class="station closed"><span>Roulette salon</span><em>Coming later</em></div><div class="station closed"><span>Slots gallery</span><em>Coming later</em></div><div class="station closed"><span>Poker room</span><em>Coming later</em></div><p class="sub">The casino is a venue in the wider simulated city—not the whole economy. Workers, businesses, markets and everyday exchange belong in the same world.</p></section>
     </aside>
   </main>
@@ -88,7 +88,7 @@ permalink: /casino/
   const p=total(player),d=total(dealer),playerNatural=player.length===2&&p===21,dealerNatural=dealer.length===2&&d===21;
   if(p>21){$('message').textContent='Bust. The house takes the stake.'}
   else if(playerNatural&&dealerNatural){balance+=stake;$('message').textContent='Both hands are blackjack. Push; your stake is returned.'}
-  else if(playerNatural){balance+=stake*2.5;$('message').textContent='Blackjack! Your stake and 3:2 winnings are returned.'}
+  else if(playerNatural){balance+=stake*2;$('message').textContent='Blackjack! Natural win at even money under the current Economy rules.'}
   else if(dealerNatural){$('message').textContent='Dealer blackjack. The stake stays with the house.'}
   else if(d>21||p>d){balance+=stake*2;$('message').textContent='You win. Your stake and 1:1 winnings are returned.'}
   else if(p===d){balance+=stake;$('message').textContent='Push. Your stake is returned.'}
