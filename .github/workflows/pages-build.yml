@@ -40,8 +40,10 @@ jobs:
           source: ./docs
           destination: ./_site
 
-      - name: Make Jekyll output writable for stamping
-        run: sudo chmod -R u+rwX _site
+      - name: Transfer Jekyll output to the runner for stamping
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          chmod -R u+rwX _site
 
       - name: Stamp and validate the Workshop experience
         env:
@@ -98,7 +100,6 @@ jobs:
                       raise SystemExit(f"Cannot safely stamp complete HTML document: {page}")
                   source = source.replace("</head>", signature.split("</style>", 1)[0] + "</style></head>", 1)
                   source = source.replace("</body>", signature.split("</style>", 1)[1] + "</body>", 1)
-                  page.chmod(page.stat().st_mode | 0o200)
                   page.write_text(source, encoding="utf-8")
               verified = page.read_text(encoding="utf-8")
               if 'id="singularity-jazz-hands"' not in verified or 'href="https://trentbest.github.io/StoryBuilder/"' not in verified:
