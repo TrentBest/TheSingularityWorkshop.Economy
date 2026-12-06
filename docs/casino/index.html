@@ -104,7 +104,7 @@ permalink: /casino/
   const n=Number($('bet').value);
   if(!Number.isInteger(n)||n<10||n>500||n>balance){$('message').textContent='Choose a whole-number stake from 10 to 500 within your available credits.';return}
   makeShoe();stake=n;balance-=stake;player=[draw(),draw()];dealer=[draw(),draw()];dealerRevealed=false;active=true;buttons(true);$('message').textContent='Your move. Hit for another card or stand on this hand.';render();
-  if(total(player)===21||total(dealer)===21)dealerTurn();
+  if(total(player)===21||total(dealer)===21)settle();
  };
  $('deal').addEventListener('click',begin);
  $('hit').addEventListener('click',()=>{if(!active)return;player.push(draw());render();if(total(player)>=21){if(total(player)===21)dealerTurn();else settle()}});
