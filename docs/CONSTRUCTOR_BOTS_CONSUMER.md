@@ -1,6 +1,6 @@
 # ConstructorBots consumer contract
 
-**Status:** First downstream game consumer implemented at source level · adapter tests passed in ConstructorBots Simulation #72/#73 · six-station financial visitor artifact passed Pages #154; supplier replay fixture passed Pages #155; refreshed status-panel artifact Pages #156 queued  
+**Status:** First downstream game consumer implemented at source level · exact-SHA Simulation #75 passed · Pages #161 passed the deterministic scenario, source-derived financial projection, and artifact upload · five operation receipts include two exact idempotent replays · artifact not deployed  
 **Owner:** ConstructorBots owns the game simulation; [TheSingularityWorkshop.Economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy) owns reusable financial-domain primitives.
 
 ## What / why
