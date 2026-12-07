@@ -104,62 +104,35 @@ No live checkout, payment processing, payout, tax calculation/remittance, shippi
 
 ## Implementation status
 
-The first domain increment is now present on `development`:
+**Implemented domain slice:** the provider-neutral creator catalog now has canonical product, variant, shop, media-reference, and catalog-state types; immutable creator edit operations; and deterministic schema-v1 export/import. This is a useful local catalog domain, not a production storefront.
 
-- `CommerceProductKind` distinguishes physical, digital, service, and bundle products. `Unspecified` remains available for compatibility with existing items whose kind has not been classified.
-- `CommerceVariant` provides a stable variant identity, parent product identity, optional seller SKU, and immutable option values.
-- `CommerceItem` snapshots variants and validates product ownership, duplicate variant IDs, duplicate seller SKUs, and malformed option sets.
-- Focused tests cover the new contracts and legacy construction behavior.
+### Current source contract
 
-This does **not** yet implement the complete portable catalog contract. In particular, deterministic export/import, schema compatibility, conflict-safe persistence, offer/availability separation, and storefront rendering remain open work. A first immutable creator editing API is now implemented; it returns new snapshots rather than mutating a catalog in place. The existing `CommerceItem.Price` is retained for compatibility; moving pricing into contextual offers requires a separately designed additive migration rather than silently changing existing semantics.
+- CommerceItem identifies the seller-owned product and retains the existing Money price field for compatibility. It also carries product kind, optional external/MicroBundle references, description, category, tags, media references, catalog state, and a snapshot of variants.
+- CommerceVariant has stable identity separate from the optional seller SKU, parent product identity, and immutable option values. Product constructors validate ownership, duplicate variant IDs, duplicate SKUs, duplicate tags, and duplicate media-reference IDs.
+- EconomyShop owns a validated immutable snapshot of a creator's products. Every product seller must match the shop owner.
+- CreatorShopCatalogEditor supports add/replace/remove/rename product; focused description/category/tag/media/catalog-state edits; add/replace/remove variants; variant SKU/options edits; and shop rename. Each operation returns a new validated shop snapshot and leaves the supplied snapshot unchanged.
+- CreatorShopCatalog exports schema identifier urn:the-singularity-workshop:economy:creator-shop-catalog, schema version 1. Products, variants, option keys, tags, and media references are serialized in deterministic order. Import reconstructs stable shop, owner, product, and variant identities; validates nested data; supports earlier version-one documents that omit optional fields; and rejects unsupported schema/version or conflicting content for an existing shop identity.
+- The current schema includes shop metadata; product identity/seller/name; legacy Money amount and currency code; kind; external/MicroBundle references; variants/options; description/category/tags; media-reference metadata; and catalog state.
 
-The next local implementation increment now adds `CreatorShopCatalog`:
+### Still outside the implementation
 
-- A versioned schema identifier and initial schema version are explicit in every export.
-- Export ordering is deterministic across products, variants, and variant option keys.
-- Shop, owner, product, and variant IDs round-trip unchanged.
-- Import reconstructs the current shop/product/variant domain model without performing persistence, publication, checkout, stock reservation, payment, or fulfillment.
-- Re-importing identical canonical content into the same shop returns the existing shop unchanged. Different content under the same shop ID, or a different shop ID, is rejected rather than overwritten.
-- Unknown schema identifiers and unsupported schema versions fail closed.
+- MarketplaceOffer is currently an immutable reference record (item, marketplace identity, creation time), not a listing lifecycle manager. There is no offer terms/validity/availability state, moderation, publish/withdraw, order, acceptance, or refund workflow.
+- CommerceItem.Price remains product-level legacy Money metadata. It is not a contextual offer price and is not the typed SimulatedAmount used by SimulationPurchaseBook. Moving price into offer terms requires a separately designed additive migration; do not silently change current semantics.
+- SimulationPurchaseBook provides a separate single-item process-local stock/ledger operation. It does not make the creator catalog durable, multi-item, distributed, or fulfill a digital/physical entitlement.
+- There is no durable catalog persistence, synchronization, public storefront host, browser renderer, media upload/storage/delivery, MicroBundle resolution, payment integration, tax/shipping, or fulfillment.
+- Unknown optional JSON properties are ignored by the current reader; no general forward-compatibility guarantee is made for unknown required semantics.
+- The creator composition proof remains a test-owned fixture. It is not a production WebPage/Experience integration or storefront renderer.
 
-This first schema deliberately serializes only data represented by the current domain model: shop metadata, products, current `CommerceItem.Price`, product kind, external/MicroBundle references, and variants/options. Offers, media collections, availability observations, fulfillment declarations, and durable conflict-safe storage are not yet implemented. Unknown optional JSON properties are ignored by the current reader; no forward-compatibility guarantee is made for unknown required semantics.
+### Evidence
 
-Latest verified source increment: `c80225dbaa5fa5ec5f4bf110c25470b7cb583ee5`. The focused catalog tests cover deterministic ordering, identity round trips, same-content idempotency, shop identity/content conflicts, unsupported schemas, seller/owner mismatch, and malformed documents. .NET Tests run [47288273459](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273459) passed all 208 tests and both package-documentation checks. Pages build [47288274279](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288274279) passed; its deployment job was skipped. Sith Policy run [47288273710](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47288273710) remains blocked by the extra `feature/production-capability` branch. Pages deployment remains manually gated.
+- [Commerce and creator-shop API](API/CommerceAndShop.md)
+- [Commerce and creator-shop UML](UML/CommerceAndShopUML.md)
+- [Commerce source](../src/TheSingularityWorkshop.Economy/Commerce.cs)
+- [Shop and editor source](../src/TheSingularityWorkshop.Economy/CreatorShopCatalogEditor.cs)
+- [Serialization source](../src/TheSingularityWorkshop.Economy/CreatorShopCatalog.cs)
+- [Catalog and editor tests](../tests/TheSingularityWorkshop.Economy.Tests/CreatorShopCatalogTests.cs)
+- [Variant tests](../tests/TheSingularityWorkshop.Economy.Tests/CommerceVariantTests.cs)
+- [Purchase book API](API/SimulationPurchaseBook.md)
 
-
-### Immutable creator editing API
-
-The next increment adds [CreatorShopCatalogEditor](../src/TheSingularityWorkshop.Economy/CreatorShopCatalogEditor.cs) with explicit snapshot operations:
-
-- Add a product only when its stable product ID is not already present.
-- Replace a product only when that same stable ID already exists; replacement cannot silently become an add or identity change.
-- Remove a product by stable ID; an unknown ID is reported rather than treated as a successful no-op.
-- Rename a shop while preserving its shop ID, owner, and product identities.
-- Every operation returns a new validated `EconomyShop` snapshot. The prior snapshot and its product collection remain unchanged.
-
-The editor has no persistence, concurrency control, storefront renderer, publication, checkout, inventory, payment, or fulfillment behavior. It is a domain editing primitive, not a complete creator application. Tests cover add/replace/remove/rename, stable identity, validation failures, snapshot immutability, and export/import after an edit.
-
-
-### Creator listing metadata (additive schema version 1)
-
-The next increment extends each product with optional description, category, tags, media references, and a local catalog-entry state. These fields describe creator-authored listing content; they do not change product identity.
-
-- CommerceMediaReference is a stable media pointer (ID, URI, optional media type, optional alternative text). It does not upload, own, validate, or store the referenced bytes.
-- Tags and media references are snapshotted; duplicate tag values (case-insensitive) and duplicate media IDs within one product are rejected.
-- CommerceCatalogEntryState distinguishes unspecified, draft, active, and archived catalog intent. Active means eligible for a creator-selected presentation only; it does not assert public hosting, publication, stock, or purchasability.
-- Description, category, tags, media, and state are serialized deterministically in the existing schema version 1. Existing version-1 documents that omit newer optional fields—including earlier documents without variants—remain importable and default those collections to empty and state to unspecified.
-- This remains metadata and portable references only. There is no binary media storage, media upload, storefront renderer, persistence, offer lifecycle, inventory, checkout, payment, or fulfillment implementation.
-
-### Focused immutable listing edits
-
-The editor now also exposes focused product-listing operations: `RenameProduct`, `SetDescription`, `SetCategory`, `SetTags`, `SetMedia`, and `SetCatalogState`. Each operation identifies the product by its stable `CommerceItemId` and returns a new shop snapshot. The operations preserve the product ID, seller, price, external/MicroBundle references, product kind, and variants; they change only the named listing field. Passing null to description/category clears that optional value, and passing null to tags/media clears the corresponding collection. Invalid values and unknown product IDs fail rather than silently succeeding.
-
-These are domain-level edit primitives, not a creator-facing UI, persistence layer, concurrency-control mechanism, publication workflow, or commerce execution path. Tests cover preservation of canonical identity and price, immutable prior snapshots, collection replacement/clearing, and invalid or missing targets.
-
-### Focused immutable variant edits
-
-The editor now supports variant-level operations: `AddVariant`, `ReplaceVariant`, `RemoveVariant`, `SetVariantSku`, and `SetVariantOptions`. Every operation is scoped by the stable parent `CommerceItemId`; variant replacement must retain the target variant's stable ID and parent product ID. SKU and option edits preserve variant identity, while the `CommerceItem` constructor continues to enforce unique variant IDs, unique non-empty SKUs (case-insensitive), and valid immutable option snapshots.
-
-All operations return a new shop/product snapshot and leave earlier snapshots unchanged. Unknown product or variant IDs fail explicitly. A SKU may be cleared with null; malformed SKU values and collisions with another variant are rejected. This does not create inventory records or imply that SKU values are globally unique across sellers or shops.
-
-Focused tests cover add/replace/remove, SKU and option edits, stable identity and parent ownership, duplicate IDs/SKUs, unknown variants, and preservation of product identity/pricing. The catalog schema remains version 1; no parallel versioned product shape is introduced.
+The NuGet package includes the dedicated API and UML pages; package-content validation is part of the .NET workflow. Exact-head verification is reported by the repository's current Actions runs, not by a stale historical run ID.
