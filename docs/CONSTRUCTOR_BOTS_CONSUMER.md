@@ -1,6 +1,6 @@
 # ConstructorBots consumer contract
 
-**Status:** First downstream game consumer selected · design/coordination contract · no source-level consumer yet  
+**Status:** First downstream game consumer implemented at source level · exact-head verification pending  
 **Owner:** ConstructorBots owns the game simulation; [TheSingularityWorkshop.Economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy) owns reusable financial-domain primitives.
 
 ## What / why
@@ -24,7 +24,7 @@ The dependency must not turn Economy into the game engine. ConstructionBots rema
 
 ## First vertical slice
 
-The first consumer should be a deterministic headless scenario with finite initial capital:
+The first consumer now includes a deterministic headless treasury adapter and fixture with finite initial capital:
 
 1. Define one fixture-owned fictional currency and one or more player/treasury accounts using Economy types.
 2. Issue the fixture's starting capital once through Economy's ledger; do not create passive income.
@@ -59,12 +59,12 @@ The first reusable coordinator is tracked by [Economy #31](https://github.com/Tr
 
 The Economy project currently declares package version `0.1.0-alpha.1`; that declaration is not proof the package exists on NuGet. No package publication is authorized or implied.
 
-Before adding a package reference, verify the actual feed state and choose a reproducible development dependency path. The candidate must target Economy's `development` source and record its exact SHA. Do not point active development at an unverified released package or silently use stale `master` source.
+ConstructorBots consumes Economy through a Git submodule at `dependencies/TheSingularityWorkshop.Economy`. The `.gitmodules` entry tracks `development`; the gitlink pins the exact source SHA `f4acb70313e5092b31d37d98c49624483b1ee03c`. ConstructorBots simulation and Pages workflows initialize submodules recursively. Update the dependency deliberately, review the new Economy commit, run both repositories' tests, and commit the changed gitlink. Do not substitute an unverified NuGet package or stale `master` source.
 
 The initial integration is incomplete until:
-- both repositories can build reproducibly against the same exact Economy commit;
+- both repositories can build reproducibly against the same exact Economy commit (the first candidate is currently being verified);
 - local developer instructions and CI use the same dependency path;
-- tests exercise actual Economy types, not copied stand-ins;
+- tests exercise actual Economy types through ConstructionTreasury, not copied stand-ins;
 - both repositories' documentation and Pages evidence distinguish financial and physical facts.
 
 ## Explicit non-goals
