@@ -40,6 +40,9 @@ jobs:
           source: ./docs
           destination: ./_site
 
+      - name: Verify Exchange Hall arrival conformance
+        run: node --test tests/pages/exchange-arrival.test.mjs
+
       - name: Transfer Jekyll output to the runner for stamping
         run: |
           sudo chown -R "$(id -u):$(id -g)" _site
@@ -104,6 +107,25 @@ jobs:
               verified = page.read_text(encoding="utf-8")
               if 'id="singularity-jazz-hands"' not in verified or 'href="https://trentbest.github.io/StoryBuilder/"' not in verified:
                   raise SystemExit(f"Jazz Hands signature or StoryBuilder return route missing: {page}")
+
+          declaration_path = output / "exchange-destination.json"
+          if not declaration_path.is_file():
+              raise SystemExit("Exchange Hall destination declaration is missing.")
+          declaration = json.loads(declaration_path.read_text(encoding="utf-8"))
+          expected_beats = ["arrival", "purpose", "composition", "proof", "handoff"]
+          declared_beats = [beat.get("id") for beat in declaration.get("beats", [])]
+          if declared_beats != expected_beats:
+              raise SystemExit(f"Exchange Hall beat order drift: {declared_beats}")
+          sequence_source = Path("docs/assets/exchange-arrival-sequence.mjs").read_text(encoding="utf-8")
+          landing_source = (output / "index.html").read_text(encoding="utf-8")
+          for beat_id in expected_beats:
+              if f'id: "{beat_id}"' not in sequence_source:
+                  raise SystemExit(f"Arrival sequence is missing beat: {beat_id}")
+          for required in ("exchange-arrival", "skip-arrival", "replay-arrival", "proof-detail"):
+              if f'id="{required}"' not in landing_source:
+                  raise SystemExit(f"Exchange Hall landing page is missing required control: {required}")
+          declaration["sourceRevision"] = os.environ["SOURCE_SHA"]
+          declaration_path.write_text(json.dumps(declaration, indent=2) + "\\n", encoding="utf-8")
 
           record = {
               "schema": "economy.pages-build.v1",
