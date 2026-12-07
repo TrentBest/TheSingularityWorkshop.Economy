@@ -33,8 +33,23 @@ Concept and boundaries: [Project finance and capital planning](../PROJECT_FINANC
 - `ProjectInvoice` records a supplier claim linked to a cost record and its validation status. It is not proof of payment.
 - `ProjectPayment` links a payment record to a `SimulationLedgerReceipt`. The receipt must describe a transfer and match the payment amount exactly.
 
+## Project coordinator
+
+`ProjectFinanceBook` is the first process-local aggregate over the records above.
+
+- `RegisterProject` atomically registers a project and its version-one baseline.
+- `AddBaseline` appends the next sequential revision; project currency cannot change and prior snapshots remain inspectable.
+- `RegisterFunding` aggregates typed commitments, retaining conditional commitments separately from unconditional commitments.
+- `RecordCost` requires a budget-line identity found in the project's baseline history and preserves the evidence reference.
+- `RegisterInvoice` requires a recognized cost in the same project/currency; cumulative active invoices cannot exceed that cost.
+- `RecordPayment` requires a validated invoice, an existing transfer receipt, matching currency, and cumulative payments no greater than the invoice. A ledger receipt can be linked to only one payment.
+- Every mutating method requires a stable operation ID. Exact retries are no-ops; reuse with a different request fingerprint is rejected.
+- `GetSnapshot` returns immutable record collections and derived budget, unconditional funding commitment, incurred-cost, validated-invoice, paid, remaining-budget, and outstanding-payable totals.
+
+The book records and reconciles references; it does **not** call `SimulationLedger.Transfer`, verify the receipt against a live ledger instance, infer host authorization, or provide durable/concurrent multi-process transactions. Funding commitments are not receipts, and the snapshot does not claim cash received or available cash. Actual ledger transfer must be performed by the host/Experience before recording a payment.
+
 ## Current limitations
 
-The current types do not aggregate commitments, enforce project-level spending authority, track cumulative partial payments, reconcile invoices, calculate forecasts, manage change requests, or close projects. They do not model debt liabilities, equity rights, tax, interest schedules, or accounting statements. Those are subsequent capabilities and must not be inferred from these records.
+The current coordinator aggregates commitments, recognized costs, invoices, and partial payment references and derives a bounded financial snapshot. It does not enforce project-level spending authority, calculate time-phased forecasts, manage change requests, or close projects. They do not model debt liabilities, equity rights, tax, interest schedules, or accounting statements. Those are subsequent capabilities and must not be inferred from these records.
 
 All amounts in this initial vertical are typed fictional-currency amounts. Real-money execution is excluded.
