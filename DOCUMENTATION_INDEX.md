@@ -33,7 +33,7 @@ The README is the public front door. These guides have different jobs; use the o
 | Inspect typed fictional currency and simulated custody | [Simulation ledger](src/TheSingularityWorkshop.Economy/SimulationLedger.cs) and [ledger invariant tests](tests/TheSingularityWorkshop.Economy.Tests/SimulationLedgerTests.cs) |
 | Inspect project, budget, funding, cost, invoice, and simulated payment contracts | [Project finance API](docs/API/ProjectFinance.md), [project finance UML](docs/UML/ProjectFinanceUML.md), and [project finance tests](tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceTests.cs) |
 | Understand the implemented team, competitor, and competition lifecycle primitives | [Competition/team UML](docs/UML/CompetitionUML.md), [single-elimination bracket UML](docs/UML/TournamentBracketUML.md), and [tests](tests/TheSingularityWorkshop.Economy.Tests/CompetitionTests.cs) |
-| Browse public API type coverage | [API reference index](docs/API/README.md) |
+| Browse public API type coverage | [API reference index](docs/API/README.md), [Commerce and creator-shop API](docs/API/CommerceAndShop.md), [Currency model API](docs/API/CurrencyModel.md) |
 | Browse UML and evidence coverage | [UML inventory](docs/UML/README.md) |
 | Read the ledger API and structural neighborhood | [SimulationLedger API](docs/API/SimulationLedger.md) and [SimulationLedger UML](docs/UML/SimulationLedgerUML.md) |
 | Run tests and verify package contents | [Test project](tests/TheSingularityWorkshop.Economy.Tests/TheSingularityWorkshop.Economy.Tests.csproj) and [CI workflow](.github/workflows/dotnet-tests.yml) |
