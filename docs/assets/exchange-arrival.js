@@ -2,7 +2,7 @@ import {
   arrivalBeats,
   arrivalDurationMs,
   beatIndexAt
-} from "./exchange-arrival-sequence.js";
+} from "./exchange-arrival-sequence.mjs";
 
 const overlay = document.querySelector("#exchange-arrival");
 const replay = document.querySelector("#replay-arrival");
