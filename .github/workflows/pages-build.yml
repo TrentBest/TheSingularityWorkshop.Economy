@@ -125,7 +125,7 @@ jobs:
               if f'id="{required}"' not in landing_source:
                   raise SystemExit(f"Exchange Hall landing page is missing required control: {required}")
           declaration["sourceRevision"] = os.environ["SOURCE_SHA"]
-          declaration_path.write_text(json.dumps(declaration, indent=2) + "\\n", encoding="utf-8")
+          declaration_path.write_text(json.dumps(declaration, indent=2) + "\n", encoding="utf-8")
 
           record = {
               "schema": "economy.pages-build.v1",
