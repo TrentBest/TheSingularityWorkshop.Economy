@@ -68,7 +68,7 @@ The tests exercise explicit issuance, two-account transfer conservation, three-a
 
 `CasinoWagerBook` is composed with registered house-reserve, wager-escrow, and payouts-owed accounts. `PlaceWager` transfers a positive stake from the player's chip account into escrow. `ResolveWager` accepts an explicit outcome and gross payout: loss requires zero, push returns exactly the stake, and win requires a gross payout greater than the stake. Win settlement debits the house reserve by net winnings and credits payouts owed by the gross payout, while debiting escrow by the original stake. `ClaimPayout` transfers the payable amount to the player's chip account once.
 
-Every transition has a caller-supplied operation ID, and every wager has its own stable wager ID. This coordinator is process-local and volatile; it does not generate random outcomes, enforce table limits, persist state, or recover after a crash. A future game engine must supply deterministic/reproducible outcomes and explicit rules rather than asking this accounting component to invent them.
+Every transition has a caller-supplied operation ID, and every wager has its own stable wager ID. This coordinator is process-local and volatile; it does not generate random outcomes, enforce table limits, persist state, or recover after a crash. Cancellation returns a stake only while the wager is unresolved; it does not replace host/game policy or provide durable compensation after a process crash. A future game engine must supply deterministic/reproducible outcomes and explicit rules rather than asking this accounting component to invent them.
 
 ### Blackjack round lifecycle
 
