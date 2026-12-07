@@ -20,11 +20,36 @@
     ]
   },
   "beats": [
-    { "id": "arrival", "title": "Welcome to the Exchange.", "asset": "assets/exchange-hall.css" },
-    { "id": "purpose", "title": "Value moves by declared rules.", "asset": "assets/exchange-arrival-sequence.js" },
-    { "id": "composition", "title": "One Workshop. Distinct authorities.", "asset": "assets/exchange-arrival-sequence.js" },
-    { "id": "proof", "title": "Follow the value. Inspect the receipt.", "asset": "assets/exchange-arrival-sequence.js" },
-    { "id": "handoff", "title": "Choose an instrument.", "asset": "assets/exchange-arrival-sequence.js" }
+    {
+      "id": "arrival",
+      "title": "Welcome to the Exchange.",
+      "asset": "assets/exchange-hall.css",
+      "caption": "Enter the Market Hall: a place to inspect how value, resources, and obligations move through explicit economic operations."
+    },
+    {
+      "id": "purpose",
+      "title": "Value moves by declared rules.",
+      "asset": "assets/exchange-arrival-sequence.mjs",
+      "caption": "Economy supplies provider-neutral accounts, typed fictional amounts, transfers, production, and market primitives. It does not grant a host a permission to execute them."
+    },
+    {
+      "id": "composition",
+      "title": "One Workshop. Distinct authorities.",
+      "asset": "assets/exchange-arrival-sequence.mjs",
+      "caption": "Experiences owns world policy and inventory meaning. Economy owns economic semantics. Physics owns physical constraints. StoryBuilder connects the visitor journey—not the runtimes."
+    },
+    {
+      "id": "proof",
+      "title": "Follow the value. Inspect the receipt.",
+      "asset": "assets/exchange-arrival-sequence.mjs",
+      "caption": "The C# wager book can place a stake in escrow, resolve it, or explicitly cancel an unresolved wager and return its simulated stake. The current objects remain process-local."
+    },
+    {
+      "id": "handoff",
+      "title": "Choose an instrument.",
+      "asset": "assets/exchange-arrival-sequence.mjs",
+      "caption": "Inspect the tested wager lifecycle, compose a production recipe, or follow project-finance records—then return to the Workshop archive."
+    }
   ],
   "proof": [
     {
@@ -35,7 +60,7 @@
     },
     {
       "claim": "The cancellation operation records its reason and receipt, and exact retries are idempotent.",
-      "classification": "verified",
+      "classification": "implemented",
       "source": "src/TheSingularityWorkshop.Economy/CasinoWagerBook.cs",
       "test": "tests/TheSingularityWorkshop.Economy.Tests/CasinoWagerBookTests.cs"
     },
@@ -49,7 +74,7 @@
   "controls": [
     "Skip / Explore now dismisses the silent opening.",
     "Replay arrival restarts the five-beat introduction.",
-    "Settlement and cancellation controls switch the source-backed lifecycle explanation.",
+    "Settlement, cancellation, escrow, and operation-identity controls switch the source-backed lifecycle explanation.",
     "All controls are keyboard reachable; the opening returns focus to the main experience."
   ],
   "audio": {
