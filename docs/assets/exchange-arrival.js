@@ -18,15 +18,25 @@ const proofButtons = [...document.querySelectorAll("[data-proof-path]")];
 
 function showProofPath(path) {
   if (!proofDetail || proofButtons.length === 0) return;
-  const copy = path === "cancel"
-    ? {
-        title: "Explicit cancellation",
-        body: "For an unresolved wager, CancelWager moves the full simulated stake from escrow back to the player's chip account and records the operation ID, reason, and cancellation receipt. A resolved wager cannot be cancelled."
-      }
-    : {
-        title: "Settlement and claim",
-        body: "A wager is placed into escrow, resolved against a declared outcome, and any amount owed is claimed through a separate operation. Resolution and claim have distinct operation identities; an exact retry replays its receipt."
-      };
+  const copy = {
+    settle: {
+      title: "Settlement and claim",
+      body: "A wager is placed into escrow, resolved against a declared outcome, and any amount owed is claimed through a separate operation. Resolution and claim have distinct operation identities; an exact retry replays its receipt."
+    },
+    cancel: {
+      title: "Explicit cancellation",
+      body: "For an unresolved wager, CancelWager moves the full simulated stake from escrow back to the player's chip account and records the operation ID, reason, and cancellation receipt. A resolved wager cannot be cancelled."
+    },
+    escrow: {
+      title: "Escrow custody",
+      body: "Placement transfers the player's simulated chip stake into the configured escrow account. Resolution routes the stake according to the declared outcome; cancellation returns the unresolved stake. The ledger balances are checked by the C# tests."
+    },
+    identity: {
+      title: "Operation identity",
+      body: "Place, resolve, claim, and cancel use distinct operation identities. An exact retry replays its receipt; conflicting payloads, reused identities across lifecycle phases, and attempts to cancel a resolved wager are rejected."
+    }
+  }[path];
+  if (!copy) return;
   proofDetail.replaceChildren();
   const heading = document.createElement("strong");
   heading.textContent = copy.title;
