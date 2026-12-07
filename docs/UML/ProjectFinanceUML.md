@@ -62,7 +62,7 @@ classDiagram
       +SimulatedAmount Amount
       +SimulationLedgerReceipt LedgerReceipt
     }
-    class SimulationLedger {
+    class ProjectFinanceBook {\n      +RegisterProject()\n      +AddBaseline()\n      +RegisterFunding()\n      +RecordCost()\n      +RegisterInvoice()\n      +RecordPayment()\n      +GetSnapshot()\n    }\n    class ProjectFinanceSnapshot {\n      +decimal CurrentBudget\n      +decimal UnconditionalFundingCommitted\n      +decimal IncurredCost\n      +decimal ValidatedInvoiceAmount\n      +decimal PaidAmount\n      +decimal BudgetRemainingAfterIncurredCost\n      +decimal ValidatedPayablesRemaining\n    }\n    class SimulationLedger {
       +Issue()
       +Transfer()
       +Retire()
@@ -75,7 +75,7 @@ classDiagram
     CapitalProject "1" --> "*" ProjectCostRecord
     ProjectCostRecord "1" --> "*" ProjectInvoice
     ProjectInvoice "1" --> "*" ProjectPayment
-    ProjectPayment --> SimulationLedger : references transfer receipt
+    ProjectPayment --> SimulationLedger : references transfer receipt\n    ProjectFinanceBook --> CapitalProject : coordinates\n    ProjectFinanceBook --> ProjectBudgetBaseline : retains revisions\n    ProjectFinanceBook --> ProjectFundingCommitment : aggregates\n    ProjectFinanceBook --> ProjectCostRecord : aggregates\n    ProjectFinanceBook --> ProjectInvoice : reconciles\n    ProjectFinanceBook --> ProjectPayment : accumulates\n    ProjectFinanceBook --> ProjectFinanceSnapshot : projects
 ```
 
 ## Boundary rules
