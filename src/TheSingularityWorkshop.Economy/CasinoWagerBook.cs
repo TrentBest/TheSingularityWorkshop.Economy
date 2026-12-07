@@ -338,11 +338,17 @@ public sealed record CasinoWager(
     Guid? ResolutionOperationId,
     SimulationLedgerReceipt? ResolutionReceipt,
     Guid? ClaimOperationId = null,
-    SimulationLedgerReceipt? ClaimReceipt = null,
-    Guid? CancelOperationId = null,
-    string? CancellationReason = null,
-    SimulationLedgerReceipt? CancellationReceipt = null)
+    SimulationLedgerReceipt? ClaimReceipt = null)
 {
+    /// <summary>Operation identity for an explicit unresolved-wager cancellation.</summary>
+    public Guid? CancelOperationId { get; init; }
+
+    /// <summary>Caller-supplied reason recorded when an unresolved wager is cancelled.</summary>
+    public string? CancellationReason { get; init; }
+
+    /// <summary>Ledger receipt for the escrow-to-player stake return.</summary>
+    public SimulationLedgerReceipt? CancellationReceipt { get; init; }
+
     /// <summary>True when an unresolved wager's stake has been returned to its participant.</summary>
     public bool IsCancelled => CancelOperationId.HasValue;
 
