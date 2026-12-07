@@ -114,6 +114,9 @@ public sealed class ProjectFinanceBook
                 throw new InvalidOperationException("Only submitted, validated, or disputed invoices can be registered.");
             if (_invoices.ContainsKey(invoice.Id))
                 throw new InvalidOperationException("The invoice is already registered.");
+            var previouslyInvoiced = _invoices.Values.Where(x => x.CostRecordId == cost.Id && x.Status != ProjectInvoiceStatus.Rejected && x.Status != ProjectInvoiceStatus.Cancelled).Sum(x => x.Amount.Value);
+            if (checked(previouslyInvoiced + invoice.Amount.Value) > cost.Amount.Value)
+                throw new InvalidOperationException("Cumulative invoices cannot exceed the recognized cost.");
             _invoices.Add(invoice.Id, invoice);
             CommitOperation(operationId, fingerprint);
         }
