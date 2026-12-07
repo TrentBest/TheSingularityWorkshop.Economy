@@ -1,6 +1,6 @@
 # ConstructorBots consumer contract
 
-**Status:** First downstream game consumer implemented at source level · adapter tests passed in ConstructorBots Simulation #72 · financial projection passed Pages #147 · final visitor UI verification pending  
+**Status:** First downstream game consumer implemented at source level · adapter tests passed in ConstructorBots Simulation #72/#73 · six-station financial visitor artifact passed Pages #154  
 **Owner:** ConstructorBots owns the game simulation; [TheSingularityWorkshop.Economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy) owns reusable financial-domain primitives.
 
 ## What / why
