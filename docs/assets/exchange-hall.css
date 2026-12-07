@@ -46,6 +46,7 @@ body.exchange-hall {
   color:#f0d69b; font:700 .62rem/1.2 ui-monospace,monospace; letter-spacing:.08em;
 }
 .hall-art {
+  margin:0;
   position:relative; min-height:310px; overflow:hidden; border:1px solid var(--hall-line);
   border-radius:1.3rem; background:
     linear-gradient(120deg,rgba(9,18,30,.25),rgba(9,18,30,.9)),
