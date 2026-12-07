@@ -140,4 +140,24 @@ public sealed class ProjectFinanceBookTests
         Assert.Throws<InvalidOperationException>(() => book.AddBaseline(invalid, Guid.NewGuid()));
         Assert.Equal(2, book.GetSnapshot(project.Id).Baselines.Count);
     }
+
+    [Fact]
+    public void SnapshotPreservesNegativeBudgetVarianceInsteadOfHidingOverrun()
+    {
+        var (book, project, _, _, _) = CreateValidatedInvoice(cost: 250m, invoice: 100m);
+        var snapshot = book.GetSnapshot(project.Id);
+        Assert.Equal(-50m, snapshot.BudgetRemainingAfterIncurredCost);
+        Assert.Equal(250m, snapshot.IncurredCost);
+    }
+
+    [Fact]
+    public void OneLedgerReceiptCannotSettleTwoProjectPayments()
+    {
+        var (book, project, currency, _, invoice) = CreateValidatedInvoice();
+        var receiptId = Guid.NewGuid();
+        book.RecordPayment(Payment(project, invoice, currency, 10m, receiptId), Guid.NewGuid());
+        Assert.Throws<InvalidOperationException>(() =>
+            book.RecordPayment(Payment(project, invoice, currency, 10m, receiptId), Guid.NewGuid()));
+        Assert.Single(book.GetSnapshot(project.Id).Payments);
+    }
 }
