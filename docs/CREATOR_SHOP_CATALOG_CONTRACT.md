@@ -1,6 +1,6 @@
 # Creator Shop Catalog Contract
 
-**Status:** design contract for the creator-owned storefront workstream tracked by [Economy #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36). This document describes the next domain boundary; it is not a claim that the types, editor, persistence, renderer, or storefront host already exist.
+**Status:** the canonical catalog types, immutable editor, and schema-v1 export/import are implemented on development. This document records the implemented local domain slice and the remaining creator-storefront boundary tracked by [Economy #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36); durable persistence, publication, renderer, and storefront host are not implemented.
 
 ## The creator owns the shop
 
