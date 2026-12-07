@@ -15,6 +15,32 @@ const progress = document.querySelector("#arrival-progress");
 const progressTrack = document.querySelector("#arrival-progress-track");
 const proofDetail = document.querySelector("#proof-detail");
 const proofButtons = [...document.querySelectorAll("[data-proof-path]")];
+const viewButtons = [...document.querySelectorAll("[data-view-target]")];
+const views = [...document.querySelectorAll("[data-view]")];
+
+function showView(viewId, updateLocation = false) {
+  const target = views.find(view => view.dataset.view === viewId);
+  if (!target) return;
+  for (const view of views) view.hidden = view !== target;
+  for (const button of viewButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.viewTarget === viewId));
+  }
+  target.focus({ preventScroll: true });
+  if (updateLocation && window.location.hash !== `#${viewId}`) {
+    window.location.hash = viewId;
+  }
+}
+
+for (const button of viewButtons) {
+  button.addEventListener("click", () => showView(button.dataset.viewTarget, true));
+}
+const requestedView = window.location.hash.slice(1);
+showView(views.some(view => view.dataset.view === requestedView) ? requestedView : "floor");
+window.addEventListener("hashchange", () => {
+  const nextView = window.location.hash.slice(1);
+  if (views.some(view => view.dataset.view === nextView)) showView(nextView);
+});
+
 
 function showProofPath(path) {
   if (!proofDetail || proofButtons.length === 0) return;
@@ -105,7 +131,7 @@ if (overlay && replay && skip && title && caption && label && counter && progres
 
   skip.addEventListener("click", finish);
   replay.addEventListener("click", play);
-  const isLanding = !window.location.hash || window.location.hash === "#exchange";
+  const isLanding = !window.location.hash || window.location.hash === "#exchange" || window.location.hash === "#floor";
   if (!hasSeen() && isLanding) play();
 }
 
