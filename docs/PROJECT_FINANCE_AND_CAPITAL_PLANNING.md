@@ -231,6 +231,8 @@ All values are fictional and non-redeemable. The scenario is deterministic, repl
 
 ## 13 — Implementation sequence
 
+**Current implementation checkpoint:** the immutable vocabulary and first process-local `ProjectFinanceBook` coordinator are implemented. The coordinator registers projects and sequential baseline revisions, aggregates funding commitments and recognized costs, validates invoices against cost records, accumulates partial payments against transfer receipts, and exposes a snapshot. It does not execute transfers, verify receipts against a live ledger instance, establish host authority, record funding cash receipts, time-phase forecasts, manage change requests, or close projects.
+
 1. **Vocabulary and invariants:** project identity, work/cost breakdown, budget baseline, funding source and commitment, approval, obligation, incurred cost, invoice, payment reference, forecast, and closeout.
 2. **Project control model:** baseline versions, budget allocations, authorized changes, commitments, and budget availability calculations.
 3. **Funding model:** source restrictions, committed/received/available states, and explicit liability semantics for simulated debt.
