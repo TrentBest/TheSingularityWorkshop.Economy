@@ -121,9 +121,12 @@ jobs:
           for beat_id in expected_beats:
               if f'id: "{beat_id}"' not in sequence_source:
                   raise SystemExit(f"Arrival sequence is missing beat: {beat_id}")
-          for required in ("exchange-arrival", "skip-arrival", "replay-arrival", "proof-detail"):
-              if f'id="{required}"' not in landing_source:
+          for required in ("exchange-arrival", "skip-arrival", "replay-arrival", "proof-detail", "hall-status-strip"):
+              if f'id="{required}"' not in landing_source and f'class="{required}"' not in landing_source:
                   raise SystemExit(f"Exchange Hall landing page is missing required control: {required}")
+          for view_id in ("floor", "proof", "instruments", "boundaries"):
+              if f'data-view-target="{view_id}"' not in landing_source or f'data-view="{view_id}"' not in landing_source:
+                  raise SystemExit(f"Exchange Hall navigation view is missing: {view_id}")
           declaration["sourceRevision"] = os.environ["SOURCE_SHA"]
           declaration_path.write_text(json.dumps(declaration, indent=2) + "\n", encoding="utf-8")
 
