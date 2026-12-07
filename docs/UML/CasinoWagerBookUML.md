@@ -23,10 +23,12 @@ All accounts use the same typed simulated currency. The cashier performs one-for
 ```mermaid
 stateDiagram-v2
     [*] --> Open: PlaceWager / chips → escrow
+    Open --> Cancelled: CancelWager / escrow → player chips
     Open --> Lost: Resolve(Loss) / escrow → house
     Open --> Payable: Resolve(Push or Win) / escrow + house → payouts owed
     Payable --> Claimed: ClaimPayout / payouts owed → player chips
     Lost --> [*]
+    Cancelled --> [*]
     Claimed --> [*]
 ```
 
@@ -39,6 +41,7 @@ A losing wager has no payable amount. A push creates a payable equal to the orig
 | Buy-in / cash-out | Transfer | One caller-supplied operation ID per direction |
 | Place wager | Transfer | One caller-supplied placement operation ID plus unique wager ID |
 | Resolve wager | Balanced multi-account Post | One caller-supplied resolution operation ID |
+| Cancel unresolved wager | Transfer from escrow to player | One caller-supplied cancellation operation ID and non-empty reason |
 | Claim payout | Transfer | One caller-supplied claim operation ID |
 
 Each operation is atomic inside the process-local ledger. CasinoWagerBook serializes its in-memory wager transitions. Exact retries return replay receipts; conflicting reuse of wager or operation identity is rejected. These guarantees do not survive process restart and do not protect against external code writing directly to the same accounts.
@@ -67,7 +70,16 @@ Each operation is atomic inside the process-local ledger. CasinoWagerBook serial
 5. Win: escrow stake and house-funded net winnings move atomically into payouts owed.
 6. The wager snapshot stores the outcome and receipt.
 
-### UC-04: Claim payout
+### UC-04: Cancel an unresolved wager
+
+1. The host/game adapter determines that an unresolved wager should be voided and supplies a non-empty reason.
+2. The wager book transfers the complete stake from escrow back to the participant's chip account.
+3. The cancellation is recorded on the immutable wager snapshot with its operation ID, reason, and ledger receipt.
+4. An exact retry replays the receipt; a different cancellation request is rejected. Resolved wagers cannot be cancelled.
+
+This operation records the economic reversal; it does not decide whether the host was authorized to cancel.
+
+### UC-05: Claim payout
 
 1. The participant claims a resolved positive payable.
 2. The wager book transfers that exact amount from payouts owed to the player's chip account.
