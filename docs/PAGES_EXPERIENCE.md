@@ -12,7 +12,7 @@ Economy is the Workshop's Exchange / Market Hall: the domain-owned place to insp
 
 StoryBuilder owns narrative continuity and the shared destination map. Economy does not depend on StoryBuilder at runtime and does not transfer its domain authority to it. Experiences retain their own gameplay rules, authorization, inventory meaning, participant journey, and presentation. City owns civic identity and physical place. A navigation link is not a package dependency or proof of runtime integration.
 
-The visitor enters a repository-owned Exchange Hall rather than landing in a conventional documentation index. The silent five-beat introduction establishes place, purpose, Workshop composition, one source-backed wager lifecycle, and a handoff into three domain instruments. The page's lifecycle selector explains settlement/claim, cancellation, escrow custody, and operation identity; it does not invoke the C# library or execute transactions.
+The visitor enters a repository-owned Exchange Hall rather than landing in a conventional documentation index. The silent five-beat introduction establishes place, purpose, Workshop composition, one source-backed wager lifecycle, and a handoff into five domain instruments. The page's lifecycle selector explains settlement/claim, cancellation, escrow custody, and operation identity; it does not invoke the C# library or execute transactions.
 
 The Singularity Casino remains a separate local-only browser blackjack prototype. Its fictional credits are not connected to the C# SimulationLedger, CasinoCashier, CasinoWagerBook, or BlackjackSession. Credits reset with the tab and have no real-world value. A future connected table requires a separately hosted or AnyApp-hosted service and explicit persistence, recovery, identity, authorization, idempotency, and operational controls.
 
@@ -28,7 +28,7 @@ The Economy destination implements StoryBuilder's proposed five-beat sequence:
 
 The opening targets 25 seconds and provides Skip / Explore now, Replay, accessible text captions and progress, keyboard focus handoff, session-level first-visit behavior, and reduced-motion styling. It is intentionally silent. The browser proof selector is explanatory UI; it is not a backend, a C# consumer, or a live ledger.
 
-The machine-readable declaration is [exchange-destination.json](exchange-destination.json). The Pages build stamps its source revision with the exact workflow SHA and validates the five-beat declaration against the browser sequence and landing page. The Node conformance test checks beat identity/order, timing boundaries, and invalid elapsed-time rejection.
+The five visitor instruments cover production recipes, project-finance records, creator commerce catalogs, fictional-currency policy, and the local-only casino prototype. The machine-readable declaration is [exchange-destination.json](exchange-destination.json). The Pages build stamps its source revision with the exact workflow SHA and validates the five-beat declaration against the browser sequence and landing page. The Node conformance test checks beat identity/order, timing boundaries, and invalid elapsed-time rejection.
 
 ## Domain proof and boundaries
 
