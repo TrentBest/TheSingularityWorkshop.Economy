@@ -34,18 +34,26 @@ permalink: /index.html
       <span>THE SINGULARITY WORKSHOP<small>ECONOMY · EXCHANGE / MARKET HALL</small></span>
     </a>
     <nav class="hall-nav" aria-label="Destination navigation">
-      <a href="#instruments">Instruments</a><a href="#proof">Proof</a>
+      <button type="button" data-view-target="floor" aria-pressed="true">Exchange Floor</button>
+      <button type="button" data-view-target="proof" aria-pressed="false">Proof Desk</button>
+      <button type="button" data-view-target="instruments" aria-pressed="false">Instruments</button>
+      <button type="button" data-view-target="boundaries" aria-pressed="false">Authority</button>
       <a href="https://trentbest.github.io/StoryBuilder/">Workshop Archive ↗</a>
       <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy">Source ↗</a>
     </nav>
   </header>
   <main id="exchange-main" class="hall-shell" tabindex="-1">
-    <section class="hall-hero" aria-labelledby="exchange-title">
+    <section class="hall-hero hall-view hall-view-floor" data-view="floor" aria-labelledby="exchange-title" tabindex="-1">
       <div>
         <p class="hall-kicker">A provider-neutral economic domain</p>
         <h1 id="exchange-title">Value has a <em>structure.</em></h1>
         <p class="hall-lede">Welcome to the Exchange / Market Hall. Here, accounts, resource flows, production, and market activity are explicit domain objects—not hidden side effects. Follow a transaction, inspect its receipt, and trace every claim to its owning source and tests.</p>
         <div class="hall-meta" aria-label="Domain principles"><span>EXPLICIT OPERATIONS</span><span>FICTIONAL VALUE</span><span>EVIDENCE FIRST</span></div>
+        <div class="hall-status-strip" aria-label="Live development workflow status">
+          <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/dotnet-tests.yml"><span>.NET BUILD + TESTS</span><img src="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/dotnet-tests.yml/badge.svg?branch=development" alt=".NET build and test workflow status"></a>
+          <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/pages-build.yml"><span>PAGES ARTIFACT</span><img src="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/pages-build.yml/badge.svg?branch=development" alt="Pages artifact workflow status"></a>
+          <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/sith-policy.yml"><span>SITH BRANCH POLICY</span><img src="https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/workflows/sith-policy.yml/badge.svg?branch=development" alt="Sith branch policy workflow status"></a>
+        </div>
       </div>
       <figure class="hall-art" aria-label="Conceptual Market Hall architecture illustration">
         <svg viewBox="0 0 720 420" role="img" aria-labelledby="hall-art-title hall-art-desc">
@@ -63,7 +71,7 @@ permalink: /index.html
         <figcaption class="hall-art-caption">CONCEPTUAL DOMAIN MAP · NOT LIVE TRANSACTION TELEMETRY</figcaption>
       </figure>
     </section>
-    <section class="hall-dashboard" id="proof" aria-label="Economic proof instrument">
+    <section class="hall-dashboard hall-view hall-view-proof" id="proof" data-view="proof" aria-label="Economic proof instrument" tabindex="-1" hidden>
       <article class="hall-panel">
         <div class="hall-panel-heading"><div><p class="hall-kicker">Inspectable lifecycle</p><h2>Follow the wager.</h2></div><span class="hall-status">C# DOMAIN CONTRACT</span></div>
         <p>Choose a branch of the tested wager lifecycle. This is a source-backed explanation of the C# contract, not a transaction being executed by this page.</p>
@@ -88,7 +96,7 @@ permalink: /index.html
         <span class="hall-tag">PROCESS-LOCAL · VOLATILE</span>
       </aside>
     </section>
-    <section id="instruments" aria-label="Exchange instruments">
+    <section id="instruments" class="hall-view hall-view-instruments" data-view="instruments" aria-label="Exchange instruments" tabindex="-1" hidden>
       <p class="hall-kicker">Choose your next instrument</p>
       <div class="hall-doors">
         <a class="hall-door" href="API/Production.html"><strong>Production Foundry ↗</strong><span>Compose recipes from inputs, capacity, yield, waste, and by-products. Inspect atomic inventory changes and provenance receipts.</span></a>
@@ -98,7 +106,7 @@ permalink: /index.html
         <a class="hall-door" href="API/CurrencyModel.html"><strong>Currency Model Lab ↗</strong><span>Compose fictional issuance, earning-source, sink, and peer-transfer policies around the existing simulation ledger.</span></a>
       </div>
     </section>
-    <section class="hall-panel" style="margin-top:1rem" aria-label="Domain boundaries">
+    <section class="hall-panel hall-view hall-view-boundaries" data-view="boundaries" aria-label="Domain boundaries" tabindex="-1" hidden>
       <div class="hall-panel-heading"><div><p class="hall-kicker">Authority boundaries</p><h2>Economic capability is not execution authority.</h2></div><span class="hall-status">FAIL CLOSED</span></div>
       <p>Economy owns the economic vocabulary and deterministic operations. The host or Experience decides whether an operation is permitted. The current simulation objects are in-memory and process-local; they do not provide durable recovery, distributed coordination, real-money custody, or payment processing.</p>
       <p><a href="ARCHITECTURE.html">Architecture</a> · <a href="EXPERIENCE_CAPABILITY_CATALOG.html">Capability catalog</a> · <a href="CASINO_HOST_BOUNDARY.html">Future host boundary</a> · <a href="DOCUMENTATION_INDEX.html">Documentation and evidence index</a></p>
