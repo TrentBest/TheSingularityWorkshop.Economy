@@ -83,6 +83,8 @@ The example follows the shop/product composition covered by the [domain tests](t
 - [Shop connectors](docs/SHOP_CONNECTORS.md) — optional provider adapters, stable imported identities, declared capabilities, and current limits.
 - [Production API](docs/API/Production.md) and [production contract/UML](docs/UML/ProductionUML.md) — recipe-driven, process-local resource conversion with atomic inventory updates, idempotent operation replay, and provenance receipts.
 - [Simulation Purchase Book API](docs/API/SimulationPurchaseBook.md) — process-local single-item simulated purchase coordinating stock decrement and typed-currency settlement.
+- [Commerce and creator-shop API](docs/API/CommerceAndShop.md) and [UML](docs/UML/CommerceAndShopUML.md) — canonical catalog, variants, immutable editing, schema-v1 import/export, and explicit storefront/fulfillment gaps.
+- [Currency model API](docs/API/CurrencyModel.md) and [UML](docs/UML/CurrencyModelUML.md) — selected fictional-currency policy aspects delegated to the process-local ledger.
 - [Economic ontology and composable models](docs/ECONOMIC_ONTOLOGY_AND_COMPOSABLE_MODELS.md) — the theory/ontology/policy/execution distinction, composable currency aspects, Simoleans example, and optional MicroBundle boundary.
 - [SURPS sourcebook catalogue](docs/books/index.md) and [participation manifest](.surps/participation.json) — Economy's six declared domain books, with proposed roadmaps clearly distinguished from draft contracts.
 - [Game store patterns](docs/GAME_STORE_PATTERNS.md) — current API examples and Experience-owned store rules.
@@ -101,7 +103,7 @@ The example follows the shop/product composition covered by the [domain tests](t
 
 Economy should remain independently useful. Workshop experiences may compose it with other contracts, but no Workshop package is required just to describe a shop or an economic concept. The Experience owns its UI, inventory, gameplay rules, and execution policy.
 
-**Current status: exploratory alpha.** The package does not provide a production storefront, cart, inventory system, durable or distributed ledger, payment processor, wallet, settlement service, live provider adapter, or compliance determination. The current SimulationLedger is an in-memory, process-local journal for explicit fictional-currency issuance, transfers, and retirement; it is not persistent casino custody or a production transaction service. Creator workflows and near-term revenue models remain hypotheses to validate, not implemented capabilities or promises of income. Real-money integration is deliberately separate from proving the simulated economy.
+**Current status: exploratory alpha.** The package does not provide a production storefront, cart, inventory system, durable or distributed ledger, payment processor, wallet, settlement service, live provider adapter, or compliance determination. The current SimulationLedger is an in-memory, process-local journal for explicit fictional-currency issuance, transfers, and retirement; it is not persistent casino custody or a production transaction service. Creator catalog primitives, immutable product/variant editing, and schema-v1 export/import are implemented; a production storefront, durable catalog hosting, offer/order lifecycle, and fulfillment are not. Near-term revenue models remain hypotheses to validate, not promises of income. Real-money integration is deliberately separate from proving the simulated economy.
 
 ---
 
