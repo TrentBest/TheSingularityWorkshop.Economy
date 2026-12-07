@@ -1,6 +1,6 @@
 # Creator Shop Composition — Contract Proof
 
-**Status: test-owned reference fixture, not a production storefront or WebPage integration.**
+**Status: test-owned reference fixture, not a production storefront or WebPage integration.** The canonical catalog and immutable editor now exist as production Economy domain types; this fixture still does not provide the consumer-side Experience integration or renderer.
 
 The [CreatorShopCompositionTests](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/CreatorShopCompositionTests.cs) exercise one important boundary for the planned creator workflow:
 
@@ -25,7 +25,7 @@ This is intentionally a **consumer-owned contract fixture**. `ShopPresentation` 
 1. Move the composition example into a real consumer/Experience integration once the correct host-side API is identified.
 2. Make the same shop visible in two genuinely different presentations.
 3. Add a base-Experience test showing that it remains usable when Economy is not composed.
-4. Add persistence and creator-editing only after the runtime composition path is real.
+4. Add persistence only after the runtime composition path is real; creator catalog editing and schema-v1 export/import are now implemented separately in Economy.
 5. Separately benchmark a deterministic Digiten simulation workload; shop-composition tests are not evidence of population scale.
 
 ## Related direction
