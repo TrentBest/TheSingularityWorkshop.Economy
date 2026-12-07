@@ -91,15 +91,15 @@ permalink: /index.html
     <section id="instruments" aria-label="Exchange instruments">
       <p class="hall-kicker">Choose your next instrument</p>
       <div class="hall-doors">
-        <a class="hall-door" href="API/Production.md"><strong>Production Foundry ↗</strong><span>Compose recipes from inputs, capacity, yield, waste, and by-products. Inspect atomic inventory changes and provenance receipts.</span></a>
-        <a class="hall-door" href="API/ProjectFinance.md"><strong>Project Finance Desk ↗</strong><span>Explore proposed budget baselines, funding commitments, cost records, invoices, and payment references—without mistaking records for a full project-control system.</span></a>
+        <a class="hall-door" href="API/Production.html"><strong>Production Foundry ↗</strong><span>Compose recipes from inputs, capacity, yield, waste, and by-products. Inspect atomic inventory changes and provenance receipts.</span></a>
+        <a class="hall-door" href="API/ProjectFinance.html"><strong>Project Finance Desk ↗</strong><span>Explore proposed budget baselines, funding commitments, cost records, invoices, and payment references—without mistaking records for a full project-control system.</span></a>
         <a class="hall-door" href="casino/"><strong>Singularity Casino ↗</strong><span>Try the local-only blackjack visitor prototype. Fictional browser credits are not connected to the C# domain or a server.</span></a>
       </div>
     </section>
     <section class="hall-panel" style="margin-top:1rem" aria-label="Domain boundaries">
       <div class="hall-panel-heading"><div><p class="hall-kicker">Authority boundaries</p><h2>Economic capability is not execution authority.</h2></div><span class="hall-status">FAIL CLOSED</span></div>
       <p>Economy owns the economic vocabulary and deterministic operations. The host or Experience decides whether an operation is permitted. The current simulation objects are in-memory and process-local; they do not provide durable recovery, distributed coordination, real-money custody, or payment processing.</p>
-      <p><a href="ARCHITECTURE.md">Architecture</a> · <a href="EXPERIENCE_CAPABILITY_CATALOG.md">Capability catalog</a> · <a href="CASINO_HOST_BOUNDARY.md">Future host boundary</a> · <a href="DOCUMENTATION_INDEX.md">Documentation and evidence index</a></p>
+      <p><a href="ARCHITECTURE.html">Architecture</a> · <a href="EXPERIENCE_CAPABILITY_CATALOG.html">Capability catalog</a> · <a href="CASINO_HOST_BOUNDARY.html">Future host boundary</a> · <a href="DOCUMENTATION_INDEX.html">Documentation and evidence index</a></p>
     </section>
     <footer class="hall-footer">
       <span>ECONOMY · EXCHANGE / MARKET HALL · SOURCE-OWNED DOMAIN</span>
