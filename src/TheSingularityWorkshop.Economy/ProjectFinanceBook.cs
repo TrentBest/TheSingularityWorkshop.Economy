@@ -132,7 +132,9 @@ public sealed class ProjectFinanceBook
         ValidateOperationId(operationId);
         lock (_sync)
         {
-            var receipt = payment.LedgerReceipt;\n            var postings = string.Join(",", (receipt.Postings ?? Array.Empty<SimulationLedgerPosting>()).Select(p => $"{p.AccountId:N}/{p.CurrencyId.Value:N}/{p.Delta}"));\n            var fingerprint = $"payment:{payment.Id.Value:N}:{payment.ProjectId.Value:N}:{payment.InvoiceId.Value:N}:{payment.Amount.Value}:{payment.Amount.CurrencyId.Value:N}:{payment.PaidAt:O}:{receipt.OperationId:N}:{receipt.Kind}:{receipt.FromAccountId}:{receipt.ToAccountId}:{receipt.Amount.Value}:{receipt.Amount.CurrencyId.Value:N}:{receipt.OccurredAt:O}:{postings}";
+            var receipt = payment.LedgerReceipt;
+            var postings = string.Join(",", (receipt.Postings ?? Array.Empty<SimulationLedgerPosting>()).Select(p => $"{p.AccountId:N}/{p.CurrencyId.Value:N}/{p.Delta}"));
+            var fingerprint = $"payment:{payment.Id.Value:N}:{payment.ProjectId.Value:N}:{payment.InvoiceId.Value:N}:{payment.Amount.Value}:{payment.Amount.CurrencyId.Value:N}:{payment.PaidAt:O}:{receipt.OperationId:N}:{receipt.Kind}:{receipt.FromAccountId}:{receipt.ToAccountId}:{receipt.Amount.Value}:{receipt.Amount.CurrencyId.Value:N}:{receipt.OccurredAt:O}:{postings}";
             if (Replay(operationId, fingerprint)) return;
             if (!_invoices.TryGetValue(payment.InvoiceId, out var invoice) || invoice.ProjectId != payment.ProjectId)
                 throw new InvalidOperationException("The payment must reference an invoice in the same project.");
@@ -194,7 +196,11 @@ public sealed class ProjectFinanceBook
 
     private void CommitOperation(Guid operationId, string fingerprint) => _operations.Add(operationId, fingerprint);
 
-    private static string baselineFingerprint(ProjectBudgetBaseline baseline) =>\n        $"{baseline.ProjectId.Value:N}:{baseline.Version}:{baseline.CurrencyId.Value:N}:{baseline.ApprovedAt:O}:{baseline.ApprovalReference}:" +\n        string.Join(";", baseline.Lines.Select(line => $"{line.Id.Value:N}/{line.Name}/{line.Category}/{line.Amount.Value}/{line.Amount.CurrencyId.Value:N}/{line.EstimateBasis}"));\n\n    private static void ValidateOperationId(Guid operationId)
+    private static string baselineFingerprint(ProjectBudgetBaseline baseline) =>
+        $"{baseline.ProjectId.Value:N}:{baseline.Version}:{baseline.CurrencyId.Value:N}:{baseline.ApprovedAt:O}:{baseline.ApprovalReference}:" +
+        string.Join(";", baseline.Lines.Select(line => $"{line.Id.Value:N}/{line.Name}/{line.Category}/{line.Amount.Value}/{line.Amount.CurrencyId.Value:N}/{line.EstimateBasis}"));
+
+    private static void ValidateOperationId(Guid operationId)
     {
         if (operationId == Guid.Empty)
             throw new ArgumentException("A project-finance operation identifier is required.", nameof(operationId));
