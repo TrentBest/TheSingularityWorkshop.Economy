@@ -1,0 +1,74 @@
+{
+  "schema": "storybuilder.destination-experience.v1",
+  "destinationId": "exchange-market-hall",
+  "repository": "TrentBest/TheSingularityWorkshop.Economy",
+  "sourceRevision": "resolved-by-pages-build",
+  "purpose": "Inspect provider-neutral economic primitives and deterministic fictional-economy scenarios through source-backed visitor instruments.",
+  "ownership": {
+    "owns": [
+      "typed fictional amounts and currency identity",
+      "accounts, transfers, and simulation-ledger operations",
+      "production resource transformations and receipts",
+      "market and project-finance domain records",
+      "casino wager escrow, resolution, cancellation, and payout-claim semantics"
+    ],
+    "doesNotOwn": [
+      "Experience-specific policy, inventory meaning, and execution authorization",
+      "durable storage, distributed coordination, or public casino hosting",
+      "real-money custody, banking, payment processing, or financial advice",
+      "StoryBuilder narrative continuity or other repositories' runtime behavior"
+    ]
+  },
+  "beats": [
+    { "id": "arrival", "title": "Welcome to the Exchange.", "asset": "assets/exchange-hall.css" },
+    { "id": "purpose", "title": "Value moves by declared rules.", "asset": "assets/exchange-arrival-sequence.js" },
+    { "id": "composition", "title": "One Workshop. Distinct authorities.", "asset": "assets/exchange-arrival-sequence.js" },
+    { "id": "proof", "title": "Follow the value. Inspect the receipt.", "asset": "assets/exchange-arrival-sequence.js" },
+    { "id": "handoff", "title": "Choose an instrument.", "asset": "assets/exchange-arrival-sequence.js" }
+  ],
+  "proof": [
+    {
+      "claim": "An unresolved simulated wager can be explicitly cancelled and its escrowed stake returned.",
+      "classification": "implemented",
+      "source": "src/TheSingularityWorkshop.Economy/CasinoWagerBook.cs",
+      "test": "tests/TheSingularityWorkshop.Economy.Tests/CasinoWagerBookTests.cs"
+    },
+    {
+      "claim": "The cancellation operation records its reason and receipt, and exact retries are idempotent.",
+      "classification": "verified",
+      "source": "src/TheSingularityWorkshop.Economy/CasinoWagerBook.cs",
+      "test": "tests/TheSingularityWorkshop.Economy.Tests/CasinoWagerBookTests.cs"
+    },
+    {
+      "claim": "The Exchange Hall proof instrument is a browser-side explanation and does not call the C# library.",
+      "classification": "illustrative",
+      "source": "docs/assets/exchange-arrival.js"
+    }
+  ],
+  "interactionMode": "domain-specific instrument",
+  "controls": [
+    "Skip / Explore now dismisses the silent opening.",
+    "Replay arrival restarts the five-beat introduction.",
+    "Settlement and cancellation controls switch the source-backed lifecycle explanation.",
+    "All controls are keyboard reachable; the opening returns focus to the main experience."
+  ],
+  "audio": {
+    "enabled": false,
+    "reason": "The first slice is intentionally silent; no audio playback integration is claimed."
+  },
+  "accessibility": {
+    "skip": true,
+    "replay": true,
+    "reducedMotion": true,
+    "captions": true,
+    "keyboard": true,
+    "touch": "responsive native controls",
+    "sessionFirstVisit": true
+  },
+  "handoffs": [
+    "https://trentbest.github.io/StoryBuilder/",
+    "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/SimulationLedger.md",
+    "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/Production.md",
+    "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/ProjectFinance.md"
+  ]
+}
