@@ -32,6 +32,48 @@ public sealed class CasinoWagerBookTests
         return (ledger, currency, player, house, escrow, payoutsOwed, book);
     }
 
+
+    [Fact]
+    public void CancellationReturnsEscrowedStakeAndExactRetryIsIdempotent()
+    {
+        var (ledger, currency, player, _, escrow, payoutsOwed, book) = Create();
+        var wagerId = Guid.NewGuid();
+        var wager = book.PlaceWager(Guid.NewGuid(), wagerId, player.Id,
+            new SimulatedAmount(35m, currency.Id), Time);
+        var cancelId = Guid.NewGuid();
+
+        var cancelled = book.CancelWager(cancelId, wagerId, "Round could not start", Time);
+        var replay = book.CancelWager(cancelId, wagerId, "Round could not start", Time.AddMinutes(1));
+
+        Assert.True(cancelled.IsCancelled);
+        Assert.True(replay.CancellationReceipt!.IsReplay);
+        Assert.Equal(1_000m, ledger.GetBalance(player.Id));
+        Assert.Equal(0m, ledger.GetBalance(escrow.Id));
+        Assert.Equal(0m, ledger.GetBalance(payoutsOwed.Id));
+        Assert.Throws<InvalidOperationException>(() => book.ResolveWager(
+            Guid.NewGuid(), wagerId, CasinoWagerOutcome.Loss,
+            new SimulatedAmount(0m, currency.Id), Time));
+        Assert.Throws<InvalidOperationException>(() => book.CancelWager(
+            Guid.NewGuid(), wagerId, "Different cancellation", Time));
+        Assert.Equal(wager.WagerId, cancelled.WagerId);
+    }
+
+    [Fact]
+    public void ResolvedWagerCannotBeCancelledAndCancellationCannotReuseOtherPhaseIds()
+    {
+        var (ledger, currency, player, _, escrow, _, book) = Create();
+        var placeId = Guid.NewGuid();
+        var wagerId = Guid.NewGuid();
+        book.PlaceWager(placeId, wagerId, player.Id, new SimulatedAmount(10m, currency.Id), Time);
+        Assert.Throws<InvalidOperationException>(() => book.CancelWager(
+            placeId, wagerId, "Bad operation identity", Time));
+        book.ResolveWager(Guid.NewGuid(), wagerId, CasinoWagerOutcome.Loss,
+            new SimulatedAmount(0m, currency.Id), Time);
+        Assert.Throws<InvalidOperationException>(() => book.CancelWager(
+            Guid.NewGuid(), wagerId, "Already resolved", Time));
+        Assert.Equal(0m, ledger.GetBalance(escrow.Id));
+    }
+
     [Fact]
     public void CashierBuyInAndCashOutMoveValueOneForOneWithoutIssuance()
     {
