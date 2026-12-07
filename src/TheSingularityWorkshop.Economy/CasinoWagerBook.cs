@@ -144,8 +144,11 @@ public sealed class CasinoWagerBook
         {
             EnsureOperationIdNotUsedByAnotherWager(operationId, wagerId);
             var wager = RequireWager(wagerId);
-            if (wager.PlaceOperationId == operationId || wager.ClaimOperationId == operationId)
+            if (wager.PlaceOperationId == operationId || wager.ClaimOperationId == operationId ||
+                wager.CancelOperationId == operationId)
                 throw new InvalidOperationException("An operation identifier cannot be reused across wager lifecycle phases.");
+            if (wager.CancelOperationId is not null)
+                throw new InvalidOperationException("A cancelled wager cannot be resolved.");
             if (wager.ResolutionOperationId is not null)
             {
                 if (wager.ResolutionOperationId != operationId ||
@@ -214,8 +217,11 @@ public sealed class CasinoWagerBook
         {
             EnsureOperationIdNotUsedByAnotherWager(operationId, wagerId);
             var wager = RequireWager(wagerId);
-            if (wager.PlaceOperationId == operationId || wager.ResolutionOperationId == operationId)
+            if (wager.PlaceOperationId == operationId || wager.ResolutionOperationId == operationId ||
+                wager.CancelOperationId == operationId)
                 throw new InvalidOperationException("An operation identifier cannot be reused across wager lifecycle phases.");
+            if (wager.CancelOperationId is not null)
+                throw new InvalidOperationException("A cancelled wager has no payout to claim.");
             if (wager.ResolutionOperationId is null || wager.GrossPayout is null)
                 throw new InvalidOperationException("An unresolved wager has no payable balance.");
             if (wager.GrossPayout.Value.Value == 0m)
@@ -243,6 +249,59 @@ public sealed class CasinoWagerBook
         }
     }
 
+
+    /// <summary>
+    /// Voids an unresolved wager and returns its escrowed stake to the participant.
+    /// The caller supplies the cancellation operation identity and reason; this method
+    /// does not decide whether cancellation is authorized by a game or host policy.
+    /// </summary>
+    public CasinoWager CancelWager(
+        Guid operationId,
+        Guid wagerId,
+        string reason,
+        DateTimeOffset occurredAt)
+    {
+        if (operationId == Guid.Empty)
+            throw new ArgumentException("A cancellation operation identifier is required.", nameof(operationId));
+        if (string.IsNullOrWhiteSpace(reason))
+            throw new ArgumentException("A cancellation reason is required.", nameof(reason));
+
+        lock (_sync)
+        {
+            EnsureOperationIdNotUsedByAnotherWager(operationId, wagerId);
+            var wager = RequireWager(wagerId);
+            if (wager.PlaceOperationId == operationId ||
+                wager.ResolutionOperationId == operationId ||
+                wager.ClaimOperationId == operationId)
+                throw new InvalidOperationException("An operation identifier cannot be reused across wager lifecycle phases.");
+
+            if (wager.CancelOperationId is not null)
+            {
+                if (wager.CancelOperationId != operationId ||
+                    !string.Equals(wager.CancellationReason, reason.Trim(), StringComparison.Ordinal))
+                    throw new InvalidOperationException("The wager has already been cancelled differently.");
+                return wager with
+                {
+                    CancellationReceipt = wager.CancellationReceipt! with { IsReplay = true }
+                };
+            }
+
+            if (wager.ResolutionOperationId is not null)
+                throw new InvalidOperationException("A resolved wager cannot be cancelled.");
+
+            var receipt = _ledger.Transfer(
+                operationId, _escrowAccountId, wager.PlayerChipAccountId, wager.Stake, occurredAt);
+            var cancelled = wager with
+            {
+                CancelOperationId = operationId,
+                CancellationReason = reason.Trim(),
+                CancellationReceipt = receipt
+            };
+            _wagers[wagerId] = cancelled;
+            return cancelled;
+        }
+    }
+
     /// <summary>Returns the current immutable wager snapshot, or null when it is unknown.</summary>
     public CasinoWager? GetWager(Guid wagerId)
     {
@@ -256,7 +315,8 @@ public sealed class CasinoWagerBook
                 wager.WagerId != wagerId &&
                 (wager.PlaceOperationId == operationId ||
                  wager.ResolutionOperationId == operationId ||
-                 wager.ClaimOperationId == operationId)))
+                 wager.ClaimOperationId == operationId ||
+                 wager.CancelOperationId == operationId)))
             throw new InvalidOperationException("An operation identifier is already assigned to another wager.");
     }
 
@@ -278,8 +338,14 @@ public sealed record CasinoWager(
     Guid? ResolutionOperationId,
     SimulationLedgerReceipt? ResolutionReceipt,
     Guid? ClaimOperationId = null,
-    SimulationLedgerReceipt? ClaimReceipt = null)
+    SimulationLedgerReceipt? ClaimReceipt = null,
+    Guid? CancelOperationId = null,
+    string? CancellationReason = null,
+    SimulationLedgerReceipt? CancellationReceipt = null)
 {
+    /// <summary>True when an unresolved wager's stake has been returned to its participant.</summary>
+    public bool IsCancelled => CancelOperationId.HasValue;
+
     /// <summary>True after the resolved amount has moved from payouts owed to player chips.</summary>
     public bool IsPayoutClaimed => ClaimOperationId.HasValue;
 }
