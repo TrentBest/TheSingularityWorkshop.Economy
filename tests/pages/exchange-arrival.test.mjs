@@ -5,7 +5,7 @@ import {
   arrivalDurationMs,
   beatDurationMs,
   beatIndexAt
-} from "../../docs/assets/exchange-arrival-sequence.js";
+} from "../../docs/assets/exchange-arrival-sequence.mjs";
 
 test("Exchange Hall declares the five shared narrative beats in order", () => {
   assert.deepEqual(arrivalBeats.map(beat => beat.id), [
