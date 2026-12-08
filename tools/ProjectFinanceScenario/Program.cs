@@ -61,6 +61,7 @@ if (snapshot.CurrentBudget != 500m || snapshot.UnconditionalFundingCommitted != 
 var document = new
 {
     schema = "economy.project-finance-scenario.v1",
+    sourceRevision = Environment.GetEnvironmentVariable("SOURCE_SHA") ?? "local-unpinned",
     scenario = "exchange-hall-capital-project",
     generatedAt = at,
     currency = new { currency.Name, currency.Symbol, currency.DecimalPlaces },
