@@ -90,7 +90,7 @@ var document = new
         "funding-commitment-is-not-cash-receipt", "payment-links-an-existing-ledger-transfer",
         "no-real-money-or-provider-integration", "no-host-spending-authorization" }
 };
-var options = new JsonSerializerOptions { WriteIndented = true, DefaultIgnoreCondition = JsonIgnoreCondition.Never };
+var options = new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase, DefaultIgnoreCondition = JsonIgnoreCondition.Never };
 options.Converters.Add(new JsonStringEnumConverter());
 var json = JsonSerializer.Serialize(document, options) + Environment.NewLine;
 var fullPath = Path.GetFullPath(outputPath);
