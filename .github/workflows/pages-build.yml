@@ -34,6 +34,40 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Set up .NET for the domain-owned scenario generator
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.x
+
+      - name: Generate and prove deterministic project-finance evidence
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dotnet run --project tools/ProjectFinanceScenario/ProjectFinanceScenario.csproj --configuration Release -- docs/assets/project-finance-scenario.json
+          dotnet run --project tools/ProjectFinanceScenario/ProjectFinanceScenario.csproj --configuration Release -- /tmp/project-finance-scenario-repeat.json
+          cmp docs/assets/project-finance-scenario.json /tmp/project-finance-scenario-repeat.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          scenario = json.loads(Path("docs/assets/project-finance-scenario.json").read_text())
+          assert scenario["schema"] == "economy.project-finance-scenario.v1"
+          assert scenario["projection"] == {
+              "currentBudget": 500,
+              "unconditionalFundingCommitted": 400,
+              "incurredCost": 200,
+              "validatedInvoiceAmount": 150,
+              "paidAmount": 100,
+              "budgetRemainingAfterIncurredCost": 300,
+              "validatedPayablesRemaining": 50
+          }
+          assert scenario["sourceRevision"] == os.environ["SOURCE_SHA"]
+          assert scenario["payments"][0]["ledgerReceiptKind"] == "Transfer"
+          assert scenario["ledger"]["transferOperationId"] == scenario["payments"][0]["ledgerOperationId"]
+          print("ProjectFinanceBook scenario, ledger receipt, projection, and repeat-run determinism verified.")
+          PY
+
       - name: Build the documentation site
         uses: actions/jekyll-build-pages@v1
         with:
