@@ -142,6 +142,20 @@ jobs:
               if 'id="singularity-jazz-hands"' not in verified or 'href="https://trentbest.github.io/StoryBuilder/"' not in verified:
                   raise SystemExit(f"Jazz Hands signature or StoryBuilder return route missing: {page}")
 
+          scenario_path = output / "assets/project-finance-scenario.json"
+          if not scenario_path.is_file():
+              raise SystemExit("Source-derived project-finance scenario is missing from the Pages artifact.")
+          scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+          if scenario.get("schema") != "economy.project-finance-scenario.v1" or scenario.get("sourceRevision") != os.environ["SOURCE_SHA"]:
+              raise SystemExit("Project-finance scenario schema/source revision does not match this Pages build.")
+          desk_path = output / "project-finance-desk.html"
+          if not desk_path.is_file():
+              raise SystemExit("Standalone Project Control Desk page is missing from the Pages artifact.")
+          desk_source = desk_path.read_text(encoding="utf-8")
+          for required in ("metric-budget", "metric-funding", "metric-cost", "metric-invoice", "metric-paid", "metric-payable", "evidence-chain", "project-finance-scenario.json"):
+              if required not in desk_source:
+                  raise SystemExit(f"Project Control Desk is missing required source binding: {required}")
+
           declaration_path = output / "exchange-destination.json"
           if not declaration_path.is_file():
               raise SystemExit("Exchange Hall destination declaration is missing.")
@@ -175,7 +189,9 @@ jobs:
               "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
               "htmlDocumentsValidated": len(html_files),
               "storyBuilderArchive": "https://trentbest.github.io/StoryBuilder/",
-              "canonicalDestination": "https://trentbest.github.io/TheSingularityWorkshop.Economy/"
+              "canonicalDestination": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
+              "projectFinanceScenarioSchema": scenario["schema"],
+              "projectFinanceScenarioSourceSha": scenario["sourceRevision"]
           }
           (output / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
           (output / ".nojekyll").touch()
