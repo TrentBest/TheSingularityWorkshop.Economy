@@ -4,6 +4,8 @@
 
 Domain records: [ProjectFinance.cs](../../src/TheSingularityWorkshop.Economy/ProjectFinance.cs)  
 Coordinator: [ProjectFinanceBook.cs](../../src/TheSingularityWorkshop.Economy/ProjectFinanceBook.cs)  
+Pages scenario generator: [ProjectFinanceScenario](../../tools/ProjectFinanceScenario/Program.cs)  
+Visitor projection: [Project Control Desk](../project-finance-desk.html)  
 Record tests: [ProjectFinanceTests.cs](../../tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceTests.cs)  
 Coordinator tests: [ProjectFinanceBookTests.cs](../../tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceBookTests.cs)  
 Concept and boundaries: [Project finance and capital planning](../PROJECT_FINANCE_AND_CAPITAL_PLANNING.md)
@@ -55,3 +57,7 @@ The book records and reconciles references; it does **not** call `SimulationLedg
 The current coordinator aggregates commitments, recognized costs, invoices, and partial payment references and derives a bounded financial snapshot. It does not enforce project-level spending authority, calculate time-phased forecasts, manage change requests, or close projects. They do not model debt liabilities, equity rights, tax, interest schedules, or accounting statements. Those are subsequent capabilities and must not be inferred from these records.
 
 All amounts in this initial vertical are typed fictional-currency amounts. Real-money execution is excluded.
+
+## Executable Pages scenario
+
+`tools/ProjectFinanceScenario` is a deterministic executable example, not part of the runtime library. It registers a project and approved baseline, records a funding commitment and recognized cost, validates an invoice, issues fictional currency to a sponsor account, executes a separate simulated-ledger transfer, and links that transfer receipt to a project payment. It asserts the resulting snapshot and ledger balances before serializing `economy.project-finance-scenario.v1`. The Pages workflow runs the generator twice with the same source SHA and compares the JSON byte-for-byte. The browser desk consumes that generated JSON; it does not synthesize or mutate economic records. The funding commitment remains distinct from the cash issuance, and the project book records but does not verify the ledger receipt.
