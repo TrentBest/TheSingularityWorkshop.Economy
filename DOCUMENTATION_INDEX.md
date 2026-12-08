@@ -13,6 +13,7 @@ The README is the public front door. These guides have different jobs; use the o
 | See a source-backed example and its limits | [Gallery](docs/GALLERY.md) |
 | Explore the casino, simulated stock exchange, business, auction, work, and supply-chain playground roadmap | [Markets and economic playgrounds](docs/MARKETS_AND_PLAYGROUNDS.md) |
 | Explore simulated banking, loans, investment portfolios, corporate structures, shell/holding companies, provenance-backed financial statements, and city-scale population | [Banking, investment, and corporate economy](docs/BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md), [Economy #38](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/38) |
+| Understand the actual cash-journal, project-finance, access-recording, and loan-accounting boundaries before implementation | [Foundation audit and banking accounting boundaries](docs/FOUNDATION_AUDIT_AND_BANKING_ACCOUNTING_BOUNDARIES.md) |
 | Plan a capital project, distinguish funding from cash, control commitments and costs, forecast completion, and close out a project | [Project finance and capital planning](docs/PROJECT_FINANCE_AND_CAPITAL_PLANNING.md), [Project finance API](docs/API/ProjectFinance.md) |
 | Integrate Economy with a deterministic construction/logistics game while preserving financial versus physical authority | [ConstructorBots consumer contract](docs/CONSTRUCTOR_BOTS_CONSUMER.md), [Economy #37](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/37), [ConstructorBots #16](https://github.com/TrentBest/ConstructorBots/issues/16) |
 | Run or inspect the first deterministic multi-institution market-economy scenario | [Market-economy scenario](docs/MARKET_ECONOMY_SCENARIO.md), [scenario source](src/TheSingularityWorkshop.Economy/MarketEconomyScenario.cs), and [scenario tests](tests/TheSingularityWorkshop.Economy.Tests/MarketEconomyScenarioTests.cs) |
@@ -33,22 +34,3 @@ The README is the public front door. These guides have different jobs; use the o
 | Inspect access/audit vocabulary | [Access ledger contracts](src/TheSingularityWorkshop.Economy/AccessLedger.cs) |
 | Understand foundational economic identities, Money semantics, transfer intent, fees, execution observations, provider limitations, and access-recording boundaries | [Core economic primitives API](docs/API/CoreEconomicPrimitives.md) and [type neighborhood](docs/UML/CoreEconomicPrimitivesUML.md) |
 | Inspect typed fictional currency and simulated custody | [Simulation ledger](src/TheSingularityWorkshop.Economy/SimulationLedger.cs) and [ledger invariant tests](tests/TheSingularityWorkshop.Economy.Tests/SimulationLedgerTests.cs) |
-| Inspect project, budget, funding, cost, invoice, and simulated payment contracts | [Project finance API](docs/API/ProjectFinance.md), [project finance UML](docs/UML/ProjectFinanceUML.md), and [project finance tests](tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceTests.cs) |
-| Understand the implemented team, competitor, and competition lifecycle primitives | [Competition/team UML](docs/UML/CompetitionUML.md), [single-elimination bracket UML](docs/UML/TournamentBracketUML.md), and [tests](tests/TheSingularityWorkshop.Economy.Tests/CompetitionTests.cs) |
-| Browse public API type coverage | [API reference index](docs/API/README.md), [Commerce and creator-shop API](docs/API/CommerceAndShop.md), [Currency model API](docs/API/CurrencyModel.md) |
-| Browse UML and evidence coverage | [UML inventory](docs/UML/README.md) |
-| Read the ledger API and structural neighborhood | [SimulationLedger API](docs/API/SimulationLedger.md) and [SimulationLedger UML](docs/UML/SimulationLedgerUML.md) |
-| Run tests and verify package contents | [Test project](tests/TheSingularityWorkshop.Economy.Tests/TheSingularityWorkshop.Economy.Tests.csproj) and [CI workflow](.github/workflows/dotnet-tests.yml) |
-| Build and publish the Pages site on `development` pushes; validate without publishing on pull requests | [Pages publishing workflow](.github/workflows/pages-build.yml) |
-
-## Status and authority
-
-- Source and tests are authoritative for implemented behavior.
-- The architecture guide distinguishes current code from proposed components.
-- The creator shop composition fixture is consumer-owned test code; it proves a boundary contract, not a production editor, renderer, persistence service, or WebPage integration.
-- A source-checked example is not the same as a separately built or run example.
-- This package does not execute real payments or certify legal, tax, security, or compliance readiness.
-- Publishing or enabling any operational financial capability remains a separate, explicitly authorized activity.
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
