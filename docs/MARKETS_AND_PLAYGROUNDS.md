@@ -24,7 +24,9 @@ Economy should support more than a shop and a casino. It should provide reusable
 - auctions where players compare bids, reserve prices, and different allocation rules;
 - city jobs and households where work, wages, budgets, needs, and purchases connect;
 - supply-chain experiments where scarcity, production constraints, transport costs, and shocks affect prices.
-- a capital-project workshop where sponsors allocate funding, approve budgets, commit resources, track delivery costs, and forecast completion.
+- a capital-project workshop where sponsors allocate funding, approve budgets, commit resources, track delivery costs, and forecast completion;
+- simulated banks and credit desks where characters open accounts, apply for loans, repay debt, and inspect statements;
+- corporate registries and investment exchanges where players form companies, trace ownership, issue shares, trade securities, and investigate financial relationships.
 
 These are different experiences over shared economic foundations—not separate wallets or unrelated counter systems.
 
@@ -67,6 +69,14 @@ Its first vertical slice should include:
 
 Keep bid, ask, last trade, market price, and estimated portfolio value distinct. A chart is an explanation of simulated events, not a promise or forecast.
 
+### Banking, corporate, and investigative playgrounds
+
+These are proposed capabilities, not implemented services. A simulated bank should distinguish deposit balances from loan liabilities, principal from interest, approved credit from cash received, and pending instructions from posted journal events. A company registry should preserve historical ownership and control relationships, including layered holding-company structures without assuming that every shell company is criminal. Investment positions must be derived from security events, not treated as cash.
+
+Financial statements and filings should be reproducible projections of canonical events. In a mystery, the Experience may place a bank statement or corporate filing in an evidence folder; a clue such as a concealed beneficial-owner relationship should be discoverable by tracing source records. Economy supplies the financial facts and provenance. The Experience owns investigative permissions, deduction, and progression.
+
+See [Banking, Investment, and Corporate Economy](BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md) and [Economy #38](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/38) for the domain boundaries and staged implementation plan.
+
 ### Other playgrounds
 
 | Playground | Economic idea made visible | First useful interaction |
@@ -104,6 +114,7 @@ This is a target journey, not a claim that these connected experiences exist tod
 - [Simulated stock exchange issue](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/20) — proposed deterministic market implementation.
 - [Simulated economy and creator commerce](SIMULATED_ECONOMIES_AND_CREATOR_COMMERCE.md) — city and creator-commerce architecture.
 - [Project finance and capital planning](PROJECT_FINANCE_AND_CAPITAL_PLANNING.md) — project funding, budget baselines, commitments, cost recognition, cash flow, and closeout.
+- [Banking, investment, and corporate economy](BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md) — simulated deposit accounts, loans, securities, company registries, beneficial ownership, financial evidence, and population-scale boundaries.
 - [Economy architecture](ARCHITECTURE.md) — current ownership and implementation boundaries.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
