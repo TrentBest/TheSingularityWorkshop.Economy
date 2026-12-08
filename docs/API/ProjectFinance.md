@@ -2,8 +2,10 @@
 
 **Status: experimental domain vocabulary.** These types describe project financial records. They do not provide persistence, host authorization, accounting certification, payment execution, or a full project-control workflow.
 
-Source: [ProjectFinance.cs](../../src/TheSingularityWorkshop.Economy/ProjectFinance.cs)  
-Tests: [ProjectFinanceTests.cs](../../tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceTests.cs)  
+Domain records: [ProjectFinance.cs](../../src/TheSingularityWorkshop.Economy/ProjectFinance.cs)  
+Coordinator: [ProjectFinanceBook.cs](../../src/TheSingularityWorkshop.Economy/ProjectFinanceBook.cs)  
+Record tests: [ProjectFinanceTests.cs](../../tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceTests.cs)  
+Coordinator tests: [ProjectFinanceBookTests.cs](../../tests/TheSingularityWorkshop.Economy.Tests/ProjectFinanceBookTests.cs)  
 Concept and boundaries: [Project finance and capital planning](../PROJECT_FINANCE_AND_CAPITAL_PLANNING.md)
 
 ## Identity and classification
