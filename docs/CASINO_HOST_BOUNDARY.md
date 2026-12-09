@@ -10,7 +10,7 @@ This document defines the seam between the static Economy visitor experience and
 |---|---|---|
 | Economy Pages visitor prototype | Diegetic presentation, local interactions, explanatory links, prototype-only local credits | Authoritative balances, wager outcomes, identity, server state, durable history |
 | Casino host / AnyApp host (future) | Visitor/session identity, request validation, table orchestration, random shoe construction, API transport, host policy | Economic rules that belong to Economy, or claims of durability it has not implemented |
-| Economy domain library | Typed simulated currency, account transfers, wager escrow, payout obligations, blackjack rules/round/session lifecycle | HTTP, browser identity, venue UI, durable persistence, distributed transactions |
+| Economy domain library | Typed simulated currency, account transfers, wager escrow, payout obligations, blackjack rules/round/session lifecycle, fixed-term loan schedule and ledger-linked loan book | HTTP, browser identity, venue UI, durable persistence, distributed transactions |
 
 The current Pages blackjack table is a self-contained browser prototype. Its local balance and card sequence are not authoritative and are not connected to `SimulationLedger`, `CasinoCashier`, `CasinoWagerBook`, or `BlackjackSession`. The VIP credit concierge is likewise not connected to `FixedTermLoanBook`; the C# loan book can disburse fictional proceeds and collect scheduled principal/interest through canonical ledger receipts, but the static page cannot invoke it. The C# integration tests prove in-process domain lifecycles, not a browser-to-server connection.
 
@@ -44,6 +44,7 @@ The route names below are illustrative. They are not implemented endpoints and m
 | `POST /blackjack/sessions/{id}/settle` | Settle only the decision already produced by the bound session | Outcome, gross fictional payout, ledger receipt reference |
 | `POST /blackjack/sessions/{id}/claim` | Claim a positive payout through the bound session | Updated chip balance and claim receipt reference |
 | `POST /visitor/cash-out` | Validate available chips; call `CasinoCashier.CashOut` | Updated display balances and operation receipt reference |
+| `POST /visitor/credit/loans` | Apply host-owned VIP policy, then call `FixedTermLoanBook.OriginateAndDisburse` with server-owned identities/accounts and explicit fixed-rate terms | Loan ID, schedule, outstanding principal, disbursement receipt reference |\n| `POST /visitor/credit/loans/{id}/installments/{number}` | Verify visitor/session ownership and next-installment state; call `FixedTermLoanBook.MakeScheduledPayment` | Principal/interest allocation, updated outstanding principal, ledger receipt reference |
 
 The API projection must be a deliberate DTO. Do not serialize internal mutable objects, account ownership details, hidden dealer cards, or ledger internals merely because they are available in memory.
 
