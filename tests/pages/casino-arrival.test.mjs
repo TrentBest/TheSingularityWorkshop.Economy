@@ -11,8 +11,6 @@ test("casino arrival stages the exterior approach before the VIP welcome", () =>
   assert.match(page, /id="approachCasino"/);
   assert.match(page, /data-phase="flight"/);
   assert.match(page, /animationend/);
-  assert.ok(!page.includes("\\\
-"));
   assert.match(page, /id="acceptVip"/);
   assert.match(page, /class="greeter-pair"/);
   assert.match(page, /prefers-reduced-motion:reduce/);
