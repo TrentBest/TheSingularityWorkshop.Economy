@@ -67,11 +67,13 @@ The first narrow deposit-metadata slice is now implemented on `development`:
 
 This slice does not yet model institution branches, signers, mandates, deposit lifecycle transitions, deposits/withdrawals as domain events, or statements.
 
+A second narrow slice now implements `FixedTermLoanSchedule` and `FixedTermLoanInstallment`. It produces deterministic monthly principal/interest installments for a fictional fixed-rate loan, uses the typed currency precision and a documented midpoint-away-from-zero rounding rule, and adjusts the final payment to clear principal. Tests cover zero-rate and interest-bearing schedules, determinism, final residual clearance, invalid terms, excess precision, and negative amortization. This is a schedule calculator only: it does not originate a loan, create a liability, disburse cash, collect repayment, or post to `SimulationLedger`.
+
 ## Remaining implementation slice and tests
 
 Next implement, in separate testable increments:
 
-- Fixed-term loan contract and deterministic amortization schedule with explicit rounding policy.
+- Loan contract and event book for origination, linked disbursement, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
 - Loan event book for origination, linked disbursement, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
 - Deposit statement projection from canonical ledger entries and loan statement projection from loan events.
 - A coordinator that validates linked cash and loan legs, enforces exact retry/conflicting retry semantics, and does not report a half-applied successful operation.
