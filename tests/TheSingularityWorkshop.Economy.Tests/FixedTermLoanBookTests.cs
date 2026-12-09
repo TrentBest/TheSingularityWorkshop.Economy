@@ -167,6 +167,45 @@ public sealed class FixedTermLoanBookTests
     }
 
     [Fact]
+    public void FullSchedulePaysOffPrincipalAndPreservesInterestAsSeparateCashLeg()
+    {
+        var fixture = new Fixture();
+        var loan = fixture.Originate();
+        fixture.Ledger.Issue(Guid.NewGuid(), fixture.BorrowerWallet,
+            new SimulatedAmount(1000m, fixture.Currency.Id), DateTimeOffset.UnixEpoch.AddDays(2));
+
+        foreach (var installment in loan.Schedule)
+            fixture.Book.MakeScheduledPayment(Guid.NewGuid(), loan.LoanId,
+                installment.Number, DateTimeOffset.UnixEpoch.AddDays(installment.Number * 30));
+
+        var paidOff = fixture.Book.Get(loan.LoanId);
+        Assert.True(paidOff.IsPaidOff);
+        Assert.Equal(0m, paidOff.OutstandingPrincipal);
+        Assert.Equal(loan.OriginalPrincipal.Value, paidOff.Payments.Sum(payment => payment.Principal.Value));
+        Assert.Equal(loan.Schedule.Sum(item => item.Interest), paidOff.Payments.Sum(payment => payment.Interest.Value));
+        Assert.Equal(loan.TermMonths, paidOff.Payments.Count);
+    }
+
+    [Fact]
+    public void RejectsInterestIncomeAccountWithDifferentCurrencyBeforeDisbursement()
+    {
+        var fixture = new Fixture();
+        var foreignCurrency = new SimulatedCurrency(SimulatedCurrencyId.New(), "Foreign Credit", "FC", 2);
+        var foreignIncome = Guid.NewGuid();
+        fixture.Ledger.RegisterAccount(new SimulationAccount(foreignIncome, fixture.Lender, foreignCurrency));
+        var operationId = Guid.NewGuid();
+
+        Assert.Throws<InvalidOperationException>(() => fixture.Book.OriginateAndDisburse(
+            FixedTermLoanId.New(), operationId, fixture.Borrower, fixture.Lender,
+            fixture.BorrowerWallet, fixture.LenderCash, foreignIncome,
+            new SimulatedAmount(1000m, fixture.Currency.Id), 0.12m, 12,
+            new DateOnly(2027, 1, 15), DateTimeOffset.UnixEpoch));
+
+        Assert.Equal(0m, fixture.Ledger.GetBalance(fixture.BorrowerWallet));
+        Assert.Null(fixture.Ledger.GetReceipt(operationId));
+    }
+
+    [Fact]
     public void DisbursementRetryReturnsReplayWithoutIssuingAdditionalCash()
     {
         var fixture = new Fixture();
