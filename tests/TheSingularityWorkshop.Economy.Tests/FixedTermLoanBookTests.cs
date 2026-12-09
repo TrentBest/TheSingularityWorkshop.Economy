@@ -206,6 +206,88 @@ public sealed class FixedTermLoanBookTests
     }
 
     [Fact]
+    public void StatementProjectsDisbursementAndRepaymentWithCanonicalReceiptProvenance()
+    {
+        var fixture = new Fixture();
+        var disbursedAt = new DateTimeOffset(2027, 1, 1, 12, 0, 0, TimeSpan.Zero);
+        var loan = fixture.Book.OriginateAndDisburse(
+            FixedTermLoanId.New(), Guid.NewGuid(), fixture.Borrower, fixture.Lender,
+            fixture.BorrowerWallet, fixture.LenderCash, fixture.InterestIncome,
+            new SimulatedAmount(12_000m, fixture.Currency.Id), 0.12m, 12,
+            new DateOnly(2027, 1, 15), disbursedAt);
+        var installment = loan.Schedule[0];
+        var payment = fixture.Book.MakeScheduledPayment(
+            Guid.NewGuid(), loan.LoanId, 1,
+            new DateTimeOffset(2027, 1, 15, 12, 0, 0, TimeSpan.Zero));
+        var snapshot = fixture.Book.Get(loan.LoanId);
+
+        var statement = FixedTermLoanStatementBuilder.Create(
+            snapshot, new DateOnly(2027, 1, 1), new DateOnly(2027, 1, 31), new DateOnly(2027, 1, 31));
+
+        Assert.Equal(0m, statement.OpeningPrincipal.Value);
+        Assert.Equal(12_000m, statement.DisbursedPrincipal.Value);
+        Assert.Equal(installment.Principal, statement.PrincipalRepaid.Value);
+        Assert.Equal(installment.Interest, statement.InterestPaid.Value);
+        Assert.Equal(installment.ClosingPrincipal, statement.ClosingPrincipal.Value);
+        Assert.Equal(12_000m, statement.BorrowerCashIn.Value);
+        Assert.Equal(installment.TotalPayment, statement.BorrowerCashOut.Value);
+        Assert.Equal(2, statement.Entries.Count);
+        Assert.Contains(statement.Entries, entry => entry.OperationId == loan.DisbursementOperationId &&
+            entry.LedgerReceipt.Kind == SimulationLedgerOperationKind.Transfer);
+        Assert.Contains(statement.Entries, entry => entry.OperationId == payment.OperationId &&
+            entry.LedgerReceipt.OperationId == payment.LedgerReceipt.OperationId);
+    }
+
+    [Fact]
+    public void StatementUsesPeriodEndAndAsOfBoundaryWithoutIncludingLaterRepayment()
+    {
+        var fixture = new Fixture();
+        var loan = fixture.Book.OriginateAndDisburse(
+            FixedTermLoanId.New(), Guid.NewGuid(), fixture.Borrower, fixture.Lender,
+            fixture.BorrowerWallet, fixture.LenderCash, fixture.InterestIncome,
+            new SimulatedAmount(12_000m, fixture.Currency.Id), 0.12m, 12,
+            new DateOnly(2027, 1, 15),
+            new DateTimeOffset(2027, 1, 1, 12, 0, 0, TimeSpan.Zero));
+        fixture.Book.MakeScheduledPayment(
+            Guid.NewGuid(), loan.LoanId, 1,
+            new DateTimeOffset(2027, 2, 15, 12, 0, 0, TimeSpan.Zero));
+
+        var january = FixedTermLoanStatementBuilder.Create(
+            fixture.Book.Get(loan.LoanId), new DateOnly(2027, 1, 1),
+            new DateOnly(2027, 1, 31), new DateOnly(2027, 2, 28));
+        var february = FixedTermLoanStatementBuilder.Create(
+            fixture.Book.Get(loan.LoanId), new DateOnly(2027, 2, 1),
+            new DateOnly(2027, 2, 28), new DateOnly(2027, 2, 28));
+
+        Assert.Equal(12_000m, january.DisbursedPrincipal.Value);
+        Assert.Equal(12_000m, january.ClosingPrincipal.Value);
+        Assert.Empty(january.Entries.Where(entry => entry.Kind == FixedTermLoanStatementEntryKind.ScheduledRepayment));
+        Assert.Equal(12_000m, february.OpeningPrincipal.Value);
+        Assert.Equal(loan.Schedule[0].Principal, february.PrincipalRepaid.Value);
+        Assert.Equal(loan.Schedule[0].ClosingPrincipal, february.ClosingPrincipal.Value);
+    }
+
+    [Fact]
+    public void StatementIsDeterministicAndRejectsInvalidReportingBoundaries()
+    {
+        var fixture = new Fixture();
+        var loan = fixture.Originate();
+        var snapshot = fixture.Book.Get(loan.LoanId);
+        var start = new DateOnly(2027, 1, 1);
+        var end = new DateOnly(2027, 1, 31);
+        var asOf = new DateOnly(2027, 2, 1);
+
+        var first = FixedTermLoanStatementBuilder.Create(snapshot, start, end, asOf);
+        var second = FixedTermLoanStatementBuilder.Create(snapshot, start, end, asOf);
+
+        Assert.Equal(first, second);
+        Assert.Throws<ArgumentException>(() =>
+            FixedTermLoanStatementBuilder.Create(snapshot, end, start, asOf));
+        Assert.Throws<ArgumentException>(() =>
+            FixedTermLoanStatementBuilder.Create(snapshot, start, asOf, end));
+    }
+
+    [Fact]
     public void DisbursementRetryReturnsReplayWithoutIssuingAdditionalCash()
     {
         var fixture = new Fixture();
