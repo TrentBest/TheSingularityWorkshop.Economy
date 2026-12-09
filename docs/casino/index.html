@@ -51,7 +51,7 @@ permalink: /casino/
     .arrival-copy p{max-width:580px;margin:0 auto 22px;color:#d0c4ad;line-height:1.65}
     .arrival-cta{border:1px solid #d9b46f;background:linear-gradient(135deg,#f0d18e,#a87939);color:#17120a;padding:13px 24px;border-radius:999px;font-weight:800;letter-spacing:.08em;box-shadow:0 0 32px #d9b46f44}
     .arrival-phase{display:none}.arrival[data-phase="approach"] .arrival-phase.approach,.arrival[data-phase="welcome"] .arrival-phase.welcome{display:block}
-    .arrival[data-phase="approach"] .casino-building{animation:casino-arrive 9s cubic-bezier(.18,.72,.2,1) both}
+    .arrival[data-phase="flight"] .casino-building{animation:casino-arrive 9s cubic-bezier(.18,.72,.2,1) both}\n    .arrival[data-phase="flight"] .arrival-phase.approach{display:block}
     .arrival[data-phase="approach"] .approach-lights{animation:lights-breathe 2.8s ease-in-out infinite alternate}
     .arrival[data-phase="welcome"] .arrival-copy{margin-top:0}
     .greeter-card{max-width:620px;margin:auto;padding:clamp(22px,4vw,42px);border:1px solid #b58b50;border-radius:22px;background:linear-gradient(145deg,#17212aee,#0a1019f5);box-shadow:0 28px 100px #000b}
@@ -186,7 +186,7 @@ permalink: /casino/
  $('newHand').addEventListener('click',()=>{player=[];dealer=[];shoe=[];dealerRevealed=false;active=false;$('message').textContent='The table is ready for another hand.';buttons(false);$('newHand').disabled=true;render()});
 
  const arrival=$('arrival');
- $('approachCasino').addEventListener('click',()=>{arrival.dataset.phase='welcome';});
+ $('approachCasino').addEventListener('click',()=>{arrival.dataset.phase='flight';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)arrival.dataset.phase='welcome';});\n arrival.querySelector('.casino-building').addEventListener('animationend',event=>{if(event.animationName==='casino-arrive')arrival.dataset.phase='welcome';});
  $('acceptVip').addEventListener('click',()=>{
    document.body.classList.remove('arriving');document.body.classList.add('entered');
    arrival.classList.add('dismissed');$('message').textContent='Welcome to the floor, VIP. Your one-million-credit welcome bankroll is ready.';
