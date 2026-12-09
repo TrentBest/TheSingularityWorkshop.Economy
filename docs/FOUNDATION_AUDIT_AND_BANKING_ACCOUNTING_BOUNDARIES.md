@@ -67,16 +67,27 @@ The first narrow deposit-metadata slice is now implemented on `development`:
 
 This slice does not yet model institution branches, signers, mandates, deposit lifecycle transitions, deposits/withdrawals as domain events, or statements.
 
-A second narrow slice now implements `FixedTermLoanSchedule` and `FixedTermLoanInstallment`. It produces deterministic monthly principal/interest installments for a fictional fixed-rate loan, uses the typed currency precision and a documented midpoint-away-from-zero rounding rule, and adjusts the final payment to clear principal. Tests cover zero-rate and interest-bearing schedules, determinism, final residual clearance, invalid terms, excess precision, and negative amortization. This is a schedule calculator only: it does not originate a loan, create a liability, disburse cash, collect repayment, or post to `SimulationLedger`.
+A second slice implements `FixedTermLoanSchedule` and `FixedTermLoanInstallment`. It produces deterministic monthly principal/interest installments for a fictional fixed-rate loan, uses typed currency precision and midpoint-away-from-zero rounding, and adjusts the final payment to clear principal. Tests cover zero-rate and interest-bearing schedules, determinism, final residual clearance, invalid terms, excess precision, and negative amortization.
+
+A third slice implements `FixedTermLoanBook`, `FixedTermLoanSnapshot`, `FixedTermLoanPayment`, and `FixedTermLoanId`:
+
+- Origination calculates the schedule and validates the borrower wallet owner plus all three cash-account currency identities before transferring principal from lender cash to the borrower wallet through one canonical `SimulationLedger.Transfer`.
+- The loan snapshot tracks original and outstanding principal as an obligation projection; no second wallet or negative cash balance is created.
+- Each scheduled installment is derived from the stored schedule and can only be collected in order.
+- One balanced `SimulationLedger.Post` moves the total installment out of the borrower wallet, credits principal to lender cash, and credits interest to a separate income account. Zero-interest payments omit the zero-value interest leg.
+- Exact disbursement/payment retries replay the original receipt; conflicting operation-ID reuse, out-of-order installments, insufficient cash, wrong borrower ownership, and currency mismatch are rejected.
+- Tests cover origination, principal/interest allocation, atomic ledger posting, zero-rate payments, idempotent replay, conflicting reuse, insufficient funds, and borrower ownership.
+
+The ledger cash operation is atomic within `SimulationLedger`; the loan book's obligation projection and the ledger are still separate volatile in-memory components. This is not a durable cross-component transaction or crash-recovery protocol. Only fixed-rate scheduled installments are implemented: applications, underwriting, fees, variable rates, accrual clocks, arrears/default, restructuring, partial payments, early payoff, statements, and persistence remain future work.
 
 ## Remaining implementation slice and tests
 
 Next implement, in separate testable increments:
 
-- Loan contract and event book for origination, linked disbursement, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
-- Loan event book for origination, linked disbursement, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
-- Deposit statement projection from canonical ledger entries and loan statement projection from loan events.
-- A coordinator that validates linked cash and loan legs, enforces exact retry/conflicting retry semantics, and does not report a half-applied successful operation.
+- Deposit and loan statement projections with event IDs, reporting periods, source revision, and explicit completeness.
+- Loan lifecycle extensions for fee policy, early payoff, partial/late payment, arrears, default, restructuring, and correction/reversal.
+- Durable journal/event storage and restart recovery, or an explicit host-level reconciliation protocol that can safely recover cross-component interruption.
+- Concurrency and crash-point tests around retries, cash posting, and obligation projection updates.
 
 Required tests include:
 
@@ -95,7 +106,7 @@ No live bank/provider connection, real deposits or withdrawals, credit-bureau lo
 ## Related work
 
 - [Banking, investment, and corporate economy roadmap](BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md)
-- [SimulationLedger API](API/SimulationLedger.md)
+- [SimulationLedger API](API/SimulationLedger.md)\n- [Fixed-term loan schedule API](API/FixedTermLoanSchedule.md)\n- [Fixed-term loan book API](API/FixedTermLoanBook.md)
 - [Project finance API](API/ProjectFinance.md)
 - [Economy #38 — domain expansion](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/38)
 - [PR #29 — experimental production capability](https://github.com/TrentBest/TheSingularityWorkshop.Economy/pull/29) (separate workstream; not merged)
