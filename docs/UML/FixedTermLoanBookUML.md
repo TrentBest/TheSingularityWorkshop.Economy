@@ -16,6 +16,7 @@ classDiagram
     class FixedTermLoanSnapshot {
       +FixedTermLoanId LoanId
       +EconomyEntityId Borrower
+      +EconomyEntityId Lender
       +SimulatedAmount OriginalPrincipal
       +decimal OutstandingPrincipal
       +IReadOnlyList Schedule
