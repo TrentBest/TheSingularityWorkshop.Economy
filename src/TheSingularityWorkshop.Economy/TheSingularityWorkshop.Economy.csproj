@@ -43,6 +43,8 @@
     <None Include="../../docs/API/README.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/CoreEconomicPrimitives.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/SimulationLedger.md" Pack="true" PackagePath="docs/API/" />
+    <None Include="../../docs/API/BankDepositAccounts.md" Pack="true" PackagePath="docs/API/" />
+    <None Include="../../docs/API/FixedTermLoanSchedule.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/ProjectFinance.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/Production.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/CommerceAndShop.md" Pack="true" PackagePath="docs/API/" />
