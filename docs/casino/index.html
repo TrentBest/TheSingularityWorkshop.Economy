@@ -51,10 +51,12 @@ permalink: /casino/
     .arrival-copy p{max-width:580px;margin:0 auto 22px;color:#d0c4ad;line-height:1.65}
     .arrival-cta{border:1px solid #d9b46f;background:linear-gradient(135deg,#f0d18e,#a87939);color:#17120a;padding:13px 24px;border-radius:999px;font-weight:800;letter-spacing:.08em;box-shadow:0 0 32px #d9b46f44}
     .arrival-phase{display:none}.arrival[data-phase="approach"] .arrival-phase.approach,.arrival[data-phase="welcome"] .arrival-phase.welcome{display:block}
-    .arrival[data-phase="flight"] .casino-building{animation:casino-arrive 9s cubic-bezier(.18,.72,.2,1) both}\n    .arrival[data-phase="flight"] .arrival-phase.approach{display:block}
+    .arrival[data-phase="flight"] .casino-building{animation:casino-arrive 9s cubic-bezier(.18,.72,.2,1) both}
+    .arrival[data-phase="flight"] .arrival-phase.approach{display:block}
     .arrival[data-phase="approach"] .approach-lights{animation:lights-breathe 2.8s ease-in-out infinite alternate}
     .arrival[data-phase="welcome"] .arrival-copy{margin-top:0}
     .greeter-card{max-width:620px;margin:auto;padding:clamp(22px,4vw,42px);border:1px solid #b58b50;border-radius:22px;background:linear-gradient(145deg,#17212aee,#0a1019f5);box-shadow:0 28px 100px #000b}
+    .greeter-pair{display:flex;justify-content:center;gap:18px;margin:0 auto 12px}.greeter-pair svg{width:46px;height:66px;filter:drop-shadow(0 0 10px #d9b46f44)}
     .greeter-card .crest{font-size:2rem;color:#f0cb82}
     .greeter-card h2{font:400 clamp(2rem,5vw,3.5rem) Georgia,serif;margin:12px 0;color:#fff0d1}
     .greeter-card p{color:#d0c4ad}
@@ -64,9 +66,11 @@ permalink: /casino/
     @keyframes casino-arrive{0%{transform:translateY(7vh) scale(1.8);transform-origin:50% 80%}65%{transform:translateY(1vh) scale(1.08)}100%{transform:translateY(0) scale(1)}}
     @keyframes lights-breathe{from{opacity:.55}to{opacity:1}}
     @media(prefers-reduced-motion:reduce){.arrival,.shell{transition:none}.arrival[data-phase="flight"] .casino-building,.arrival[data-phase="approach"] .approach-lights{animation:none}}
-\n  </style>
+
+  </style>
 </head>
-<body class="arriving">\n
+<body class="arriving">
+
 <div class="arrival" id="arrival" data-phase="approach" role="dialog" aria-modal="true" aria-labelledby="arrival-title">
   <svg class="arrival-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A cinematic view of the Singularity Casino exterior at night">
     <defs>
@@ -102,7 +106,10 @@ permalink: /casino/
     <button class="arrival-cta" id="approachCasino">Approach the entrance</button>
   </div>
   <div class="arrival-copy arrival-phase welcome">
-    <div class="greeter-card"><div class="crest">✦</div><div class="arrival-kicker">A private welcome</div><h2>Welcome, honored guest.</h2>
+    <div class="greeter-card"><div class="greeter-pair" aria-hidden="true">
+      <svg viewBox="0 0 48 70"><circle cx="24" cy="11" r="8" fill="#d8b982"/><path d="M8 67Q8 33 24 30Q40 33 40 67Z" fill="#17283a" stroke="#c59a58" stroke-width="1.5"/><path d="M17 32L24 46L31 32L28 55H20Z" fill="#f0d18e"/><path d="M20 18H28" stroke="#f5e7c8" stroke-width="2"/></svg>
+      <svg viewBox="0 0 48 70"><circle cx="24" cy="11" r="8" fill="#d8b982"/><path d="M8 67Q8 33 24 30Q40 33 40 67Z" fill="#202d36" stroke="#c59a58" stroke-width="1.5"/><path d="M16 33L24 43L32 33L29 55H19Z" fill="#d9b46f"/><path d="M18 18H30" stroke="#f5e7c8" stroke-width="2"/></svg>
+    </div><div class="crest">✦</div><div class="arrival-kicker">A private welcome</div><h2>Welcome, honored guest.</h2>
       <p>“We have been expecting you. Tonight, you are our VIP. Your table is ready, your suite is prepared, and the house would like you to begin with a complimentary bankroll of one million fictional credits.”</p>
       <div class="vip-token">VIP · FOUNDERS' CIRCLE</div>
       <p>“If you ever want to explore a little further, our credit concierge can explain a fixed-term loan. The Workshop's simulation domain can now record a ledger-linked advance and schedule repayments. This browser table is not connected to that service, so no advance is issued here.”</p>
@@ -186,7 +193,8 @@ permalink: /casino/
  $('newHand').addEventListener('click',()=>{player=[];dealer=[];shoe=[];dealerRevealed=false;active=false;$('message').textContent='The table is ready for another hand.';buttons(false);$('newHand').disabled=true;render()});
 
  const arrival=$('arrival');
- $('approachCasino').addEventListener('click',()=>{arrival.dataset.phase='flight';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)arrival.dataset.phase='welcome';});\n arrival.querySelector('.casino-building').addEventListener('animationend',event=>{if(event.animationName==='casino-arrive')arrival.dataset.phase='welcome';});
+ $('approachCasino').addEventListener('click',()=>{arrival.dataset.phase='flight';if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)arrival.dataset.phase='welcome';});
+ arrival.querySelector('.casino-building').addEventListener('animationend',event=>{if(event.animationName==='casino-arrive')arrival.dataset.phase='welcome';});
  $('acceptVip').addEventListener('click',()=>{
    document.body.classList.remove('arriving');document.body.classList.add('entered');
    arrival.classList.add('dismissed');$('message').textContent='Welcome to the floor, VIP. Your one-million-credit welcome bankroll is ready.';
