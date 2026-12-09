@@ -11,7 +11,7 @@ The fixed-term loan book is the first process-local obligation/event slice above
 
 ### Originate and disburse
 
-`OriginateAndDisburse(...)` validates the borrower wallet owner and all three accounts' currency identity, calculates the schedule before moving cash, then transfers principal from lender cash to borrower wallet through `SimulationLedger.Transfer`.
+`OriginateAndDisburse(...)` validates the borrower wallet owner, both lender-account owners, and all three accounts' currency identity, calculates the schedule before moving cash, then transfers principal from lender cash to borrower wallet through `SimulationLedger.Transfer`.
 
 Loan proceeds are not income. The snapshot records original principal and outstanding principal as an obligation projection; it does not create a negative cash balance or a liability account inside the non-negative cash ledger.
 
