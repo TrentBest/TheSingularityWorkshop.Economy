@@ -52,7 +52,7 @@ public sealed class FixedTermLoanBookTests
         Assert.Equal(fixture.Borrower, loan.Borrower);
         Assert.Equal(fixture.Lender, loan.Lender);
         Assert.Equal(12_000m, loan.OutstandingPrincipal);
-        Assert.Equal(0, loan.Payments.Count);
+        Assert.Empty(loan.Payments);
         Assert.False(loan.IsPaidOff);
         Assert.Equal(loan.DisbursementOperationId, loan.DisbursementReceipt.OperationId);
     }
@@ -77,7 +77,7 @@ public sealed class FixedTermLoanBookTests
         Assert.Equal(12_000m - installment.TotalPayment, fixture.Ledger.GetBalance(fixture.BorrowerWallet));
         Assert.Equal(38_000m + installment.Principal, fixture.Ledger.GetBalance(fixture.LenderCash));
         Assert.Equal(installment.Interest, fixture.Ledger.GetBalance(fixture.InterestIncome));
-        Assert.Equal(1, updated.Payments.Count);
+        Assert.Single(updated.Payments);
     }
 
     [Fact]
