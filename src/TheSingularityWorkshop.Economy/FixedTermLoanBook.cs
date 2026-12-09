@@ -20,6 +20,7 @@ public sealed record FixedTermLoanPayment(
 public sealed record FixedTermLoanSnapshot(
     FixedTermLoanId LoanId,
     EconomyEntityId Borrower,
+    EconomyEntityId Lender,
     Guid BorrowerWalletAccountId,
     Guid LenderCashAccountId,
     Guid InterestIncomeAccountId,
@@ -65,6 +66,7 @@ public sealed class FixedTermLoanBook
         FixedTermLoanId loanId,
         Guid disbursementOperationId,
         EconomyEntityId borrower,
+        EconomyEntityId lender,
         Guid borrowerWalletAccountId,
         Guid lenderCashAccountId,
         Guid interestIncomeAccountId,
@@ -78,6 +80,10 @@ public sealed class FixedTermLoanBook
             throw new ArgumentException("Loan and disbursement operation identities are required.");
         if (borrower.Value == Guid.Empty)
             throw new ArgumentException("A borrower identity is required.", nameof(borrower));
+        if (lender.Value == Guid.Empty)
+            throw new ArgumentException("A lender identity is required.", nameof(lender));
+        if (borrower == lender)
+            throw new ArgumentException("Borrower and lender must be distinct economic entities.");
         if (borrowerWalletAccountId == Guid.Empty || lenderCashAccountId == Guid.Empty ||
             interestIncomeAccountId == Guid.Empty)
             throw new ArgumentException("Borrower, lender, and interest-income account identities are required.");
@@ -93,7 +99,7 @@ public sealed class FixedTermLoanBook
             termMonths,
             firstPaymentDate);
         var fingerprint = new LoanOperationFingerprint(loanId, 0, true,
-            borrower, borrowerWalletAccountId, lenderCashAccountId, interestIncomeAccountId,
+            borrower, lender, borrowerWalletAccountId, lenderCashAccountId, interestIncomeAccountId,
             principal, annualNominalRate, termMonths, firstPaymentDate);
 
         lock (_sync)
@@ -111,6 +117,8 @@ public sealed class FixedTermLoanBook
                 throw new InvalidOperationException("The loan identity is already registered.");
 
             _ledger.ValidateAccountOwner(borrowerWalletAccountId, borrower);
+            _ledger.ValidateAccountOwner(lenderCashAccountId, lender);
+            _ledger.ValidateAccountOwner(interestIncomeAccountId, lender);
             _ledger.ValidateAccountCurrency(borrowerWalletAccountId, principal.CurrencyId);
             _ledger.ValidateAccountCurrency(lenderCashAccountId, principal.CurrencyId);
             _ledger.ValidateAccountCurrency(interestIncomeAccountId, principal.CurrencyId);
@@ -121,7 +129,7 @@ public sealed class FixedTermLoanBook
                 disbursementOperationId, lenderCashAccountId, borrowerWalletAccountId,
                 principal, disbursedAt);
             var loan = new FixedTermLoanSnapshot(
-                loanId, borrower, borrowerWalletAccountId, lenderCashAccountId,
+                loanId, borrower, lender, borrowerWalletAccountId, lenderCashAccountId,
                 interestIncomeAccountId, disbursementOperationId, receipt, principal,
                 annualNominalRate, termMonths, firstPaymentDate, principal.Value,
                 schedule, Array.Empty<FixedTermLoanPayment>());
@@ -151,7 +159,7 @@ public sealed class FixedTermLoanBook
                 throw new KeyNotFoundException("The fixed-term loan is not registered.");
 
             var fingerprint = new LoanOperationFingerprint(
-                loanId, installmentNumber, false, loan.Borrower,
+                loanId, installmentNumber, false, loan.Borrower, loan.Lender,
                 loan.BorrowerWalletAccountId, loan.LenderCashAccountId,
                 loan.InterestIncomeAccountId, loan.OriginalPrincipal,
                 loan.AnnualNominalRate, loan.TermMonths, loan.FirstPaymentDate);
@@ -223,6 +231,7 @@ public sealed class FixedTermLoanBook
         int InstallmentNumber,
         bool IsDisbursement,
         EconomyEntityId Borrower,
+        EconomyEntityId Lender,
         Guid BorrowerWalletAccountId,
         Guid LenderCashAccountId,
         Guid InterestIncomeAccountId,
