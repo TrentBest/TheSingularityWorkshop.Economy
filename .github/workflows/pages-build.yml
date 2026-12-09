@@ -77,7 +77,10 @@ jobs:
       - name: Verify Exchange Hall arrival conformance
         run: node --test tests/pages/exchange-arrival.test.mjs
 
-      - name: Transfer Jekyll output to the runner for stamping
+
+      - name: Verify Singularity Casino VIP arrival and credit boundaries
+        run: node --test tests/pages/casino-arrival.test.mjs
+\n      - name: Transfer Jekyll output to the runner for stamping
         run: |
           sudo chown -R "$(id -u):$(id -g)" _site
           chmod -R u+rwX _site
