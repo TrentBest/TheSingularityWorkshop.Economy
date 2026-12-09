@@ -35,6 +35,8 @@ test("VIP credit desk consumes source-derived loan evidence and displays provena
   assert.match(page, /\.\.\/credit-desk\//);
   assert.match(creditDesk, /fixed-term-loan-scenario\.json/);
   assert.match(creditDesk, /economy\.fixed-term-loan-scenario\.v1/);
+  assert.match(creditDesk, /id="welcomeGrant"/);
+  assert.match(creditDesk, /id="welcomeGrantOperation"/);
   assert.match(creditDesk, /id="schedule"/);
   assert.match(creditDesk, /id="disbursement"/);
   assert.match(creditDesk, /id="revision"/);
