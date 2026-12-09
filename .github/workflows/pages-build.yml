@@ -93,7 +93,8 @@ jobs:
           assert len(scenario["firstPayment"]["postings"]) == 3
           print("FixedTermLoanBook origination, schedule, principal/interest posting, and repeat-run determinism verified.")
           PY
-\n      - name: Build the documentation site
+
+      - name: Build the documentation site
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
@@ -219,7 +220,8 @@ jobs:
               if f'data-view-target="{view_id}"' not in landing_source or f'data-view="{view_id}"' not in landing_source:
                   raise SystemExit(f"Exchange Hall navigation view is missing: {view_id}")
           declaration["sourceRevision"] = os.environ["SOURCE_SHA"]
-          declaration_path.write_text(json.dumps(declaration, indent=2) + "\n", encoding="utf-8")
+          declaration_path.write_text(json.dumps(declaration, indent=2) + "
+", encoding="utf-8")
 
           record = {
               "schema": "economy.pages-build.v1",
@@ -234,9 +236,12 @@ jobs:
               "storyBuilderArchive": "https://trentbest.github.io/StoryBuilder/",
               "canonicalDestination": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
               "projectFinanceScenarioSchema": scenario["schema"],
-              "projectFinanceScenarioSourceSha": scenario["sourceRevision"],\n              "fixedTermLoanScenarioSchema": loan_scenario["schema"],\n              "fixedTermLoanScenarioSourceSha": loan_scenario["sourceRevision"]
+              "projectFinanceScenarioSourceSha": scenario["sourceRevision"],
+              "fixedTermLoanScenarioSchema": loan_scenario["schema"],
+              "fixedTermLoanScenarioSourceSha": loan_scenario["sourceRevision"]
           }
-          (output / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          (output / "build.json").write_text(json.dumps(record, indent=2) + "
+", encoding="utf-8")
           (output / ".nojekyll").touch()
           print(f"Validated {len(html_files)} HTML documents and wrote build provenance.")
           PY
