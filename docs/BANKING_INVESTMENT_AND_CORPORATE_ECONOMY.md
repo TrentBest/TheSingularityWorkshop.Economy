@@ -6,7 +6,14 @@ This is a domain roadmap, not a claim that Economy is a bank, broker, registrar,
 
 Design guide: [Banking, Investment, and Corporate Economies](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md).
 
-## Current implementation checkpoint\n\n- [Bank deposit-account metadata](API/BankDepositAccounts.md) references one canonical `SimulationLedger` account without duplicating cash.\n- [Fixed-term loan schedule](API/FixedTermLoanSchedule.md) calculates deterministic monthly principal/interest obligations.\n- [Fixed-term loan book](API/FixedTermLoanBook.md) records a volatile principal-obligation projection, disburses proceeds through `SimulationLedger.Transfer`, and allocates scheduled principal/interest repayment through one balanced `SimulationLedger.Post`.\n- These slices remain fictional, process-local, and incomplete; the broader banking and credit roadmap below remains aspirational.\n\n## Domain scope
+## Current implementation checkpoint
+
+- [Bank deposit-account metadata](API/BankDepositAccounts.md) references one canonical `SimulationLedger` account without duplicating cash.
+- [Fixed-term loan schedule](API/FixedTermLoanSchedule.md) calculates deterministic monthly principal/interest obligations.
+- [Fixed-term loan book](API/FixedTermLoanBook.md) records a volatile principal-obligation projection, disburses proceeds through `SimulationLedger.Transfer`, and allocates scheduled principal/interest repayment through one balanced `SimulationLedger.Post`.
+- These slices remain fictional, process-local, and incomplete; the broader banking and credit roadmap below remains aspirational.
+
+## Domain scope
 
 ### Banking and credit
 - Institutional identity, branches/channels, customers/members, account ownership, authorized signers, mandates, and account status.
