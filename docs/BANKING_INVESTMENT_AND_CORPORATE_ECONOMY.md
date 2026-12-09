@@ -2,11 +2,11 @@
 
 Expand Economy from commerce and project-finance primitives into a composable, simulation-first model of institutional and personal economic life: banking, credit, investment, company formation and ownership, corporate groups, and inspectable financial records.
 
-This is a domain roadmap, not a claim that Economy is currently a bank, broker, registrar, accounting service, or production financial platform. The current public API inventory contains no dedicated bank-account, loan, securities/portfolio, or company-registry domain. `IFinancialProvider` is an early provider connection/execution seam; it is not a bank model. `SimulationLedger` is process-local fictional-currency custody, and `ProjectFinanceBook` coordinates project records but does not create debt-liability accounting or verify live receipts.
+This is a domain roadmap, not a claim that Economy is a bank, broker, registrar, accounting service, or production financial platform. The current API now includes narrow simulated deposit-account metadata, a deterministic fixed-term amortization calculator, and a process-local fixed-term loan book that links disbursement and scheduled principal/interest repayments to canonical cash-ledger receipts. It does not yet provide a complete banking model, underwriting, variable/arrears/default lifecycle, durable financial records, securities/portfolio, or company-registry domain. `IFinancialProvider` remains an early provider connection/execution seam, not a bank model. `SimulationLedger` is process-local fictional-currency custody, and `ProjectFinanceBook` coordinates project records but does not create loan liabilities or verify live receipts.
 
 Design guide: [Banking, Investment, and Corporate Economies](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md).
 
-## Domain scope
+## Current implementation checkpoint\n\n- [Bank deposit-account metadata](API/BankDepositAccounts.md) references one canonical `SimulationLedger` account without duplicating cash.\n- [Fixed-term loan schedule](API/FixedTermLoanSchedule.md) calculates deterministic monthly principal/interest obligations.\n- [Fixed-term loan book](API/FixedTermLoanBook.md) records a volatile principal-obligation projection, disburses proceeds through `SimulationLedger.Transfer`, and allocates scheduled principal/interest repayment through one balanced `SimulationLedger.Post`.\n- These slices remain fictional, process-local, and incomplete; the broader banking and credit roadmap below remains aspirational.\n\n## Domain scope
 
 ### Banking and credit
 - Institutional identity, branches/channels, customers/members, account ownership, authorized signers, mandates, and account status.
