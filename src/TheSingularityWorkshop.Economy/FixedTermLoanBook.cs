@@ -111,6 +111,9 @@ public sealed class FixedTermLoanBook
                 throw new InvalidOperationException("The loan identity is already registered.");
 
             _ledger.ValidateAccountOwner(borrowerWalletAccountId, borrower);
+            _ledger.ValidateAccountCurrency(borrowerWalletAccountId, principal.CurrencyId);
+            _ledger.ValidateAccountCurrency(lenderCashAccountId, principal.CurrencyId);
+            _ledger.ValidateAccountCurrency(interestIncomeAccountId, principal.CurrencyId);
             _ = _ledger.GetBalance(lenderCashAccountId);
             _ = _ledger.GetBalance(interestIncomeAccountId);
 
