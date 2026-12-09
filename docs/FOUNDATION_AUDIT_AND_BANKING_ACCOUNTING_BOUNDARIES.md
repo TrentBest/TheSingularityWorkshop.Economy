@@ -1,6 +1,6 @@
 # Foundation audit: cash journal, project finance, and banking boundaries
 
-**Status: source audit and architecture decision record.** This document records the current `development` implementation and establishes the boundary for the first banking/credit vertical slice. It does not claim that banking, lending, double-entry financial statements, or durable records are implemented.
+**Status: source audit and architecture decision record.** This document records the current `development` implementation and establishes the boundary for the banking/credit vertical. Narrow fictional deposit metadata, fixed-term schedule, and loan origination/scheduled-repayment slices are implemented; this is not a complete banking/lending lifecycle, double-entry financial statement system, or durable record service.
 
 ## Audit scope and source checkpoints
 
