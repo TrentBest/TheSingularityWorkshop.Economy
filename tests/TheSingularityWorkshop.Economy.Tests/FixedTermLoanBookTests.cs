@@ -35,7 +35,7 @@ public sealed class FixedTermLoanBookTests
             Book.OriginateAndDisburse(
                 new FixedTermLoanId(loanId ?? Guid.NewGuid()),
                 operationId ?? Guid.NewGuid(),
-                Borrower, BorrowerWallet, LenderCash, InterestIncome,
+                Borrower, Lender, BorrowerWallet, LenderCash, InterestIncome,
                 new SimulatedAmount(principal, Currency.Id), rate, months,
                 new DateOnly(2027, 1, 15), DateTimeOffset.UnixEpoch.AddDays(1));
     }
@@ -49,7 +49,7 @@ public sealed class FixedTermLoanBookTests
         Assert.Equal(12_000m, fixture.Ledger.GetBalance(fixture.BorrowerWallet));
         Assert.Equal(38_000m, fixture.Ledger.GetBalance(fixture.LenderCash));
         Assert.Equal(0m, fixture.Ledger.GetBalance(fixture.InterestIncome));
-        Assert.Equal(12_000m, loan.OutstandingPrincipal);
+        Assert.Equal(fixture.Borrower, loan.Borrower);\n        Assert.Equal(fixture.Lender, loan.Lender);\n        Assert.Equal(12_000m, loan.OutstandingPrincipal);
         Assert.Equal(0, loan.Payments.Count);
         Assert.False(loan.IsPaidOff);
         Assert.Equal(loan.DisbursementOperationId, loan.DisbursementReceipt.OperationId);
@@ -138,7 +138,7 @@ public sealed class FixedTermLoanBookTests
         var operationId = Guid.NewGuid();
 
         Assert.Throws<InvalidOperationException>(() => fixture.Book.OriginateAndDisburse(
-            loanId, operationId, fixture.Borrower, fixture.BorrowerWallet,
+            loanId, operationId, fixture.Borrower, fixture.Lender, fixture.BorrowerWallet,
             fixture.LenderCash, fixture.InterestIncome,
             new SimulatedAmount(1000m, fixture.Currency.Id), 0.12m, 12,
             new DateOnly(2027, 1, 15), DateTimeOffset.UnixEpoch));
@@ -158,7 +158,7 @@ public sealed class FixedTermLoanBookTests
         fixture.Ledger.RegisterAccount(new SimulationAccount(otherWallet, otherOwner, fixture.Currency));
 
         Assert.Throws<InvalidOperationException>(() => fixture.Book.OriginateAndDisburse(
-            FixedTermLoanId.New(), Guid.NewGuid(), fixture.Borrower, otherWallet,
+            FixedTermLoanId.New(), Guid.NewGuid(), fixture.Borrower, fixture.Lender, otherWallet,
             fixture.LenderCash, fixture.InterestIncome,
             new SimulatedAmount(1000m, fixture.Currency.Id), 0.12m, 12,
             new DateOnly(2027, 1, 15), DateTimeOffset.UnixEpoch));
