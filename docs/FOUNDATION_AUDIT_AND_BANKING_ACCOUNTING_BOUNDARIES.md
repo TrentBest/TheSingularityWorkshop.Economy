@@ -106,7 +106,8 @@ No live bank/provider connection, real deposits or withdrawals, credit-bureau lo
 ## Related work
 
 - [Banking, investment, and corporate economy roadmap](BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md)
-- [SimulationLedger API](API/SimulationLedger.md)\n- [Fixed-term loan schedule API](API/FixedTermLoanSchedule.md)\n- [Fixed-term loan book API](API/FixedTermLoanBook.md)
+- [SimulationLedger API](API/SimulationLedger.md)
+- [Fixed-term loan schedule API](API/FixedTermLoanSchedule.md)\n- [Fixed-term loan book API](API/FixedTermLoanBook.md)
 - [Project finance API](API/ProjectFinance.md)
 - [Economy #38 — domain expansion](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/38)
 - [PR #29 — experimental production capability](https://github.com/TrentBest/TheSingularityWorkshop.Economy/pull/29) (separate workstream; not merged)
