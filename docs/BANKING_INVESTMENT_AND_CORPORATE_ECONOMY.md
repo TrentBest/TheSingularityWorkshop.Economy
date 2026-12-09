@@ -10,7 +10,8 @@ Design guide: [Banking, Investment, and Corporate Economies](https://github.com/
 
 - [Bank deposit-account metadata](API/BankDepositAccounts.md) references one canonical `SimulationLedger` account without duplicating cash.
 - [Fixed-term loan schedule](API/FixedTermLoanSchedule.md) calculates deterministic monthly principal/interest obligations.
-- [Fixed-term loan book](API/FixedTermLoanBook.md) records a volatile principal-obligation projection, disburses proceeds through `SimulationLedger.Transfer`, and allocates scheduled principal/interest repayment through one balanced `SimulationLedger.Post`.\n- [Fixed-term loan statement](API/FixedTermLoanStatement.md) derives an inclusive UTC-date period and as-of projection from disbursement/payment receipts; it is not persisted and does not claim durable completeness.
+- [Fixed-term loan book](API/FixedTermLoanBook.md) records a volatile principal-obligation projection, disburses proceeds through `SimulationLedger.Transfer`, and allocates scheduled principal/interest repayment through one balanced `SimulationLedger.Post`.
+- [Fixed-term loan statement](API/FixedTermLoanStatement.md) derives an inclusive UTC-date period and as-of projection from disbursement/payment receipts; it is not persisted and does not claim durable completeness.
 - These slices remain fictional, process-local, and incomplete; the broader banking and credit roadmap below remains aspirational.
 
 ## Domain scope
