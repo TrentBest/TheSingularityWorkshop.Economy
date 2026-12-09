@@ -84,6 +84,8 @@ jobs:
           scenario = json.loads(Path("docs/assets/fixed-term-loan-scenario.json").read_text())
           assert scenario["schema"] == "economy.fixed-term-loan-scenario.v1"
           assert scenario["sourceRevision"] == os.environ["SOURCE_SHA"]
+          assert scenario["vipWelcomeGrant"]["amount"] == 1000000
+          assert scenario["vipWelcomeGrant"]["ledgerReceiptKind"] == "Issuance"
           assert scenario["terms"]["originalPrincipal"] == 25000
           assert scenario["terms"]["termMonths"] == 36
           assert len(scenario["schedule"]) == 36
@@ -196,7 +198,7 @@ jobs:
           if not credit_desk_path.is_file():
               raise SystemExit("VIP Credit Desk page is missing from the Pages artifact.")
           credit_desk_source = credit_desk_path.read_text(encoding="utf-8")
-          for required in ("fixed-term-loan-scenario.json", 'id="schedule"', 'id="disbursement"', 'id="revision"'):
+          for required in ("fixed-term-loan-scenario.json", 'id="welcomeGrant"', 'id="welcomeGrantOperation"', 'id="schedule"', 'id="disbursement"', 'id="revision"'):
               if required not in credit_desk_source:
                   raise SystemExit(f"VIP Credit Desk is missing required evidence binding: {required}")
 
