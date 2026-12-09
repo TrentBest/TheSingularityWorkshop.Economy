@@ -210,13 +210,10 @@ public sealed class FixedTermLoanBook
         Guid borrowerWalletAccountId,
         Guid interestIncomeAccountId)
     {
-        // The ledger validates every account/currency relationship when the transfer or posting is applied.
-        // The currency metadata is supplied by the registered accounts through this narrow internal lookup.
-        return _currencyResolver?.Invoke(currencyId)
-            ?? throw new InvalidOperationException("A currency resolver is required to construct the loan schedule.");
-    }
-
-    private Func<SimulatedCurrencyId, SimulatedCurrency>? _currencyResolver;
+        _ = lenderCashAccountId;
+        _ = borrowerWalletAccountId;
+        _ = interestIncomeAccountId;
+        return _ledger.GetCurrency(currencyId);
 
     private readonly record struct LoanOperationFingerprint(
         FixedTermLoanId LoanId,
