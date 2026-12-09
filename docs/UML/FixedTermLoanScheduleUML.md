@@ -2,7 +2,7 @@
 
 ## Contract scope
 
-<badge>Implemented · schedule only</badge>
+**Status: implemented schedule calculator only.**
 
 This view is source-derived from FixedTermLoanSchedule.cs and behavior-tested by FixedTermLoanScheduleTests.cs. It deliberately excludes origination, cash movement, liability events, repayment collection, and statements.
 
