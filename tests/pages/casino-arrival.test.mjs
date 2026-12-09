@@ -24,5 +24,5 @@ test("credit concierge distinguishes a schedule from an available loan advance",
   assert.match(page, /SCHEDULE PREVIEW · ADVANCES NOT ENABLED/);
   assert.match(page, /deterministic fixed-term amortization schedule/);
   assert.match(page, /Loan origination & disbursement/);
-  assert.match(page, /Not yet available/);
+  assert.match(page, /Domain implemented · host bridge pending/);\n  assert.match(page, /Not available in this browser demo/);
 });
