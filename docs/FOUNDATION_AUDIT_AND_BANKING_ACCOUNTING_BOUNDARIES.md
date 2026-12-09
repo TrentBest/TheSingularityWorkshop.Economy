@@ -54,20 +54,30 @@ The first banking slice must reuse the existing cash journal and must not create
 6. **Statements:** a deposit statement is a deterministic projection of the canonical cash-journal entries for an account and period. A loan statement projects the loan event history and schedule. Both carry source IDs, period/as-of boundary, currency, generation revision, and explicit completeness. Statements are outputs, never mutable balance sources.
 7. **Accounting expansion:** if a full chart-of-accounts/general-ledger capability is later required, design it as a balanced financial-position journal with explicit debit/credit normality and cross-links to cash journal operation IDs. Do not weaken the non-negative cash-account invariant or smuggle liability balances into `SimulationLedger`.
 
-## First implementation slice and tests
+## Implementation progress
 
-Implement the smallest vertical slice after this audit:
+The first narrow deposit-metadata slice is now implemented on `development`:
 
-- Institution and deposit-account metadata referencing an existing registered `SimulationAccount`.
+- `BankDepositAccount` identifies institution metadata and references an existing `SimulationAccount`.
+- `BankDepositAccountBook` validates the canonical ledger account's existence, owner, and typed currency before registration.
+- One canonical ledger account backs at most one deposit record in this initial model.
+- Registration is process-local and idempotent by caller-supplied operation ID; conflicting reuse is rejected.
+- The deposit book stores no cash amount or balance. `SimulationLedger` remains the only spendable-cash authority.
+- Tests cover successful registration without duplicate balances, unknown accounts, owner/currency mismatch, exact/conflicting retries, duplicate ledger references, and invalid metadata.
+
+This slice does not yet model institution branches, signers, mandates, deposit lifecycle transitions, deposits/withdrawals as domain events, or statements.
+
+## Remaining implementation slice and tests
+
+Next implement, in separate testable increments:
+
 - Fixed-term loan contract and deterministic amortization schedule with explicit rounding policy.
-- Loan event book for origination, disbursement reference, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
-- Deposit statement projection from ledger entries and loan statement projection from loan events.
-- One coordinator that validates both cash and loan legs, enforces exact retry/conflicting retry semantics, and does not leave a half-applied successful operation.
+- Loan event book for origination, linked disbursement, accrual, repayment allocation, payoff, arrears, default, and correction/reversal.
+- Deposit statement projection from canonical ledger entries and loan statement projection from loan events.
+- A coordinator that validates linked cash and loan legs, enforces exact retry/conflicting retry semantics, and does not report a half-applied successful operation.
 
-Required tests:
+Required tests include:
 
-- Deposit account references an existing ledger account whose owner/currency match the declared customer/account.
-- Institution/account identifiers are unique; currency is fixed for the life of the account and loan.
 - Disbursement links to one exact cash-ledger receipt and creates principal exactly once.
 - Exact retry returns the original result; conflicting reuse is rejected without side effects.
 - Repayment allocation separates principal, interest, and fees; partial, early, late, overpayment, and payoff behavior is explicit.
