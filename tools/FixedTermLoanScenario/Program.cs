@@ -30,7 +30,7 @@ var loan = book.OriginateAndDisburse(
 var firstInstallment = loan.Schedule[0];
 var payment = book.MakeScheduledPayment(
     Id("61000000-0000-0000-0000-000000000002"),
-    loanId, 1, firstInstallment.DueDate.ToDateTime(TimeOnly.Noon, DateTimeKind.Utc));
+    loanId, 1, firstInstallment.DueDate.ToDateTime(new TimeOnly(12, 0), DateTimeKind.Utc));
 var current = book.Get(loanId);
 
 if (current.OriginalPrincipal.Value != 25_000m ||
