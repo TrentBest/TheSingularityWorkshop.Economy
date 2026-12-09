@@ -56,6 +56,7 @@
     <None Include="../../docs/UML/SimulationLedgerUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/FixedTermLoanScheduleUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/FixedTermLoanBookUML.md" Pack="true" PackagePath="docs/UML/" />
+    <None Include="../../docs/UML/BankDepositAccountsUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProjectFinanceUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProductionUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/CommerceAndShopUML.md" Pack="true" PackagePath="docs/UML/" />
