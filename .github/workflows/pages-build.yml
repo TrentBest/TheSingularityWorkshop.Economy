@@ -68,7 +68,32 @@ jobs:
           print("ProjectFinanceBook scenario, ledger receipt, projection, and repeat-run determinism verified.")
           PY
 
-      - name: Build the documentation site
+
+      - name: Generate and prove deterministic fixed-term loan evidence
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dotnet run --project tools/FixedTermLoanScenario/FixedTermLoanScenario.csproj --configuration Release -- docs/assets/fixed-term-loan-scenario.json
+          dotnet run --project tools/FixedTermLoanScenario/FixedTermLoanScenario.csproj --configuration Release -- /tmp/fixed-term-loan-scenario-repeat.json
+          cmp docs/assets/fixed-term-loan-scenario.json /tmp/fixed-term-loan-scenario-repeat.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          scenario = json.loads(Path("docs/assets/fixed-term-loan-scenario.json").read_text())
+          assert scenario["schema"] == "economy.fixed-term-loan-scenario.v1"
+          assert scenario["sourceRevision"] == os.environ["SOURCE_SHA"]
+          assert scenario["terms"]["originalPrincipal"] == 25000
+          assert scenario["terms"]["termMonths"] == 36
+          assert len(scenario["schedule"]) == 36
+          assert scenario["schedule"][0]["totalPayment"] == scenario["firstPayment"]["total"]
+          assert scenario["schedule"][0]["closingPrincipal"] == scenario["terms"]["outstandingPrincipalAfterFirstPayment"]
+          assert scenario["firstPayment"]["ledgerReceiptKind"] == "Transfer"
+          assert len(scenario["firstPayment"]["postings"]) == 3
+          print("FixedTermLoanBook origination, schedule, principal/interest posting, and repeat-run determinism verified.")
+          PY
+\n      - name: Build the documentation site
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
@@ -160,6 +185,20 @@ jobs:
               if required not in desk_source:
                   raise SystemExit(f"Project Control Desk is missing required source binding: {required}")
 
+          loan_scenario_path = output / "assets/fixed-term-loan-scenario.json"
+          if not loan_scenario_path.is_file():
+              raise SystemExit("Source-derived fixed-term loan scenario is missing from the Pages artifact.")
+          loan_scenario = json.loads(loan_scenario_path.read_text(encoding="utf-8"))
+          if loan_scenario.get("schema") != "economy.fixed-term-loan-scenario.v1" or loan_scenario.get("sourceRevision") != os.environ["SOURCE_SHA"]:
+              raise SystemExit("Fixed-term loan scenario schema/source revision does not match this Pages build.")
+          credit_desk_path = output / "credit-desk" / "index.html"
+          if not credit_desk_path.is_file():
+              raise SystemExit("VIP Credit Desk page is missing from the Pages artifact.")
+          credit_desk_source = credit_desk_path.read_text(encoding="utf-8")
+          for required in ("fixed-term-loan-scenario.json", 'id="schedule"', 'id="disbursement"', 'id="revision"'):
+              if required not in credit_desk_source:
+                  raise SystemExit(f"VIP Credit Desk is missing required evidence binding: {required}")
+
           declaration_path = output / "exchange-destination.json"
           if not declaration_path.is_file():
               raise SystemExit("Exchange Hall destination declaration is missing.")
@@ -195,7 +234,7 @@ jobs:
               "storyBuilderArchive": "https://trentbest.github.io/StoryBuilder/",
               "canonicalDestination": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
               "projectFinanceScenarioSchema": scenario["schema"],
-              "projectFinanceScenarioSourceSha": scenario["sourceRevision"]
+              "projectFinanceScenarioSourceSha": scenario["sourceRevision"],\n              "fixedTermLoanScenarioSchema": loan_scenario["schema"],\n              "fixedTermLoanScenarioSourceSha": loan_scenario["sourceRevision"]
           }
           (output / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
           (output / ".nojekyll").touch()
