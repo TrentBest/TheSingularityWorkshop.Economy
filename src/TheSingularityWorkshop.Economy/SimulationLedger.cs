@@ -372,6 +372,26 @@ public sealed class SimulationLedger
         }
     }
 
+    /// <summary>Returns registered currency metadata by its stable simulated identity.</summary>
+    internal SimulatedCurrency GetCurrency(SimulatedCurrencyId currencyId)
+    {
+        lock (_sync)
+            return _currencies.TryGetValue(currencyId, out var currency)
+                ? currency
+                : throw new KeyNotFoundException("The simulated currency is not registered.");
+    }
+
+    /// <summary>Validates that a registered account uses the expected simulated currency.</summary>
+    internal void ValidateAccountCurrency(Guid accountId, SimulatedCurrencyId currencyId)
+    {
+        lock (_sync)
+        {
+            var account = GetAccount(accountId);
+            if (account.Currency.Id != currencyId)
+                throw new InvalidOperationException("The account currency does not match the expected simulated currency.");
+        }
+    }
+
     /// <summary>Returns the balance derived from the account's journal postings.</summary>
     public decimal GetBalance(Guid accountId)
     {
