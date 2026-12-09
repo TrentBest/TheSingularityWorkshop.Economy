@@ -46,6 +46,7 @@
     <None Include="../../docs/API/BankDepositAccounts.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/FixedTermLoanSchedule.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/FixedTermLoanBook.md" Pack="true" PackagePath="docs/API/" />
+    <None Include="../../docs/API/FixedTermLoanStatement.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/ProjectFinance.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/Production.md" Pack="true" PackagePath="docs/API/" />
     <None Include="../../docs/API/CommerceAndShop.md" Pack="true" PackagePath="docs/API/" />
@@ -56,6 +57,7 @@
     <None Include="../../docs/UML/SimulationLedgerUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/FixedTermLoanScheduleUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/FixedTermLoanBookUML.md" Pack="true" PackagePath="docs/UML/" />
+    <None Include="../../docs/UML/FixedTermLoanStatementUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/BankDepositAccountsUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProjectFinanceUML.md" Pack="true" PackagePath="docs/UML/" />
     <None Include="../../docs/UML/ProductionUML.md" Pack="true" PackagePath="docs/UML/" />
