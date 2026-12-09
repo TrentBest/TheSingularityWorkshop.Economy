@@ -34,6 +34,8 @@ var payment = book.MakeScheduledPayment(
     Id("61000000-0000-0000-0000-000000000002"),
     loanId, 1, firstInstallment.DueDate.ToDateTime(new TimeOnly(12, 0), DateTimeKind.Utc));
 var current = book.Get(loanId);
+var statement = FixedTermLoanStatementBuilder.Create(current, new DateOnly(2027, 1, 1),
+    new DateOnly(2027, 1, 31), new DateOnly(2027, 1, 31));
 
 if (current.OriginalPrincipal.Value != 25_000m ||
     current.OutstandingPrincipal != firstInstallment.ClosingPrincipal ||
@@ -43,7 +45,12 @@ if (current.OriginalPrincipal.Value != 25_000m ||
     ledger.GetBalance(borrowerWallet) != 1_025_000m - firstInstallment.TotalPayment ||
     ledger.GetBalance(lenderCash) != 225_000m + firstInstallment.Principal ||
     ledger.GetBalance(interestIncome) != firstInstallment.Interest ||
-    payment.LedgerReceipt.Postings?.Count != 3)
+    payment.LedgerReceipt.Postings?.Count != 3 ||
+    statement.OpeningPrincipal.Value != 25_000m ||
+    statement.PrincipalRepaid.Value != firstInstallment.Principal ||
+    statement.InterestPaid.Value != firstInstallment.Interest ||
+    statement.ClosingPrincipal.Value != firstInstallment.ClosingPrincipal ||
+    statement.Entries.Count != 1)
     throw new InvalidOperationException("The fixed-term loan book/ledger scenario failed its domain assertions.");
 
 var document = new
@@ -87,6 +94,29 @@ var document = new
         amount = welcomeGrant.Amount.Value,
         ledgerReceiptKind = welcomeGrant.Kind.ToString(),
         accountId = borrowerWallet
+    },
+    statement = new
+    {
+        periodStart = statement.PeriodStart,
+        periodEnd = statement.PeriodEnd,
+        asOfDate = statement.AsOfDate,
+        openingPrincipal = statement.OpeningPrincipal.Value,
+        disbursedPrincipal = statement.DisbursedPrincipal.Value,
+        principalRepaid = statement.PrincipalRepaid.Value,
+        interestPaid = statement.InterestPaid.Value,
+        closingPrincipal = statement.ClosingPrincipal.Value,
+        borrowerCashIn = statement.BorrowerCashIn.Value,
+        borrowerCashOut = statement.BorrowerCashOut.Value,
+        entries = statement.Entries.Select(entry => new
+        {
+            kind = entry.Kind.ToString(),
+            entry.OperationId,
+            entry.OccurredAt,
+            entry.PrincipalChange,
+            entry.Interest,
+            entry.BorrowerCashChange,
+            ledgerOperationId = entry.LedgerReceipt.OperationId
+        })
     },
     reserve = new
     {
