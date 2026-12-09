@@ -35,7 +35,7 @@ Exact operation retries return the original payment projection with a replay-mar
 
 ```csharp
 var loan = loanBook.OriginateAndDisburse(
-    FixedTermLoanId.New(), Guid.NewGuid(), borrower,
+    FixedTermLoanId.New(), Guid.NewGuid(), borrower, lender,
     borrowerWalletAccountId, lenderCashAccountId, interestIncomeAccountId,
     new SimulatedAmount(10_000m, currency.Id), 0.12m, 36,
     new DateOnly(2027, 1, 15), clock);
