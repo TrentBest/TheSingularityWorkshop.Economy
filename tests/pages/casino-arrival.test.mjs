@@ -7,7 +7,7 @@ const page = await readFile(new URL("../../docs/casino/index.html", import.meta.
 test("casino arrival stages the exterior approach before the VIP welcome", () => {
   assert.match(page, /id="arrival"[^>]*data-phase="approach"/);
   assert.ok(page.indexOf("Approach the entrance") < page.indexOf("Welcome, honored guest."));
-  assert.match(page, /id="approachCasino"/);
+  assert.match(page, /id="approachCasino"/);\n  assert.match(page, /data-phase="flight"/);\n  assert.match(page, /animationend/);
   assert.match(page, /id="acceptVip"/);
   assert.match(page, /prefers-reduced-motion:reduce/);
 });
