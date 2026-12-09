@@ -49,7 +49,9 @@ public sealed class FixedTermLoanBookTests
         Assert.Equal(12_000m, fixture.Ledger.GetBalance(fixture.BorrowerWallet));
         Assert.Equal(38_000m, fixture.Ledger.GetBalance(fixture.LenderCash));
         Assert.Equal(0m, fixture.Ledger.GetBalance(fixture.InterestIncome));
-        Assert.Equal(fixture.Borrower, loan.Borrower);\n        Assert.Equal(fixture.Lender, loan.Lender);\n        Assert.Equal(12_000m, loan.OutstandingPrincipal);
+        Assert.Equal(fixture.Borrower, loan.Borrower);
+        Assert.Equal(fixture.Lender, loan.Lender);
+        Assert.Equal(12_000m, loan.OutstandingPrincipal);
         Assert.Equal(0, loan.Payments.Count);
         Assert.False(loan.IsPaidOff);
         Assert.Equal(loan.DisbursementOperationId, loan.DisbursementReceipt.OperationId);
