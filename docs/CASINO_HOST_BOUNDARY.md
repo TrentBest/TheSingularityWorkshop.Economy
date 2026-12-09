@@ -44,7 +44,8 @@ The route names below are illustrative. They are not implemented endpoints and m
 | `POST /blackjack/sessions/{id}/settle` | Settle only the decision already produced by the bound session | Outcome, gross fictional payout, ledger receipt reference |
 | `POST /blackjack/sessions/{id}/claim` | Claim a positive payout through the bound session | Updated chip balance and claim receipt reference |
 | `POST /visitor/cash-out` | Validate available chips; call `CasinoCashier.CashOut` | Updated display balances and operation receipt reference |
-| `POST /visitor/credit/loans` | Apply host-owned VIP policy, then call `FixedTermLoanBook.OriginateAndDisburse` with server-owned identities/accounts and explicit fixed-rate terms | Loan ID, schedule, outstanding principal, disbursement receipt reference |\n| `POST /visitor/credit/loans/{id}/installments/{number}` | Verify visitor/session ownership and next-installment state; call `FixedTermLoanBook.MakeScheduledPayment` | Principal/interest allocation, updated outstanding principal, ledger receipt reference |
+| `POST /visitor/credit/loans` | Apply host-owned VIP policy, then call `FixedTermLoanBook.OriginateAndDisburse` with server-owned identities/accounts and explicit fixed-rate terms | Loan ID, schedule, outstanding principal, disbursement receipt reference |
+| `POST /visitor/credit/loans/{id}/installments/{number}` | Verify visitor/session ownership and next-installment state; call `FixedTermLoanBook.MakeScheduledPayment` | Principal/interest allocation, updated outstanding principal, ledger receipt reference |
 
 The API projection must be a deliberate DTO. Do not serialize internal mutable objects, account ownership details, hidden dealer cards, or ledger internals merely because they are available in memory.
 
