@@ -359,6 +359,19 @@ public sealed class SimulationLedger
         }
     }
 
+    /// <summary>Validates a bank-deposit metadata reference against the canonical registered ledger account.</summary>
+    internal void ValidateAccountReference(Guid accountId, EconomyEntityId owner, SimulatedCurrencyId currencyId)
+    {
+        lock (_sync)
+        {
+            var account = GetAccount(accountId);
+            if (account.Owner != owner)
+                throw new InvalidOperationException("The deposit-account owner does not match the canonical ledger account owner.");
+            if (account.Currency.Id != currencyId)
+                throw new InvalidOperationException("The deposit-account currency does not match the canonical ledger account currency.");
+        }
+    }
+
     /// <summary>Returns the balance derived from the account's journal postings.</summary>
     public decimal GetBalance(Guid accountId)
     {
