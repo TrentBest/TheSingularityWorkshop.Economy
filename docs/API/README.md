@@ -34,6 +34,7 @@ The current source scope is the 30 C# files under src/TheSingularityWorkshop.Eco
 | Transfer.cs | TransferKind, EconomyTransfer | [Core economic primitives](CoreEconomicPrimitives.md) | [Core primitives UML](../UML/CoreEconomicPrimitivesUML.md) |
 | MarketEconomyScenario.cs | MarketEconomyAccountRole, MarketEconomyEventKind, MarketEconomyScenarioEvent, MarketEconomyScenarioResult, MarketEconomyScenario | [Market economy scenario](../MARKET_ECONOMY_SCENARIO.md) | [Scenario source and tests](../MARKET_ECONOMY_SCENARIO.md) |
 | SimulationLedger.cs | SimulatedCurrencyId, SimulatedCurrency, SimulatedAmount, SimulationAccount, SimulationLedgerOperationKind, SimulationLedgerEntry, SimulationLedgerPosting, SimulationLedgerReceipt, SimulationLedger | [SimulationLedger API](SimulationLedger.md) | [SimulationLedger UML](../UML/SimulationLedgerUML.md) |
+| FixedTermLoanSchedule.cs | FixedTermLoanInstallment, FixedTermLoanSchedule | [Fixed-term loan schedule API](FixedTermLoanSchedule.md) | Planned (schedule-only view) |
 | CasinoWagerBook.cs | CasinoCashier, CasinoWagerOutcome, CasinoWagerBook, CasinoWager | [Casino and ledger API](SimulationLedger.md#casino-custody-and-wager-lifecycle) | [Casino wager UML](../UML/CasinoWagerBookUML.md) |
 | BlackjackRules.cs | BlackjackSuit, BlackjackRank, BlackjackCard, BlackjackHandValue, BlackjackRules, BlackjackDecision | [Blackjack rules API](SimulationLedger.md#blackjack-rules) | [Blackjack rules UML](../UML/BlackjackRulesUML.md) |
 | BlackjackRound.cs | BlackjackShoe, BlackjackRoundState, BlackjackRound | [Blackjack round API](SimulationLedger.md#blackjack-round-lifecycle) | [Blackjack round UML](../UML/BlackjackRoundUML.md) |
@@ -53,6 +54,7 @@ The current source scope is the 30 C# files under src/TheSingularityWorkshop.Eco
 
 - [Core economic primitives](CoreEconomicPrimitives.md) — participant/account identity, Money, transfer intent, fee calculation, provider and execution-observation boundaries, and access-event recording.
 - [SimulationLedger API](SimulationLedger.md) — typed simulated currency, wager accounting, blackjack rules, round lifecycle, and the host session/settlement seam.
+- [Fixed-term loan schedule API](FixedTermLoanSchedule.md) — deterministic fictional amortization schedule; no cash movement or loan liability book.
 - [Casino visitor host boundary](../CASINO_HOST_BOUNDARY.md) — proposed browser-to-host responsibilities, server authority rules, randomness, and hosting gates; not an implemented HTTP API.
 - [Production API](Production.md) — immutable resource recipes, atomic process-local inventory execution, capacity consumption, yield/waste receipts, idempotent operation replay, and provenance.
 - [Commerce and creator-shop API](CommerceAndShop.md) — canonical product/variant metadata, immutable shop snapshots, creator edits, catalog schema v1, and separation from purchase settlement.
