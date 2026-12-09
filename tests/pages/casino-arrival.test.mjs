@@ -7,7 +7,9 @@ const page = await readFile(new URL("../../docs/casino/index.html", import.meta.
 test("casino arrival stages the exterior approach before the VIP welcome", () => {
   assert.match(page, /id="arrival"[^>]*data-phase="approach"/);
   assert.ok(page.indexOf("Approach the entrance") < page.indexOf("Welcome, honored guest."));
-  assert.match(page, /id="approachCasino"/);\n  assert.match(page, /data-phase="flight"/);\n  assert.match(page, /animationend/);
+  assert.match(page, /id="approachCasino"/);
+  assert.match(page, /data-phase="flight"/);
+  assert.match(page, /animationend/);
   assert.match(page, /id="acceptVip"/);
   assert.match(page, /prefers-reduced-motion:reduce/);
 });
@@ -24,5 +26,6 @@ test("credit concierge distinguishes a schedule from an available loan advance",
   assert.match(page, /SCHEDULE PREVIEW · ADVANCES NOT ENABLED/);
   assert.match(page, /deterministic fixed-term amortization schedule/);
   assert.match(page, /Loan origination & disbursement/);
-  assert.match(page, /Domain implemented · host bridge pending/);\n  assert.match(page, /Not available in this browser demo/);
+  assert.match(page, /Domain implemented · host bridge pending/);
+  assert.match(page, /Not available in this browser demo/);
 });
