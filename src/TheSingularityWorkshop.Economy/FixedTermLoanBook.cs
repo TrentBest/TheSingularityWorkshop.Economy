@@ -94,7 +94,7 @@ public sealed class FixedTermLoanBook
 
         var schedule = FixedTermLoanSchedule.Create(
             principal.Value,
-            ResolveCurrency(principal.CurrencyId, lenderCashAccountId, borrowerWalletAccountId, interestIncomeAccountId),
+            ResolveCurrency(principal.CurrencyId),
             annualNominalRate,
             termMonths,
             firstPaymentDate);
@@ -215,16 +215,8 @@ public sealed class FixedTermLoanBook
                 : throw new KeyNotFoundException("The fixed-term loan is not registered.");
     }
 
-    private SimulatedCurrency ResolveCurrency(
-        SimulatedCurrencyId currencyId,
-        Guid lenderCashAccountId,
-        Guid borrowerWalletAccountId,
-        Guid interestIncomeAccountId)
-    {
-        _ = lenderCashAccountId;
-        _ = borrowerWalletAccountId;
-        _ = interestIncomeAccountId;
-        return _ledger.GetCurrency(currencyId);
+    private SimulatedCurrency ResolveCurrency(SimulatedCurrencyId currencyId) =>
+        _ledger.GetCurrency(currencyId);
 
     private readonly record struct LoanOperationFingerprint(
         FixedTermLoanId LoanId,
