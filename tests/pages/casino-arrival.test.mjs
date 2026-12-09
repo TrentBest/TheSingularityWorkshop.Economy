@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const page = await readFile(new URL("../../docs/casino/index.html", import.meta.url), "utf8");
+const creditDesk = await readFile(new URL("../../docs/credit-desk.html", import.meta.url), "utf8");
 
 test("casino arrival stages the exterior approach before the VIP welcome", () => {
   assert.match(page, /id="arrival"[^>]*data-phase="approach"/);
@@ -28,4 +29,14 @@ test("credit concierge distinguishes a schedule from an available loan advance",
   assert.match(page, /Loan origination & disbursement/);
   assert.match(page, /Domain implemented · host bridge pending/);
   assert.match(page, /Not available in this browser demo/);
+});
+
+test("VIP credit desk consumes source-derived loan evidence and displays provenance", () => {
+  assert.match(page, /\.\.\/credit-desk\//);
+  assert.match(creditDesk, /fixed-term-loan-scenario\.json/);
+  assert.match(creditDesk, /economy\.fixed-term-loan-scenario\.v1/);
+  assert.match(creditDesk, /id="schedule"/);
+  assert.match(creditDesk, /id="disbursement"/);
+  assert.match(creditDesk, /id="revision"/);
+  assert.match(creditDesk, /not a live offer/);
 });
