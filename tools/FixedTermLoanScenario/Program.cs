@@ -17,6 +17,8 @@ var ledger = new SimulationLedger();
 ledger.RegisterAccount(new SimulationAccount(borrowerWallet, borrower, currency));
 ledger.RegisterAccount(new SimulationAccount(lenderCash, lender, currency));
 ledger.RegisterAccount(new SimulationAccount(interestIncome, lender, currency));
+var welcomeGrant = ledger.Issue(Id("41000000-0000-0000-0000-000000000002"),
+    borrowerWallet, new SimulatedAmount(1_000_000m, currency.Id), at);
 var reserveIssue = ledger.Issue(Id("41000000-0000-0000-0000-000000000001"),
     lenderCash, new SimulatedAmount(250_000m, currency.Id), at);
 
@@ -38,7 +40,7 @@ if (current.OriginalPrincipal.Value != 25_000m ||
     payment.Principal.Value != firstInstallment.Principal ||
     payment.Interest.Value != firstInstallment.Interest ||
     payment.Total.Value != firstInstallment.TotalPayment ||
-    ledger.GetBalance(borrowerWallet) != 25_000m - firstInstallment.TotalPayment ||
+    ledger.GetBalance(borrowerWallet) != 1_025_000m - firstInstallment.TotalPayment ||
     ledger.GetBalance(lenderCash) != 225_000m + firstInstallment.Principal ||
     ledger.GetBalance(interestIncome) != firstInstallment.Interest ||
     payment.LedgerReceipt.Postings?.Count != 3)
@@ -79,6 +81,13 @@ var document = new
         ledgerReceiptKind = payment.LedgerReceipt.Kind.ToString(),
         postings = payment.LedgerReceipt.Postings
     },
+    vipWelcomeGrant = new
+    {
+        operationId = welcomeGrant.OperationId,
+        amount = welcomeGrant.Amount.Value,
+        ledgerReceiptKind = welcomeGrant.Kind.ToString(),
+        accountId = borrowerWallet
+    },
     reserve = new
     {
         issuanceOperationId = reserveIssue.OperationId,
@@ -99,6 +108,7 @@ var document = new
         "fictional-currency-only",
         "process-local-and-volatile",
         "fixed-rate-monthly-amortization",
+        "vip-welcome-is-explicit-simulated-issuance",
         "loan-proceeds-are-not-income",
         "principal-and-interest-are-separate-cash-postings",
         "ledger-linked-disbursement-and-repayment",
