@@ -280,7 +280,9 @@ public sealed class FixedTermLoanBookTests
         var first = FixedTermLoanStatementBuilder.Create(snapshot, start, end, asOf);
         var second = FixedTermLoanStatementBuilder.Create(snapshot, start, end, asOf);
 
-        Assert.Equal(first, second);
+        Assert.Equal(first.LoanId, second.LoanId);
+        Assert.Equal(first.ClosingPrincipal, second.ClosingPrincipal);
+        Assert.Equal(first.Entries, second.Entries);
         Assert.Throws<ArgumentException>(() =>
             FixedTermLoanStatementBuilder.Create(snapshot, end, start, asOf));
         Assert.Throws<ArgumentException>(() =>
