@@ -261,7 +261,7 @@ public sealed class FixedTermLoanBookTests
 
         Assert.Equal(12_000m, january.DisbursedPrincipal.Value);
         Assert.Equal(12_000m, january.ClosingPrincipal.Value);
-        Assert.Empty(january.Entries.Where(entry => entry.Kind == FixedTermLoanStatementEntryKind.ScheduledRepayment));
+        Assert.DoesNotContain(january.Entries, entry => entry.Kind == FixedTermLoanStatementEntryKind.ScheduledRepayment);
         Assert.Equal(12_000m, february.OpeningPrincipal.Value);
         Assert.Equal(loan.Schedule[0].Principal, february.PrincipalRepaid.Value);
         Assert.Equal(loan.Schedule[0].ClosingPrincipal, february.ClosingPrincipal.Value);
