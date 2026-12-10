@@ -13,7 +13,7 @@ FixedTermLoanSchedule calculates a deterministic obligation schedule for a ficti
 
 ## Accounting boundary
 
-The schedule is an obligation projection only. It does not issue loan proceeds, create a liability event, debit or credit SimulationLedger, allocate repayment receipts, accrue interest over time, or determine eligibility. A future loan book must keep principal liability and cash movements separate and link each disbursement/repayment to canonical ledger receipts.
+The schedule is an obligation calculator only; it does not itself issue loan proceeds, mutate a loan book, debit or credit `SimulationLedger`, allocate receipts, accrue interest over time, or determine eligibility. The current `FixedTermLoanBook` composes this schedule with the canonical cash journal: origination transfers principal through `SimulationLedger.Transfer`, and each scheduled repayment uses one balanced `SimulationLedger.Post` to allocate principal to lender cash and interest to a separate income account. The loan book tracks outstanding principal as a separate process-local obligation projection.
 
 ## Example
 
@@ -32,4 +32,4 @@ The schedule is an obligation projection only. It does not issue loan proceeds, 
 
 ## Explicit limitations
 
-No disbursement, payment collection, balance-sheet posting, variable-rate reset, fees, arrears, default, restructuring, persistence, or real-world credit capability is implemented.
+This calculator does not perform disbursement or payment collection; those bounded operations are implemented by `FixedTermLoanBook`. Variable-rate resets, fees, accrual clocks, arrears, default, restructuring, partial/early/late payment, corrections/reversals, durable persistence/recovery, and real-world credit capability remain unimplemented.
