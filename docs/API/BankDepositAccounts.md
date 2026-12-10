@@ -46,4 +46,6 @@ var balance = ledger.GetBalance(cash.Id);
 
 ## Next vertical slice
 
-The next step is a separate loan-obligation event book with explicit principal, interest, fee, and repayment allocation. Loan principal must not be represented as a negative deposit balance or as cash that exists before a linked ledger disbursement. Statement projections should derive from journal and obligation events, never become a second balance source.
+The separate fixed-term loan obligation slice now exists in `FixedTermLoanBook`: origination links principal disbursement to `SimulationLedger.Transfer`, scheduled repayments allocate principal and interest through one balanced `SimulationLedger.Post`, and `FixedTermLoanStatementBuilder` derives receipt-backed period projections. These remain fixed-rate, scheduled-only, process-local capabilities.
+
+The next deposit-account work is institution/branch metadata, signer and mandate records (without treating them as authorization), lifecycle transitions, deposit/withdrawal instructions, and a statement projection over canonical ledger entries. Loan work should extend partial/early/late payment, fees/accrual, payoff, correction/reversal, and durable coverage as separate slices. No parallel balance store is permitted.
