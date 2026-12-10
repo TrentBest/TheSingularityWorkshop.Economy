@@ -31,6 +31,11 @@
     <None Include="../../docs/CASINO_HOST_BOUNDARY.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/MARKET_ECONOMY_SCENARIO.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/PROJECT_FINANCE_AND_CAPITAL_PLANNING.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/BANKING_INVESTMENT_AND_CORPORATE_ECONOMY.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/FOUNDATION_AUDIT_AND_BANKING_ACCOUNTING_BOUNDARIES.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/SIMULATED_ECONOMIES_AND_CREATOR_COMMERCE.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/SINGULARITY_CURRENCY_AND_CASINO.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/EXPLORATORY_ECONOMY_EXPERIENCES.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/CONSTRUCTOR_BOTS_CONSUMER.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/CREATOR_SHOP_CATALOG_CONTRACT.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/CREATOR_SHOP_COMPOSITION_PROOF.md" Pack="true" PackagePath="docs/" />
