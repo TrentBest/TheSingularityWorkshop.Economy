@@ -1,8 +1,9 @@
 namespace TheSingularityWorkshop.Economy;
 
 /// <summary>
-/// Immutable outcome of one simulated purchase. A replay returns the same economic outcome
-/// with <see cref="IsReplay"/> set; it does not debit, credit, or decrement stock again.
+/// Immutable outcome of one simulated purchase. A successful purchase exposes the canonical
+/// ledger receipt that moved the simulated currency. A replay returns both receipts marked
+/// as replay; it does not debit, credit, or decrement stock again.
 /// </summary>
 public sealed record SimulationPurchaseReceipt(
     Guid OperationId,
@@ -13,7 +14,14 @@ public sealed record SimulationPurchaseReceipt(
     SimulatedAmount UnitPrice,
     SimulatedAmount Total,
     DateTimeOffset OccurredAt,
-    bool IsReplay = false);
+    bool IsReplay = false)
+{
+    /// <summary>
+    /// Canonical cash-journal receipt for a committed purchase. It is populated before
+    /// Purchase returns successfully; null is used only while the operation is staged internally.
+    /// </summary>
+    public SimulationLedgerReceipt? LedgerReceipt { get; init; }
+}
 
 /// <summary>
 /// Coordinates one-item simulated purchases across a fictional-currency ledger and private
@@ -85,7 +93,8 @@ public sealed class SimulationPurchaseBook
 
     /// <summary>
     /// Revalidates stock and commits buyer debit, seller credit, and stock decrement as one
-    /// coordinated in-process operation. Exact retries replay; conflicting operation-ID reuse fails.
+    /// coordinated in-process operation. The returned purchase receipt carries the canonical
+    /// ledger receipt. Exact retries replay both receipt layers; conflicting operation-ID reuse fails.
     /// </summary>
     public SimulationPurchaseReceipt Purchase(
         Guid operationId,
@@ -113,7 +122,13 @@ public sealed class SimulationPurchaseBook
                     throw new InvalidOperationException(
                         $"Purchase operation identifier {operationId} was already used for a different request.");
 
-                return previous.Receipt with { IsReplay = true };
+                var priorLedgerReceipt = previous.Receipt.LedgerReceipt
+                    ?? throw new InvalidOperationException("A completed purchase is missing its ledger receipt.");
+                return previous.Receipt with
+                {
+                    IsReplay = true,
+                    LedgerReceipt = priorLedgerReceipt with { IsReplay = true }
+                };
             }
 
             if (buyerAccountId == listing.SellerAccountId)
@@ -149,6 +164,10 @@ public sealed class SimulationPurchaseBook
                 if (ledgerReceipt.IsReplay)
                     throw new InvalidOperationException(
                         "The purchase operation identifier was concurrently consumed by another ledger operation.");
+
+                receipt = receipt with { LedgerReceipt = ledgerReceipt };
+                _operations[operationId] = (fingerprint, receipt);
+                _history[^1] = receipt;
             }
             catch
             {
