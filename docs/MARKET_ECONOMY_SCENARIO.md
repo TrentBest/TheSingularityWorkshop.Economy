@@ -1,6 +1,6 @@
 # Deterministic Market Economy Scenario
 
-**Maturity: source-implemented; .NET build and test workflow passed on the current scenario implementation (`f683a7001a9574027936df8d7950b705ee549f93`).** This is the first small, closed, deterministic scenario for the multi-institution market-economy direction. It is a fictional simulation, not a financial service.
+**Maturity: source-implemented; .NET build and test workflow passed on the current scenario implementation (`f683a7001a9574027936df8d7950b705ee549f93`).** This is the first small, closed, deterministic scenario for the multi-institution market-economy direction. It is a fictional simulation, not a financial service. The Exchange Hall exposes it through the source-generated [Market Economy Observatory](market-economy/), which renders a CI-generated evidence file from this C# scenario.
 
 ## What runs
 
