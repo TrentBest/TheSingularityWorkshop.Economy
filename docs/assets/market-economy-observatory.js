@@ -9,7 +9,7 @@ const labels = {
   MerchantTreasury: "Merchant treasury"
 };
 try {
-  const response = await fetch(new URL("./assets/market-economy-scenario.json", document.baseURI), { cache: "no-store" });
+  const response = await fetch(new URL(status.dataset.evidenceUrl, document.baseURI), { cache: "no-store" });
   if (!response.ok) throw new Error(`Evidence request failed: HTTP ${response.status}`);
   const scenario = await response.json();
   if (scenario.schema !== "economy.market-economy-scenario.v1") throw new Error("Unsupported scenario evidence schema.");
