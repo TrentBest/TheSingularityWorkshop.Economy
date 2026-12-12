@@ -229,6 +229,26 @@ jobs:
               if required not in credit_desk_source:
                   raise SystemExit(f"VIP Credit Desk is missing required evidence binding: {required}")
 
+          market_scenario_path = output / "assets/market-economy-scenario.json"
+          if not market_scenario_path.is_file():
+              raise SystemExit("Source-derived market-economy scenario is missing from the Pages artifact.")
+          market_scenario = json.loads(market_scenario_path.read_text(encoding="utf-8"))
+          if market_scenario.get("schema") != "economy.market-economy-scenario.v1" or market_scenario.get("sourceRevision") != os.environ["SOURCE_SHA"]:
+              raise SystemExit("Market-economy scenario schema/source revision does not match this Pages build.")
+          if market_scenario.get("invariants") != {
+              "valueConserved": True,
+              "allEventsHaveReceipts": True,
+              "uniqueOperationIds": True
+          }:
+              raise SystemExit("Market-economy scenario invariant evidence is incomplete.")
+          market_page = output / "market-economy" / "index.html"
+          if not market_page.is_file():
+              raise SystemExit("Market Economy Observatory page is missing from the Pages artifact.")
+          market_page_source = market_page.read_text(encoding="utf-8")
+          for required in ("market-economy-scenario.json", "account-count", "event-count", "conservation"):
+              if required not in market_page_source:
+                  raise SystemExit(f"Market Economy Observatory is missing required evidence binding: {required}")
+
           declaration_path = output / "exchange-destination.json"
           if not declaration_path.is_file():
               raise SystemExit("Exchange Hall destination declaration is missing.")
