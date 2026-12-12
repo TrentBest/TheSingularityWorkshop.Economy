@@ -41,3 +41,17 @@ test("Exchange Hall exposes the source-derived Private Credit Desk", async () =>
   assert.match(creditDesk, /fixed-term-loan-scenario\.json/);
   assert.match(creditDesk, /Source revision/);
 });
+
+test("Exchange Hall exposes the source-generated Market Economy Observatory", async () => {
+  const landing = await readFile(new URL("../../docs/index.md", import.meta.url), "utf8");
+  const observatory = await readFile(new URL("../../docs/market-economy.html", import.meta.url), "utf8");
+  const generator = await readFile(new URL("../../tools/MarketEconomyScenario/Program.cs", import.meta.url), "utf8");
+  const workflow = await readFile(new URL("../../.github/workflows/pages-build.yml", import.meta.url), "utf8");
+
+  assert.match(landing, /href="market-economy\/">\s*<strong>Market Economy Observatory/);
+  assert.match(observatory, /permalink: \/market-economy\//);
+  assert.match(observatory, /market-economy-scenario\.json/);
+  assert.match(generator, /MarketEconomyScenario\.Run\(\)/);
+  assert.match(workflow, /Generate and prove deterministic market-economy evidence/);
+  assert.match(workflow, /cmp docs\/assets\/market-economy-scenario\.json/);
+});
