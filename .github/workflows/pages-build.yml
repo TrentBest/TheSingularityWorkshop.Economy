@@ -96,6 +96,33 @@ jobs:
           print("FixedTermLoanBook origination, schedule, principal/interest posting, and repeat-run determinism verified.")
           PY
 
+      - name: Generate and prove deterministic market-economy evidence
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dotnet run --project tools/MarketEconomyScenario/MarketEconomyScenario.csproj --configuration Release -- docs/assets/market-economy-scenario.json
+          dotnet run --project tools/MarketEconomyScenario/MarketEconomyScenario.csproj --configuration Release -- /tmp/market-economy-scenario-repeat.json
+          cmp docs/assets/market-economy-scenario.json /tmp/market-economy-scenario-repeat.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          scenario = json.loads(Path("docs/assets/market-economy-scenario.json").read_text())
+          assert scenario["schema"] == "economy.market-economy-scenario.v1"
+          assert scenario["sourceRevision"] == os.environ["SOURCE_SHA"]
+          assert scenario["totalIssued"] == 10000
+          assert len(scenario["balances"]) == 6
+          assert len(scenario["events"]) == 7
+          assert scenario["invariants"] == {
+              "valueConserved": True,
+              "allEventsHaveReceipts": True,
+              "uniqueOperationIds": True
+          }
+          assert all(event["receiptOperationId"] == event["operationId"] for event in scenario["events"])
+          print("MarketEconomyScenario ledger balances, seven receipt links, invariants, and repeat-run determinism verified.")
+          PY
+
       - name: Build the documentation site
         uses: actions/jekyll-build-pages@v1
         with:
