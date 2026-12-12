@@ -58,7 +58,7 @@ public sealed class SimulationPurchaseBookTests
         Assert.Equal(operationId, ledgerReceipt.OperationId);
         Assert.Equal(SimulationLedgerOperationKind.Transfer, ledgerReceipt.Kind);
         Assert.Equal(24m, ledgerReceipt.Amount.Value);
-        Assert.Equal(2, ledgerReceipt.Postings?.Count);
+        Assert.Equal(2, ledgerReceipt.Postings?.Count ?? 0);
         Assert.False(ledgerReceipt.IsReplay);
         Assert.Equal(76m, fixture.Ledger.GetBalance(fixture.Buyer.Id));
         Assert.Equal(24m, fixture.Ledger.GetBalance(fixture.Seller.Id));
@@ -80,9 +80,11 @@ public sealed class SimulationPurchaseBookTests
 
         Assert.False(first.IsReplay);
         Assert.True(replay.IsReplay);
-        Assert.False(Assert.IsType<SimulationLedgerReceipt>(first.LedgerReceipt).IsReplay);
-        Assert.True(Assert.IsType<SimulationLedgerReceipt>(replay.LedgerReceipt).IsReplay);
-        Assert.Equal(first.LedgerReceipt with { IsReplay = true }, replay.LedgerReceipt);
+        var firstLedgerReceipt = Assert.IsType<SimulationLedgerReceipt>(first.LedgerReceipt);
+        var replayLedgerReceipt = Assert.IsType<SimulationLedgerReceipt>(replay.LedgerReceipt);
+        Assert.False(firstLedgerReceipt.IsReplay);
+        Assert.True(replayLedgerReceipt.IsReplay);
+        Assert.Equal(firstLedgerReceipt with { IsReplay = true }, replayLedgerReceipt);
         Assert.Equal(first.OccurredAt, replay.OccurredAt);
         Assert.Equal(76m, fixture.Ledger.GetBalance(fixture.Buyer.Id));
         Assert.Equal(24m, fixture.Ledger.GetBalance(fixture.Seller.Id));
