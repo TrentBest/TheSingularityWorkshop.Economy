@@ -38,7 +38,7 @@ var document = new
         occurredAt = item.OccurredAt,
         receiptKind = item.LedgerReceipt.Kind.ToString(),
         receiptOperationId = item.LedgerReceipt.OperationId,
-        postingCount = item.LedgerReceipt.Postings.Count
+        postingCount = item.LedgerReceipt.Postings?.Count ?? 0
     }),
     invariants = new
     {
