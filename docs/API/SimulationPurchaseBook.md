@@ -31,16 +31,26 @@ var receipt = purchases.Purchase(
     buyerAccountId: buyerAccountId,
     quantity: 1,
     occurredAt: DateTimeOffset.UtcNow);
+
+var canonicalCashReceipt = receipt.LedgerReceipt
+    ?? throw new InvalidOperationException("Committed purchase has no ledger receipt.");
 ```
 
 The typed simulated quote is authoritative for settlement. `CommerceItem.Price` remains catalog vocabulary using the legacy three-letter `Money` unit; it is not used to infer a `SimulatedCurrencyId` or an exchange rate.
 
+### Purchase receipt contract
+
+A successful `Purchase` returns a `SimulationPurchaseReceipt` whose `LedgerReceipt` property is populated with the canonical `SimulationLedgerReceipt` returned by the balanced buyer-debit/seller-credit posting. The purchase and ledger receipts share the same operation ID. The ledger receipt carries the transfer kind, amount, timestamp, and signed postings so downstream coordinators can validate or retain the exact cash-journal evidence.
+
+An exact retry returns the same purchase outcome with `SimulationPurchaseReceipt.IsReplay` set, and a copy of the nested `SimulationLedgerReceipt` with its `IsReplay` flag set. Neither retry performs a second cash posting or stock decrement. The nested property is nullable in the public type because the book stages an internal receipt before the ledger commit; every successfully returned or history-published receipt has it populated.
+
 ### Guarantees exercised by tests
 
 - Buyer debit and seller credit are one balanced `SimulationLedger.Post`.
+- The returned purchase receipt retains the canonical ledger receipt and matching operation identity.
 - Stock decrements only after the ledger accepts the operation.
 - Insufficient funds, unavailable stock, invalid currency precision, total overflow, and buyer/seller account collision leave stock and purchase history unchanged.
-- Exact retry with the same operation ID and request returns the original receipt marked as a replay, without a second debit, credit, or stock decrement.
+- Exact retry with the same operation ID and request returns both receipt layers marked as replay, without a second debit, credit, or stock decrement.
 - Reusing an operation ID for a different purchase is rejected.
 - An operation ID already consumed by another ledger operation cannot be reused to consume stock.
 - The book serializes its own purchases and does not expose mutable stock objects.
@@ -61,4 +71,8 @@ For a durable or multi-item checkout, the next design should move the stock and 
 - [Purchase book source](../../src/TheSingularityWorkshop.Economy/SimulationPurchaseBook.cs)
 - [Purchase book tests](../../tests/TheSingularityWorkshop.Economy.Tests/SimulationPurchaseBookTests.cs)
 - [Simulation ledger source](../../src/TheSingularityWorkshop.Economy/SimulationLedger.cs)
+- [Purchase book UML](../UML/SimulationPurchaseBookUML.md)
 - [Economy architecture](../ARCHITECTURE.md)
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
