@@ -72,3 +72,6 @@ A successful Pages build proves that a static artifact was assembled and validat
 ## Local preview
 
 The site source is docs/ and is built with the same Jekyll Pages action used in CI. Preview it locally with Jekyll or inspect the source Markdown and linked assets. The static site is a learning and evidence surface; it is not a hosted transaction backend.
+
+
+The Exchange Hall now includes the Market Economy Observatory. Its figures are rendered from a CI-generated JSON evidence file produced by `MarketEconomyScenario.Run()` in the C# domain. The build repeats generation and byte-compares the result, then checks the six ledger-derived balances, seven receipt-linked events, conservation, schema, and source revision. The browser is a read-only evidence viewer; it does not execute transactions or maintain balances.
