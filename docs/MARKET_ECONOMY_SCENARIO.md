@@ -1,6 +1,6 @@
 # Deterministic Market Economy Scenario
 
-**Maturity: source-implemented; .NET build and test workflow passed on the current scenario implementation (`f683a7001a9574027936df8d7950b705ee549f93`).** This is the first small, closed, deterministic scenario for the multi-institution market-economy direction. It is a fictional simulation, not a financial service. The Exchange Hall exposes it through the source-generated [Market Economy Observatory](market-economy/), which renders a CI-generated evidence file from this C# scenario.
+**Maturity: source-implemented.** The exact source revision `290b802238a3c0776029892bf5195af477ebbd00` passed the .NET build/test and package-documentation workflow ([run 49022626723](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49022626723)) and the Pages evidence/site/artifact workflow ([run 49022626890](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49022626890)). The latter uploaded a validated artifact; its deploy job was skipped. The current development head adds dedicated [API](API/MarketEconomyScenario.md) and [UML](UML/MarketEconomyScenarioUML.md) references; those documentation-only follow-up changes are undergoing their own exact-head CI. This is the first small, closed, deterministic scenario for the multi-institution market-economy direction. It is a fictional simulation, not a financial service. The Exchange Hall exposes it through the source-generated [Market Economy Observatory](market-economy/), which renders a CI-generated evidence file from this C# scenario.
 
 ## What runs
 
@@ -56,7 +56,12 @@ The bank in this first slice is a fictional settlement intermediary with clearin
 
 Economy owns the economic actors, currency, accounts, policy, events, and ledger semantics. ServerApp will host independent participant roles and coordinate messages in a separate simulation fabric. The fabric must not decide whether an economic operation is valid or settled.
 
-Source: [MarketEconomyScenario.cs](../src/TheSingularityWorkshop.Economy/MarketEconomyScenario.cs). Tests: [MarketEconomyScenarioTests.cs](../tests/TheSingularityWorkshop.Economy.Tests/MarketEconomyScenarioTests.cs). Tracking: [Economy issue #30](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/30) and [ServerApp issue #15](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/15).
+- [API contract](API/MarketEconomyScenario.md)
+- [Type neighborhood and event flow](UML/MarketEconomyScenarioUML.md)
+- Source: [MarketEconomyScenario.cs](../src/TheSingularityWorkshop.Economy/MarketEconomyScenario.cs)
+- Tests: [MarketEconomyScenarioTests.cs](../tests/TheSingularityWorkshop.Economy.Tests/MarketEconomyScenarioTests.cs)
+- Evidence generator: [Program.cs](../tools/MarketEconomyScenario/Program.cs)
+- Tracking: [Economy issue #30](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/30) and [ServerApp issue #15](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/15).
 
 ---
 
