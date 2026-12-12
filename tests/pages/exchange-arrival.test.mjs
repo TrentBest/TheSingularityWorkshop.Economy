@@ -55,3 +55,18 @@ test("Exchange Hall exposes the source-generated Market Economy Observatory", as
   assert.match(workflow, /Generate and prove deterministic market-economy evidence/);
   assert.match(workflow, /cmp docs\/assets\/market-economy-scenario\.json/);
 });
+
+test("Market Economy Observatory links to its dedicated API and UML references", async () => {
+  const observatory = await readFile(new URL("../../docs/market-economy.html", import.meta.url), "utf8");
+  const api = await readFile(new URL("../../docs/API/MarketEconomyScenario.md", import.meta.url), "utf8");
+  const uml = await readFile(new URL("../../docs/UML/MarketEconomyScenarioUML.md", import.meta.url), "utf8");
+  const apiIndex = await readFile(new URL("../../docs/API/README.md", import.meta.url), "utf8");
+  const umlIndex = await readFile(new URL("../../docs/UML/README.md", import.meta.url), "utf8");
+
+  assert.match(observatory, /API\/MarketEconomyScenario\.html/);
+  assert.match(observatory, /UML\/MarketEconomyScenarioUML\.html/);
+  assert.match(api, /MarketEconomyScenario\.Run\(\)/);
+  assert.match(uml, /sequenceDiagram/);
+  assert.match(apiIndex, /MarketEconomyScenario\.md/);
+  assert.match(umlIndex, /MarketEconomyScenarioUML\.md/);
+});
