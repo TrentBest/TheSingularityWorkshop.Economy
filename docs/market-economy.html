@@ -1,0 +1,57 @@
+---
+layout: null
+title: Market Economy Observatory
+permalink: /market-economy/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Inspect a deterministic, source-generated fictional multi-institution economy.">
+  <title>Market Economy Observatory · The Singularity Workshop</title>
+  <link rel="stylesheet" href="{{ '/assets/exchange-hall.css' | relative_url }}">
+  <style>
+    .observatory { max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem 5rem; color: #e8edf2; }
+    .observatory h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: .98; margin: .4rem 0 1rem; }
+    .observatory h1 em { color: #f1d18b; font-style: normal; }
+    .observatory .lede { max-width: 760px; color: #b7c7d2; line-height: 1.7; }
+    .observatory-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: .8rem; margin: 2rem 0; }
+    .observatory-card { border: 1px solid rgba(114,217,210,.24); border-radius: 14px; padding: 1rem; background: rgba(13,31,44,.8); }
+    .observatory-card small { display:block; color:#9bb2bd; letter-spacing:.12em; text-transform:uppercase; }
+    .observatory-card strong { display:block; margin-top:.5rem; color:#f1d18b; font:600 1.7rem ui-monospace,monospace; }
+    .observatory-panel { margin: 1.2rem 0; padding:1.2rem; border:1px solid rgba(241,209,139,.22); border-radius:14px; background:rgba(10,23,34,.82); overflow:auto; }
+    .observatory table { width:100%; border-collapse:collapse; min-width:520px; }
+    .observatory th,.observatory td { padding:.7rem; text-align:left; border-bottom:1px solid rgba(180,205,215,.14); }
+    .observatory th { color:#9edbd5; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; }
+    .observatory td:last-child,.observatory th:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+    .observatory .notice { border-left:3px solid #e4b95f; padding:.7rem 1rem; color:#c6d1d8; background:rgba(228,185,95,.07); }
+    .observatory a { color:#9edbd5; }
+    .observatory .topline { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .observatory .status { color:#9edbd5; font: .75rem ui-monospace,monospace; }
+  </style>
+</head>
+<body class="exchange-hall">
+  <header class="hall-topbar">
+    <a class="hall-brand" href="{{ '/' | relative_url }}"><span class="hall-brand-mark" aria-hidden="true">✳</span><span>THE SINGULARITY WORKSHOP<small>ECONOMY · MARKET OBSERVATORY</small></span></a>
+    <nav class="hall-nav" aria-label="Destination navigation"><a href="{{ '/' | relative_url }}">Exchange Hall ↗</a><a href="https://trentbest.github.io/StoryBuilder/">Workshop Archive ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy">Source ↗</a></nav>
+  </header>
+  <main class="observatory">
+    <div class="topline"><p class="hall-kicker">INSTITUTIONAL FLOW · DETERMINISTIC REPLAY</p><span id="scenario-status" class="status" role="status">LOADING SOURCE EVIDENCE…</span></div>
+    <h1>One economy.<br><em>Every movement accounted for.</em></h1>
+    <p class="lede">A closed fictional market economy, executed by the C# domain model. Follow issuance through capitalization, wage clearing, bank reserves and household spending. Every event carries its canonical SimulationLedger receipt; every balance is read from the ledger after execution.</p>
+    <div class="observatory-grid" aria-label="Scenario summary">
+      <div class="observatory-card"><small>Issued supply</small><strong id="issued">—</strong></div>
+      <div class="observatory-card"><small>Institutional roles</small><strong id="account-count">—</strong></div>
+      <div class="observatory-card"><small>Ledger operations</small><strong id="event-count">—</strong></div>
+      <div class="observatory-card"><small>Conservation check</small><strong id="conservation">—</strong></div>
+    </div>
+    <section class="observatory-panel"><div class="topline"><div><p class="hall-kicker">ACCOUNT REGISTER</p><h2>Where value rests</h2></div><span id="currency" class="status"></span></div><table><thead><tr><th>Institution / participant</th><th>Ledger-derived balance</th></tr></thead><tbody id="balances"><tr><td colspan="2">Awaiting generated evidence…</td></tr></tbody></table></section>
+    <section class="observatory-panel"><p class="hall-kicker">EVENT TAPE · STABLE ORDER</p><h2>Follow the flow</h2><table><thead><tr><th># / event</th><th>Amount</th><th>Receipt</th><th>Postings</th></tr></thead><tbody id="events"><tr><td colspan="4">Awaiting generated evidence…</td></tr></tbody></table></section>
+    <p class="notice">Simulation only. The bank-like participant is a fictional settlement intermediary, not a real bank. This scenario does not implement deposit creation, lending, securities, external payments, durable persistence or real-money settlement.</p>
+    <p class="hall-art-caption">SOURCE: <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/src/TheSingularityWorkshop.Economy/MarketEconomyScenario.cs">MarketEconomyScenario.cs</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/MarketEconomyScenarioTests.cs">determinism and invariant tests</a> · <a href="{{ '/assets/market-economy-scenario.json' | relative_url }}">raw generated evidence</a> · <a href="{{ '/MARKET_ECONOMY_SCENARIO.html' | relative_url }}">model notes</a></p>
+  </main>
+  <script type="module" src="{{ '/assets/market-economy-observatory.js' | relative_url }}"></script>
+</body>
+</html>
