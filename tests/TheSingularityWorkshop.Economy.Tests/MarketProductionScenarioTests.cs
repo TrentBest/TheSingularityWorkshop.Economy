@@ -14,7 +14,7 @@ public sealed class MarketProductionScenarioTests
         Assert.Equal(result.TotalIssued, result.CashBalances.Values.Sum());
         Assert.Equal(0m, result.ResourceBalances["ore"]);
         Assert.Equal(6m, result.ResourceBalances["machine-hour"]);
-        Assert.Equal(1m, result.ResourceBalances["ingot"]);
+        Assert.Equal(13m, result.ResourceBalances["ingot"]);
         Assert.Equal(4, result.ProductionReceipt.Batches);
         Assert.Equal(3, result.PurchaseReceipt.Quantity);
         Assert.Equal(15m, result.PurchaseReceipt.Total.Value);
@@ -22,7 +22,9 @@ public sealed class MarketProductionScenarioTests
         Assert.Equal(result.PurchaseReceipt.OperationId, result.PurchaseReceipt.LedgerReceipt!.OperationId);
         Assert.Equal(2, result.CashEvents.Count(item => item.Kind == "WagePaid"));
         Assert.Contains(result.CashEvents, item => item.Kind == "OperatingInputCost");
-        Assert.Equal(0m, result.CashBalances[MarketProductionAccountRole.Employer] - 80m);
+        Assert.Equal(80m, result.CashBalances[MarketProductionAccountRole.Employer]);
+        Assert.Equal(20m, result.CashBalances[MarketProductionAccountRole.Producer]);
+        Assert.Equal(35m, result.CashBalances[MarketProductionAccountRole.HouseholdOne]);
     }
 
     [Fact]
