@@ -29,6 +29,7 @@ public sealed record MarketProductionScenarioResult(
     IReadOnlyList<MarketProductionCashEvent> CashEvents,
     ProductionRunReceipt ProductionReceipt,
     SimulationPurchaseReceipt PurchaseReceipt,
+    int ListedStockRemaining,
     decimal TotalIssued);
 
 /// <summary>
@@ -135,6 +136,7 @@ public static class MarketProductionScenario
         return new MarketProductionScenarioResult(currency,
             new System.Collections.ObjectModel.ReadOnlyDictionary<MarketProductionAccountRole, decimal>(cashBalances),
             new System.Collections.ObjectModel.ReadOnlyDictionary<string, decimal>(resourceBalances),
-            Array.AsReadOnly(events.ToArray()), production, purchase, allocations.Values.Sum());
+            Array.AsReadOnly(events.ToArray()), production, purchase,
+            purchases.GetAvailableQuantity(item.Id), allocations.Values.Sum());
     }
 }
