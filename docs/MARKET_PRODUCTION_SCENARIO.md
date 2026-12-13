@@ -17,6 +17,9 @@ This is a deterministic teaching fixture, not a complete market or accounting sy
 
 ## References
 
+- [API contract](API/MarketProductionScenario.md)
+- [UML / event flow](UML/MarketProductionScenarioUML.md)
+
 - Source: [MarketProductionScenario.cs](../src/TheSingularityWorkshop.Economy/MarketProductionScenario.cs)
 - Tests: [MarketProductionScenarioTests.cs](../tests/TheSingularityWorkshop.Economy.Tests/MarketProductionScenarioTests.cs)
 - Existing [ProductionInventory API](API/ProductionInventory.md), [SimulationPurchaseBook API](API/SimulationPurchaseBook.md), and [Market Economy Scenario](MARKET_ECONOMY_SCENARIO.md)
