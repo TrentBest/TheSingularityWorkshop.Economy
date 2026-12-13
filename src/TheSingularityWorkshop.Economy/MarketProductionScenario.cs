@@ -116,7 +116,7 @@ public static class MarketProductionScenario
 
         var item = new CommerceItem(new CommerceItemId(Id("57000000-0000-0000-0000-000000000001")),
             ownerIds[MarketProductionAccountRole.Producer], "Refined ingot",
-            new Money(5m, "MSU"), kind: CommerceProductKind.PhysicalGood);
+            new Money(5m, "MSU"));
         var purchases = new SimulationPurchaseBook(ledger);
         purchases.RegisterListing(item, accountIds[MarketProductionAccountRole.Producer],
             new SimulatedAmount(5m, currency.Id), (int)inventory.GetBalance(ingot));
