@@ -18,6 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <None Include="../../DOCUMENTATION_INDEX.md" Pack="true" PackagePath="/" />
     <None Include="../../ECONOMY_ARCHITECTURE.md" Pack="true" PackagePath="/" />
