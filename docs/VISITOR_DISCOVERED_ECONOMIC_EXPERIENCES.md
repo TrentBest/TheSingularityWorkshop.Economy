@@ -76,7 +76,7 @@ The current ledger exposes explicit SimulationLedger.Issue and Transfer operatio
 
 An experimental ATM is not a bank deposit account. If it replenishes a visitor's balance, it is a named simulation faucet/issuance experiment with explicit policy identity, issuance reason, limits or declared unbounded behavior, and receipts. It must not be represented as an external financial rail.
 
-The policy catalog and dedicated experimental issuance coordinator remain future implementation work. Slot-machine payout rules are implemented; the explicit issuance policy for an ATM or machine that creates new value is not.
+Slot-machine payout rules and a process-local issuance policy coordinator are now implemented. SimulationIssuancePolicy declares policy identity/version, reason, destination account, currency, maximum per operation, optional cumulative maximum, and experimental status. SimulationIssuanceBook routes approved requests through SimulationLedger.Issue and returns policy-linked receipts. A null lifetime maximum explicitly permits unbounded cumulative issuance while the per-operation maximum still applies. The policy registry and totals are volatile and not crash-safe; durable authorization, policy persistence, and cross-process coordination remain future work.
 
 ## 5. Hostile-environment loot loop
 
