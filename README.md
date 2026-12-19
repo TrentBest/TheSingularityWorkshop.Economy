@@ -9,7 +9,7 @@ It is the economic authority for fictional value in Workshop experiences. It doe
 - Typed fictional currencies and amounts.
 - A process-local SimulationLedger with explicit issuance, transfers, retirement, journal entries, receipts, and atomic balanced multi-account postings.
 - Simulated purchases, creator shop/catalog primitives, production inventory, project finance, bank-deposit metadata, fixed-term loan models, and market-production scenarios.
-- Casino cashier and wager custody/settlement, deterministic blackjack rules and sessions, plus independent dice-roll and dice-rule primitives.
+- Casino cashier and wager custody/settlement, deterministic blackjack rules and sessions, independent dice-roll and dice-rule primitives, and a deterministic slot-machine payout engine with injected randomness.
 - Competition, tournament, and capability-composition vocabulary.
 
 These are domain primitives and simulation components. Their persistence, host integration, multiplayer behavior, and production readiness vary; see the architecture and capability catalogue before making claims.
