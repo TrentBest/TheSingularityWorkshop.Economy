@@ -38,6 +38,7 @@ Economy is not a web application, renderer, visitor identity provider, world sim
 |---|---|---|
 | Fictional currency | SimulatedCurrency, SimulatedAmount, SimulatedCurrencyId | No real-world denomination or conversion |
 | Ledger | SimulationLedger | Process-local and volatile; no crash recovery or distributed atomicity |
+| Issuance policy | SimulationIssuancePolicy, SimulationIssuanceBook | Process-local policy registry; null lifetime maximum explicitly permits unbounded issuance subject to per-operation cap |
 | Atomic settlement | SimulationLedger.Post | Balanced postings only; aggregate receipt amount is decimal-bounded |
 | Casino accounting | CasinoCashier, CasinoWagerBook | Host orchestration and persistent custody are outside scope |
 | Blackjack | BlackjackRules, BlackjackRound, BlackjackShoe, BlackjackSession | Process-local session; not a multiplayer or durable shoe service |
