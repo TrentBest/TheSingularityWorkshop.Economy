@@ -8,6 +8,7 @@ It is the economic authority for fictional value in Workshop experiences. It doe
 
 - Typed fictional currencies and amounts.
 - A process-local SimulationLedger with explicit issuance, transfers, retirement, journal entries, receipts, and atomic balanced multi-account postings.
+- Policy-governed simulated issuance through SimulationIssuanceBook, including explicit experimental faucets and per-operation/cumulative caps.
 - Simulated purchases, creator shop/catalog primitives, production inventory, project finance, bank-deposit metadata, fixed-term loan models, and market-production scenarios.
 - Casino cashier and wager custody/settlement, deterministic blackjack rules and sessions, independent dice-roll and dice-rule primitives, and a deterministic slot-machine payout engine with injected randomness.
 - Competition, tournament, and capability-composition vocabulary.
