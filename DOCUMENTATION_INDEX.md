@@ -1,0 +1,45 @@
+# Economy documentation index
+
+This index distinguishes source-backed capabilities from architectural direction. A planned experience is not an implemented economic engine.
+
+## Repository orientation
+
+- [README](README.md) — purpose, build target, and entry points.
+- [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
+- [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
+- [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md) — canonical shop/product catalog and consumer boundaries.
+- [Production and market scenario](docs/MARKET_PRODUCTION_SCENARIO.md) — deterministic production-to-purchase teaching scenario.
+
+## API documentation
+
+- [Market production scenario API](docs/API/MarketProductionScenario.md)
+
+## UML
+
+- [Market production scenario UML](docs/UML/MarketProductionScenarioUML.md)
+
+## Important source entry points
+
+| Domain | Source |
+|---|---|
+| Simulated currency and ledger | SimulationLedger.cs |
+| Casino cashier and wager settlement | CasinoWagerBook.cs |
+| Blackjack rules and session | BlackjackRules.cs, BlackjackSession.cs |
+| Dice generation and rules | Dice.cs, DiceRules.cs |
+| Simulated purchases | SimulationPurchaseBook.cs |
+| Currency model definitions/runtime | CurrencyModelDefinition.cs, CurrencyModelRuntime.cs |
+| Production | Production.cs |
+| Project finance | ProjectFinance.cs, ProjectFinanceBook.cs |
+| Creator shop/catalog | EconomyShop.cs, CreatorShopCatalog.cs, CreatorShopCatalogEditor.cs |
+| Capability composition | CapabilityComposition.cs |
+
+## Tracked expansion
+
+- [#14 — authoritative Singularity currency and casino simulation](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/14)
+- [#22 — composable capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/22)
+- [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
+- [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
+
+## Evidence caveat
+
+The current repository tree does not contain a root test project or a checked-in Actions workflow directory. Treat build, test, package, and Pages status as unverified until exact-commit evidence is available. The library project targets .NET 10.
