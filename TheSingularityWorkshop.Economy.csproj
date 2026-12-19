@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
     <AssemblyName>TheSingularityWorkshop.Economy</AssemblyName>
     <RootNamespace>TheSingularityWorkshop.Economy</RootNamespace>
     <PackageId>TheSingularityWorkshop.Economy</PackageId>
@@ -22,6 +23,6 @@
     <None Update="README.md" Pack="true" PackagePath="/" />
     <None Update="DOCUMENTATION_INDEX.md" Pack="true" PackagePath="/" />
     <None Update="ECONOMY_ARCHITECTURE.md" Pack="true" PackagePath="/" />
-    <None Update="docs/**/*" Pack="true" PackagePath="docs/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Update="docs/**/*" Pack="true" PackagePath="%(Identity)" />
   </ItemGroup>
 </Project>
