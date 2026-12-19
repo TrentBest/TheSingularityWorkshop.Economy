@@ -8,6 +8,8 @@ This index distinguishes source-backed capabilities from architectural direction
 - [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
 - [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
+- [Slot machine API](docs/API/SlotMachineRules.md) and [UML](docs/UML/SlotMachineRulesUML.md).
+- [Simulation issuance API](docs/API/SimulationIssuanceBook.md) and [UML](docs/UML/SimulationIssuanceBookUML.md).
 - [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md) — canonical shop/product catalog and consumer boundaries.
 - [Production and market scenario](docs/MARKET_PRODUCTION_SCENARIO.md) — deterministic production-to-purchase teaching scenario.
 
@@ -27,7 +29,8 @@ This index distinguishes source-backed capabilities from architectural direction
 | Casino cashier and wager settlement | CasinoWagerBook.cs |
 | Blackjack rules and session | BlackjackRules.cs, BlackjackSession.cs |
 | Dice generation and rules | Dice.cs, DiceRules.cs |
-| Slot-machine outcomes | SlotMachineRules.cs | Deterministic payout rules; no ledger settlement or visual host integration yet |
+| Slot-machine outcomes | SlotMachineRules.cs | Deterministic payout rules; no wager orchestration or visual host integration yet |
+| Policy-governed issuance | SimulationIssuanceBook.cs | Explicit policy identity, per-operation and optional cumulative caps, idempotent ledger issuance |
 | Simulated purchases | SimulationPurchaseBook.cs |
 | Currency model definitions/runtime | CurrencyModelDefinition.cs, CurrencyModelRuntime.cs |
 | Production | Production.cs |
