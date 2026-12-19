@@ -46,9 +46,9 @@ public sealed class SlotMachineDefinition
         Currency = currency;
         Symbols = Array.AsReadOnly(symbolArray);
         PairGrossMultipliers = new System.Collections.ObjectModel.ReadOnlyDictionary<string, decimal>(
-            new Dictionary<string, decimal>(pairGrossMultipliers, StringComparer.Ordinal));
+            pairGrossMultipliers.ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.Ordinal));
         ThreeOfAKindGrossMultipliers = new System.Collections.ObjectModel.ReadOnlyDictionary<string, decimal>(
-            new Dictionary<string, decimal>(threeOfAKindGrossMultipliers, StringComparer.Ordinal));
+            threeOfAKindGrossMultipliers.ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.Ordinal));
         GuaranteedGrossMultiplier = guaranteedGrossMultiplier;
     }
 
