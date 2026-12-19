@@ -7,6 +7,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [README](README.md) — purpose, build target, and entry points.
 - [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
+- [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
 - [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md) — canonical shop/product catalog and consumer boundaries.
 - [Production and market scenario](docs/MARKET_PRODUCTION_SCENARIO.md) — deterministic production-to-purchase teaching scenario.
 
