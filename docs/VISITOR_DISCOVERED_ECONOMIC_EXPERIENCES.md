@@ -42,7 +42,9 @@ A host must not ask Economy to render a slot machine or decide whether it belong
 
 ## 3. Activity identity and execution
 
-The intended reusable boundary is a host-neutral activity definition with:
+The slot-machine foundation now includes SlotMachineDefinition, SlotMachineRules, and SlotMachineEngine. The definition owns a versioned symbol set and pair/three-of-a-kind gross payout tables; an optional guaranteed gross multiplier applies to every spin. The pure rule evaluator accepts the resolved symbols and returns an immutable decision. The engine uses an injected random source to resolve three reels. It does not animate, place a wager, issue value, or mutate the ledger. Dice remains a separate non-wagering roll/rule primitive. A general cross-game activity contract is still future work.
+
+The broader intended reusable boundary is a host-neutral activity definition with:
 
 - Stable activity identity and version.
 - Declared rules/configuration and currency requirements.
@@ -74,7 +76,7 @@ The current ledger exposes explicit SimulationLedger.Issue and Transfer operatio
 
 An experimental ATM is not a bank deposit account. If it replenishes a visitor's balance, it is a named simulation faucet/issuance experiment with explicit policy identity, issuance reason, limits or declared unbounded behavior, and receipts. It must not be represented as an external financial rail.
 
-The policy catalog and dedicated experimental issuance coordinator remain future implementation work.
+The policy catalog and dedicated experimental issuance coordinator remain future implementation work. Slot-machine payout rules are implemented; the explicit issuance policy for an ATM or machine that creates new value is not.
 
 ## 5. Hostile-environment loot loop
 
