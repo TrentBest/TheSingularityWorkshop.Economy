@@ -16,7 +16,11 @@ The encounter is **not visually ghosted**. It is an ordinary, believable part of
 
 The surprise comes from cross-experience selection and context, not from translucency, spectral effects, or an overlay.
 
-Different visitors may encounter different content in the same place. The host may select content randomly, by authored scenario, by visitor discovery history, or by a combination of these. The host determines whether an encounter is ambient, NPC-operated, visitor-interactive, or unavailable.
+Different visitors may encounter different content in the same place. The host may select content through authored scenario rules, visitor discovery history, seeded variation, or a combination. Selection should be stable enough not to reshuffle on every refresh. The host determines whether an encounter is ambient, NPC-operated, visitor-interactive, or unavailable.
+
+### Current visitor-discovery maturity
+
+The canonical [Experiences visitor passport contract (#87)](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/87) is currently a **browser-local v1**. Bunnies records a semantic visit stamp in localStorage; GitHub Pages paths on the same trentbest.github.io origin can share it. It is not authentication, entitlement, a server-side profile, or a trusted security signal. It does not automatically follow a visitor across devices, browsers, private contexts, custom domains, or storage partitions. The host must preserve the complete baseline experience when the passport is empty or paused. Profiles-backed cross-device continuity is a future, explicitly consented step.
 
 ## 2. Economy is not the placement runtime
 
@@ -30,7 +34,7 @@ Economy owns:
 
 The Experience host owns:
 
-- Visitor identity, discovery state, and access policy.
+- Host-specific visitor storage, consent, synchronization, access policy, and session lifecycle. Experiences owns the canonical visitor-passport schema and visit vocabulary; each source Experience owns the semantic visit stamp; each destination owns whether/how a trace manifests.
 - Selection, placement, frequency, contextual dressing, and local randomness.
 - Whether Digiten/NPCs observe, service, play, guard, or ignore an object.
 - Physical interaction, animation, sound, enemy pressure, inventory pickup, and local consequences.
