@@ -1,0 +1,45 @@
+name: Economy CI
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore library
+        run: dotnet restore TheSingularityWorkshop.Economy.csproj
+
+      - name: Build library
+        run: dotnet build TheSingularityWorkshop.Economy.csproj --configuration Release --no-restore
+
+      - name: Run tests
+        run: dotnet test tests/TheSingularityWorkshop.Economy.Tests/TheSingularityWorkshop.Economy.Tests.csproj --configuration Release
+
+      - name: Pack without publishing
+        run: dotnet pack TheSingularityWorkshop.Economy.csproj --configuration Release --no-build --output artifacts/packages
+
+      - name: Verify packaged documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(find artifacts/packages -maxdepth 1 -name '*.nupkg' -print -quit)"
+          test -n "$package"
+          unzip -l "$package" | grep -F 'README.md'
+          unzip -l "$package" | grep -F 'DOCUMENTATION_INDEX.md'
+          unzip -l "$package" | grep -F 'VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md'
