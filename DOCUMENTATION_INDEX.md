@@ -26,6 +26,7 @@ This index distinguishes source-backed capabilities from architectural direction
 | Casino cashier and wager settlement | CasinoWagerBook.cs |
 | Blackjack rules and session | BlackjackRules.cs, BlackjackSession.cs |
 | Dice generation and rules | Dice.cs, DiceRules.cs |
+| Slot-machine outcomes | SlotMachineRules.cs | Deterministic payout rules; no ledger settlement or visual host integration yet |
 | Simulated purchases | SimulationPurchaseBook.cs |
 | Currency model definitions/runtime | CurrencyModelDefinition.cs, CurrencyModelRuntime.cs |
 | Production | Production.cs |
