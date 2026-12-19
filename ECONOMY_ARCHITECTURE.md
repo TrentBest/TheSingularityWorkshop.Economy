@@ -42,6 +42,7 @@ Economy is not a web application, renderer, visitor identity provider, world sim
 | Casino accounting | CasinoCashier, CasinoWagerBook | Host orchestration and persistent custody are outside scope |
 | Blackjack | BlackjackRules, BlackjackRound, BlackjackShoe, BlackjackSession | Process-local session; not a multiplayer or durable shoe service |
 | Dice | DiceRoller, DiceRuleEvaluator | Independent of wagers; a full wagering game is separate work |
+| Slot machine | SlotMachineDefinition, SlotMachineRules, SlotMachineEngine | Deterministic payout engine with injected random source; wager/ledger orchestration and host presentation remain separate |
 | Purchases | SimulationPurchaseBook | Local simulation; no external checkout or durable fulfillment |
 | Finance and production | Existing loan, project-finance, production, and scenario primitives | Not a complete securities exchange, title registry, or production ERP |
 
