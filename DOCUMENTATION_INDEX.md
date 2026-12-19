@@ -16,10 +16,14 @@ This index distinguishes source-backed capabilities from architectural direction
 ## API documentation
 
 - [Market production scenario API](docs/API/MarketProductionScenario.md)
+- [Slot machine rules](docs/API/SlotMachineRules.md)
+- [Simulation issuance](docs/API/SimulationIssuanceBook.md)
 
 ## UML
 
 - [Market production scenario UML](docs/UML/MarketProductionScenarioUML.md)
+- [Slot machine rules UML](docs/UML/SlotMachineRulesUML.md)
+- [Simulation issuance UML](docs/UML/SimulationIssuanceBookUML.md)
 
 ## Important source entry points
 
@@ -29,8 +33,8 @@ This index distinguishes source-backed capabilities from architectural direction
 | Casino cashier and wager settlement | CasinoWagerBook.cs |
 | Blackjack rules and session | BlackjackRules.cs, BlackjackSession.cs |
 | Dice generation and rules | Dice.cs, DiceRules.cs |
-| Slot-machine outcomes | SlotMachineRules.cs | Deterministic payout rules; no wager orchestration or visual host integration yet |
-| Policy-governed issuance | SimulationIssuanceBook.cs | Explicit policy identity, per-operation and optional cumulative caps, idempotent ledger issuance |
+| Slot-machine outcomes | SlotMachineRules.cs — deterministic payout rules; wager orchestration and visual host integration remain separate |
+| Policy-governed issuance | SimulationIssuanceBook.cs — explicit policy identity, per-operation and optional cumulative caps, idempotent ledger issuance |
 | Simulated purchases | SimulationPurchaseBook.cs |
 | Currency model definitions/runtime | CurrencyModelDefinition.cs, CurrencyModelRuntime.cs |
 | Production | Production.cs |
@@ -47,4 +51,4 @@ This index distinguishes source-backed capabilities from architectural direction
 
 ## Evidence caveat
 
-The current repository tree does not contain a root test project or a checked-in Actions workflow directory. Treat build, test, package, and Pages status as unverified until exact-commit evidence is available. The library project targets .NET 10.
+The repository now contains a .NET 10 test project and a CI workflow that builds, tests, packs without publishing, and verifies packaged documentation. Use exact-commit Actions evidence for every verification claim. No immersive Pages workflow or deployment is currently claimed; that experience depends on the Workshop-native renderer and host path. The library project targets .NET 10.
