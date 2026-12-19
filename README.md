@@ -20,7 +20,7 @@ The library targets **.NET 10**.
 
     dotnet build TheSingularityWorkshop.Economy.csproj
 
-The repository's current test layout and CI evidence must be treated separately from a successful library build. Do not infer that a Pages artifact, package build, or static fixture proves a host-backed economic experience.
+A .NET 10 test project and CI workflow now exercise the library, tests, and package documentation. Check the exact commit's workflow result before claiming verification. A package build or static fixture does not prove a host-backed economic experience.
 
 ## Start here
 
