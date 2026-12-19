@@ -63,8 +63,8 @@ See [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_E
 
 - Durable ledger persistence, crash recovery, and distributed settlement.
 - Production-ready visitor/account identity and cross-repository discovery integration.
-- General casino activity abstraction and fully authoritative slot/shell game engines.
-- Explicit issuance-policy catalog and budgeted experimental faucets.
+- General cross-game activity abstraction, wager orchestration for the new slot engine, and a deterministic shell-game engine.
+- Durable issuance-policy registry, crash recovery, and cross-process coordination.
 - Securities order book/matching engine and share registry.
 - Real-estate title/lease registry.
 - Full city crime/quest execution and physical custody.
