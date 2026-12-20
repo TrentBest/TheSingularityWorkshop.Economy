@@ -7,6 +7,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [README](README.md) — purpose, build target, and entry points.
 - [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
+- [Pages experience contract](docs/PAGES_EXPERIENCE.md) — Exchange, Bank, Casino, Market Hall, SURPS Shop, visitor journey, and publication boundaries.
 - [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
 - [Slot machine API](docs/API/SlotMachineRules.md) and [UML](docs/UML/SlotMachineRulesUML.md).
 - [Simulation issuance API](docs/API/SimulationIssuanceBook.md) and [UML](docs/UML/SimulationIssuanceBookUML.md).
@@ -48,6 +49,10 @@ This index distinguishes source-backed capabilities from architectural direction
 - [#22 — composable capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/22)
 - [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
 - [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
+
+## Pages maturity
+
+The Pages experience contract is a design and ownership boundary, not a deployed site. The current `development` branch must have a verified Workshop-native host integration and a CiAi-governed Pages artifact/deployment workflow before the Exchange District can be presented as live.
 
 ## Evidence caveat
 
