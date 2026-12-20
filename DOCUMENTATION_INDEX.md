@@ -49,10 +49,11 @@ This index distinguishes source-backed capabilities from architectural direction
 - [#22 — composable capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/22)
 - [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
 - [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
+- [#42 — profile-owned personal vaults and auditable treasure custody](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/42)
 
 ## Pages maturity
 
-The Pages experience contract is a design and ownership boundary, not a deployed site. The current `development` branch must have a verified Workshop-native host integration and a CiAi-governed Pages artifact/deployment workflow before the Exchange District can be presented as live.
+The Pages experience contract is a design and ownership boundary, not a deployed site. It now includes profile-gated personal gold vaults; implementation and host-security gaps remain tracked in #42. The current `development` branch must have a verified Workshop-native host integration and a CiAi-governed Pages artifact/deployment workflow before the Exchange District can be presented as live.
 
 ## Evidence caveat
 
