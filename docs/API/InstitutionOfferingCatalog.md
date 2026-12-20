@@ -1,0 +1,74 @@
+# Institution offering catalog API
+
+## Purpose
+
+`InstitutionOfferingCatalog` is a host- and renderer-neutral, data-only projection of Economy-owned institutions and venues. It gives a consumer such as Singularity City stable semantic offerings to discover without making City depend on Economy presentation, authentication, or runtime internals.
+
+It does **not** describe a physical building, claim that a capability is host-executable, or authorize an economic operation.
+
+## Core types
+
+- `InstitutionOfferingId` — normalized stable semantic identity.
+- `InstitutionOffering` — revisioned offering name, kind, maturity, source provenance, capability references, supported economic interaction intents, and authorization prerequisites.
+- `InstitutionOfferingProvenance` — HTTPS source repository, source artifact path, and exact source revision.
+- `InstitutionEconomicCapability` — a stable `CapabilityId`, its declared maturity, and evidence explaining the maturity.
+- `InstitutionOfferingCatalog` — immutable snapshot, duplicate-identity rejection, deterministic identity ordering, and lookup.
+- `EconomyInstitutionOfferings.CreateWorkshopDistrict()` — the six source-backed reference offerings for the Exchange, Casino, Bank, Market Hall, SURPS Shop, and Personal Gold Vaults.
+
+## Example
+
+```csharp
+using TheSingularityWorkshop.Economy;
+
+var offerings = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+
+if (offerings.TryGet(
+        new InstitutionOfferingId("institution.casino"),
+        out var casino))
+{
+    foreach (var capability in casino!.Capabilities)
+    {
+        Console.WriteLine($"{capability.CapabilityId}: {capability.Maturity}");
+    }
+}
+```
+
+The consumer may use the offering identity to place one or more City-owned building instances. The offering itself contains no parcel, footprint, entrance, geometry, staffing, schedule, inventory, price, account balance, or world-space placement data.
+
+## Current reference maturity
+
+| Offering | Maturity | Advertised intents | Important boundary |
+|---|---|---|---|
+| Singularity Exchange | Specified | Inspect offering | Exchange order book and trade settlement are not implemented by this projection. |
+| Singularity Casino | Experimental | Inspect, play without wager, place simulated wager | Wager custody and blackjack foundations exist; this does not claim every game is wired end-to-end. |
+| Singularity Bank | Experimental | Inspect, inspect account metadata | Deposit metadata and fixed-term loan models are not a complete bank lifecycle. |
+| Market Hall | Specified | Inspect, browse catalog | Catalog and simulated purchase primitives do not imply fulfillment or a hosted marketplace. |
+| SURPS Shop | Specified | Inspect, browse catalog | Economy exposes catalog semantics; SURPS owns rulebook identity and behavior. |
+| Personal Gold Vaults | Specified | Inspect offering | Inspection only. Private entry and treasure custody are not advertised as implemented. |
+
+Maturity describes the economic offering evidence, not the readiness of a City building, renderer, host, or deployment.
+
+## Personal vault authorization
+
+The Personal Gold Vault offering requires all of:
+
+- An authenticated host principal.
+- A trusted stable Profile identity.
+- Host authorization for each protected operation.
+- Durable host persistence.
+
+A `ProfileId` is an identity reference, never an access credential. Economy does not authenticate visitors, authorize callers, or persist vault state. The current offering is inspection-only and must not be used as a private vault endpoint.
+
+## Design constraints
+
+- Stable offering identity is independent from any number of City building instances.
+- Capability references describe economic ownership and maturity; they do not activate code.
+- Supported intents are limited to those supported by current Economy contracts.
+- Source provenance is explicit and revisioned.
+- No physical dimensions or architectural assumptions are fabricated.
+- No City shadow ledger is permitted; economic operations continue through Economy's canonical ledger and receipts.
+- All balances and transactions remain fictional and non-redeemable.
+
+## Verification
+
+The contract and reference catalog are covered by `InstitutionOfferingCatalogTests`. CI must pass on the exact commit before treating the implementation as verified.
