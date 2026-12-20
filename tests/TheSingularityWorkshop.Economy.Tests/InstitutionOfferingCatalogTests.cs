@@ -126,4 +126,37 @@ public sealed class InstitutionOfferingCatalogTests
                     InstitutionInteractionIntent.InspectOffering
                 }));
     }
+
+    [Fact]
+    public void WorkshopDistrictCatalogExposesSixSourceBackedInstitutionsWithoutPretendingTheyAreBuildings()
+    {
+        var catalog = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+
+        Assert.Equal(6, catalog.Offerings.Count);
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.exchange");
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.casino");
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.bank");
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.market-hall");
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.surps-shop");
+        Assert.Contains(catalog.Offerings, item => item.Id.Value == "institution.personal-vault");
+        Assert.All(catalog.Offerings, item =>
+        {
+            Assert.Equal(1, item.Revision);
+            Assert.Equal("b57e447aa8f9df270b149a1d7a3519fc27a0e900", item.Provenance.SourceRevision);
+            Assert.NotEmpty(item.Capabilities);
+            Assert.Contains(InstitutionInteractionIntent.InspectOffering, item.SupportedIntents);
+        });
+    }
+
+    [Fact]
+    public void PersonalVaultOfferingIsInspectionOnlyAndDeclaresEveryHostSecurityPrerequisite()
+    {
+        var catalog = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+        Assert.True(catalog.TryGet(new InstitutionOfferingId("institution.personal-vault"), out var vault));
+
+        Assert.Equal(new[] { InstitutionInteractionIntent.InspectOffering }, vault!.SupportedIntents);
+        Assert.Equal(4, vault.AuthorizationRequirements.Count);
+        Assert.DoesNotContain(InstitutionInteractionIntent.PlayWithoutWager, vault.SupportedIntents);
+    }
+
 }
