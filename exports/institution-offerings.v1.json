@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "provider": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+  "providerRevision": "0a704072e945cb198f87622d401e57ab35d88594",
+  "offerings": [
+    {
+      "id": "institution.bank",
+      "revision": 1,
+      "name": "Singularity Bank",
+      "kind": "bank",
+      "maturity": "experimental",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "BankDepositAccounts.cs",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "bank.deposit-metadata",
+          "maturity": "experimental",
+          "evidence": "BankDepositAccounts.cs — deposit relationship metadata, not a complete bank lifecycle."
+        },
+        {
+          "capabilityId": "bank.fixed-term-loans",
+          "maturity": "experimental",
+          "evidence": "FixedTermLoanBook.cs — simulated fixed-term loan models and schedules."
+        },
+        {
+          "capabilityId": "ledger.simulation",
+          "maturity": "stable",
+          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+        }
+      ],
+      "supportedIntents": [
+        "inspectAccountMetadata",
+        "inspectOffering"
+      ],
+      "authorizationRequirements": []
+    },
+    {
+      "id": "institution.casino",
+      "revision": 1,
+      "name": "Singularity Casino",
+      "kind": "casino",
+      "maturity": "experimental",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "CasinoWagerBook.cs",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "casino.blackjack",
+          "maturity": "experimental",
+          "evidence": "BlackjackRules.cs and BlackjackSession.cs — deterministic rules and process-local sessions."
+        },
+        {
+          "capabilityId": "casino.cashier",
+          "maturity": "experimental",
+          "evidence": "CasinoWagerBook.cs — process-local cashier transfers and wager custody/settlement."
+        },
+        {
+          "capabilityId": "casino.slot-rules",
+          "maturity": "experimental",
+          "evidence": "SlotMachineRules.cs — deterministic payout rules with injected randomness; no wager orchestration."
+        },
+        {
+          "capabilityId": "ledger.simulation",
+          "maturity": "stable",
+          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+        }
+      ],
+      "supportedIntents": [
+        "inspectOffering",
+        "placeSimulatedWager",
+        "playWithoutWager"
+      ],
+      "authorizationRequirements": []
+    },
+    {
+      "id": "institution.exchange",
+      "revision": 1,
+      "name": "Singularity Exchange",
+      "kind": "exchange",
+      "maturity": "specified",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "ledger.simulation",
+          "maturity": "stable",
+          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+        },
+        {
+          "capabilityId": "market.exchange",
+          "maturity": "concept",
+          "evidence": "Economy #20 — deterministic simulated exchange is tracked; order book and trade settlement are not claimed."
+        }
+      ],
+      "supportedIntents": [
+        "inspectOffering"
+      ],
+      "authorizationRequirements": []
+    },
+    {
+      "id": "institution.market-hall",
+      "revision": 1,
+      "name": "Market Hall",
+      "kind": "marketHall",
+      "maturity": "specified",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "docs/CREATOR_SHOP_CATALOG_CONTRACT.md",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "commerce.shop-catalog",
+          "maturity": "experimental",
+          "evidence": "CreatorShopCatalog.cs — canonical shop/catalog identity and schema-v1 export/import."
+        },
+        {
+          "capabilityId": "commerce.simulated-purchases",
+          "maturity": "experimental",
+          "evidence": "SimulationPurchaseBook.cs — process-local simulated purchase operations."
+        },
+        {
+          "capabilityId": "ledger.simulation",
+          "maturity": "stable",
+          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+        }
+      ],
+      "supportedIntents": [
+        "browseCatalog",
+        "inspectOffering"
+      ],
+      "authorizationRequirements": []
+    },
+    {
+      "id": "institution.personal-vault",
+      "revision": 1,
+      "name": "Personal Gold Vaults",
+      "kind": "personalVault",
+      "maturity": "specified",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "ledger.simulation",
+          "maturity": "stable",
+          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+        },
+        {
+          "capabilityId": "vault.personal-custody",
+          "maturity": "concept",
+          "evidence": "docs/PAGES_EXPERIENCE.md and Economy #42 — private vault/custody is specified; implementation is not claimed."
+        }
+      ],
+      "supportedIntents": [
+        "inspectOffering"
+      ],
+      "authorizationRequirements": [
+        "authenticatedHostPrincipal",
+        "durableHostPersistence",
+        "hostAuthorization",
+        "trustedProfileIdentity"
+      ]
+    },
+    {
+      "id": "institution.surps-shop",
+      "revision": 1,
+      "name": "SURPS Shop",
+      "kind": "tabletopShop",
+      "maturity": "specified",
+      "provenance": {
+        "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "sourceArtifact": "docs/PAGES_EXPERIENCE.md",
+        "sourceRevision": "b57e447aa8f9df270b149a1d7a3519fc27a0e900"
+      },
+      "capabilities": [
+        {
+          "capabilityId": "commerce.shop-catalog",
+          "maturity": "experimental",
+          "evidence": "CreatorShopCatalog.cs — canonical shop/catalog identity and schema-v1 export/import."
+        },
+        {
+          "capabilityId": "commerce.simulated-purchases",
+          "maturity": "experimental",
+          "evidence": "SimulationPurchaseBook.cs — process-local simulated purchase operations."
+        },
+        {
+          "capabilityId": "surps.book-semantics",
+          "maturity": "concept",
+          "evidence": "SURPS #18 and Economy #33 — living-book consumer collaboration is specified; Economy does not own SURPS rules."
+        }
+      ],
+      "supportedIntents": [
+        "browseCatalog",
+        "inspectOffering"
+      ],
+      "authorizationRequirements": []
+    }
+  ]
+}
