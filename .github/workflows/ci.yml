@@ -45,3 +45,4 @@ jobs:
           unzip -l "$package" | grep -F 'docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md'
           unzip -l "$package" | grep -F 'docs/PAGES_EXPERIENCE_BRIEF.md'
           unzip -l "$package" | grep -F 'docs/PAGES_EXPERIENCE.md'
+          unzip -l "$package" | grep -F 'schemas/institution-offerings.v1.schema.json'
