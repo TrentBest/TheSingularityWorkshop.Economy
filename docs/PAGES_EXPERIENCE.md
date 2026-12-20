@@ -69,6 +69,16 @@ Relevant contracts:
 - Economy [#33 — SURPS living books and dual adapters](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/33).
 - Bunnies [visitor journey and cross-experience handoff](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/VISITOR_JOURNEY_AND_CROSS_EXPERIENCE_HANDOFF.md).
 
+## City-consumable institution offering projection
+
+Economy now exposes `InstitutionOfferingCatalog` and `EconomyInstitutionOfferings.CreateWorkshopDistrict()` as a source-backed, data-only projection for City consumers. The reference catalog contains stable semantic offerings for the Exchange, Casino, Bank, Market Hall, SURPS Shop, and Personal Gold Vaults.
+
+Each offering carries a revision, kind, maturity, source repository/artifact/revision provenance, economic capability references with evidence, supported interaction intents, and explicit authorization prerequisites. The projection intentionally contains no physical dimensions, parcel, footprint, entrance, staffing, operating hours, inventory, prices, balances, or City placement data. City authors those physical facts.
+
+The Personal Gold Vault offering is inspection-only and requires a trusted authenticated host principal, stable Profile identity, host authorization, and durable host persistence before any private vault operation. A ProfileId is not a credential. The projection does not implement vault custody or claim a secure vault runtime.
+
+See [Institution offering catalog API](API/InstitutionOfferingCatalog.md), [UML](UML/InstitutionOfferingCatalogUML.md), and [Economy #43](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/43). City integration is tracked in [Singularity City #16](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/issues/16).
+
 ## Economic truth and evidence
 
 Every visitor-facing value must be sourced from an actual Economy model or explicitly labelled as illustrative.
