@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/schemas/institution-offerings.v1.schema.json",
+  "title": "Economy institution offering export v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "provider", "providerRevision", "offerings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "provider": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/TrentBest/TheSingularityWorkshop\\.Economy$" },
+    "providerRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "offerings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "revision", "name", "kind", "maturity", "provenance", "capabilities", "supportedIntents", "authorizationRequirements"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$" },
+          "revision": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["exchange", "casino", "bank", "marketHall", "tabletopShop", "personalVault"] },
+          "maturity": { "enum": ["concept", "specified", "experimental", "implemented"] },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sourceRepository", "sourceArtifact", "sourceRevision"],
+            "properties": {
+              "sourceRepository": { "type": "string", "format": "uri" },
+              "sourceArtifact": { "type": "string", "minLength": 1 },
+              "sourceRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["capabilityId", "maturity", "evidence"],
+              "properties": {
+                "capabilityId": { "type": "string", "minLength": 1 },
+                "maturity": { "enum": ["concept", "specified", "experimental", "stable", "deprecated"] },
+                "evidence": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "supportedIntents": {
+            "type": "array",
+            "items": { "enum": ["inspectOffering", "browseCatalog", "inspectAccountMetadata", "playWithoutWager", "placeSimulatedWager"] },
+            "uniqueItems": true
+          },
+          "authorizationRequirements": {
+            "type": "array",
+            "items": { "enum": ["authenticatedHostPrincipal", "trustedProfileIdentity", "hostAuthorization", "durableHostPersistence"] },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}
