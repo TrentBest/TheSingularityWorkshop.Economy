@@ -65,7 +65,7 @@ public sealed record InstitutionOfferingProvenance
     public InstitutionOfferingProvenance(Uri sourceRepository, string sourceArtifact, string sourceRevision)
     {
         ArgumentNullException.ThrowIfNull(sourceRepository);
-        if (!sourceRepository.IsAbsolute || sourceRepository.Scheme != Uri.UriSchemeHttps)
+        if (!sourceRepository.IsAbsoluteUri || sourceRepository.Scheme != Uri.UriSchemeHttps)
             throw new ArgumentException("Source repository must be an absolute HTTPS URI.", nameof(sourceRepository));
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceArtifact);
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceRevision);
