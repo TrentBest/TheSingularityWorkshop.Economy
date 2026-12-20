@@ -159,20 +159,21 @@ public sealed class InstitutionOfferingCatalogTests
         Assert.DoesNotContain(InstitutionInteractionIntent.PlayWithoutWager, vault.SupportedIntents);
     }
 
-
     [Fact]
     public void CatalogSerializationIsDeterministicAndCarriesOfferingProvenance()
     {
         var first = EconomyInstitutionOfferings.CreateWorkshopDistrict();
         var second = new InstitutionOfferingCatalog(first.Offerings.Reverse());
+        var options = new System.Text.Json.JsonSerializerOptions();
+        options.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter(
+            System.Text.Json.JsonNamingPolicy.CamelCase));
 
-        var firstJson = System.Text.Json.JsonSerializer.Serialize(first.Offerings);
-        var secondJson = System.Text.Json.JsonSerializer.Serialize(second.Offerings);
+        var firstJson = System.Text.Json.JsonSerializer.Serialize(first.Offerings, options);
+        var secondJson = System.Text.Json.JsonSerializer.Serialize(second.Offerings, options);
 
         Assert.Equal(firstJson, secondJson);
-        Assert.Contains("\"sourceRevision\":\"b57e447aa8f9df270b149a1d7a3519fc27a0e900\"", firstJson);
+        Assert.Contains("\"SourceRevision\":\"b57e447aa8f9df270b149a1d7a3519fc27a0e900\"", firstJson);
         Assert.Contains("\"institution.personal-vault\"", firstJson);
         Assert.Contains("\"durableHostPersistence\"", firstJson);
     }
-
 }
