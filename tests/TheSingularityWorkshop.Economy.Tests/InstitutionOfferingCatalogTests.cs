@@ -220,4 +220,28 @@ public sealed class InstitutionOfferingCatalogTests
             InstitutionOfferingCatalogExport.Create(catalog, "not-a-commit"));
     }
 
+
+    [Fact]
+    public void VersionedExportSchemaMatchesTheDomainCapabilityMaturityVocabulary()
+    {
+        var schemaPath = Path.Combine(AppContext.BaseDirectory, "schemas", "institution-offerings.v1.schema.json");
+        using var schema = System.Text.Json.JsonDocument.Parse(File.ReadAllText(schemaPath));
+
+        var maturityValues = schema.RootElement
+            .GetProperty("properties")
+            .GetProperty("offerings")
+            .GetProperty("items")
+            .GetProperty("properties")
+            .GetProperty("capabilities")
+            .GetProperty("items")
+            .GetProperty("properties")
+            .GetProperty("maturity")
+            .GetProperty("enum")
+            .EnumerateArray()
+            .Select(value => value.GetString())
+            .ToArray();
+
+        Assert.Equal(new[] { "concept", "experimental", "preview", "stable" }, maturityValues);
+    }
+
 }
