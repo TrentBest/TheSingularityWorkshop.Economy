@@ -13,6 +13,7 @@ It does **not** describe a physical building, claim that a capability is host-ex
 - `InstitutionOfferingProvenance` — HTTPS source repository, source artifact path, and exact source revision.
 - `InstitutionEconomicCapability` — a stable `CapabilityId`, its declared maturity, and evidence explaining the maturity.
 - `InstitutionOfferingCatalog` — immutable snapshot, duplicate-identity rejection, deterministic identity ordering, and lookup.
+- `InstitutionOfferingProvenance.SourceRevision` — normalized immutable Git commit SHA (40 hexadecimal characters); mutable branch names such as `development` are rejected.
 - `EconomyInstitutionOfferings.CreateWorkshopDistrict()` — the six source-backed reference offerings for the Exchange, Casino, Bank, Market Hall, SURPS Shop, and Personal Gold Vaults.
 
 ## Example
@@ -65,6 +66,7 @@ A `ProfileId` is an identity reference, never an access credential. Economy does
 - Capability references describe economic ownership and maturity; they do not activate code.
 - Supported intents are limited to those supported by current Economy contracts.
 - Source provenance is explicit and revisioned.
+- Provenance revisions are immutable commit SHAs, never branch labels; consumers can pin and audit the exact source state.
 - No physical dimensions or architectural assumptions are fabricated.
 - No City shadow ledger is permitted; economic operations continue through Economy's canonical ledger and receipts.
 - All balances and transactions remain fictional and non-redeemable.
