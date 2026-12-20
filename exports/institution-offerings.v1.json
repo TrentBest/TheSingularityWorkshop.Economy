@@ -18,17 +18,17 @@
         {
           "capabilityId": "bank.deposit-metadata",
           "maturity": "experimental",
-          "evidence": "BankDepositAccounts.cs — deposit relationship metadata, not a complete bank lifecycle."
+          "evidence": "BankDepositAccounts.cs \\u2014 deposit relationship metadata, not a complete bank lifecycle."
         },
         {
           "capabilityId": "bank.fixed-term-loans",
           "maturity": "experimental",
-          "evidence": "FixedTermLoanBook.cs — simulated fixed-term loan models and schedules."
+          "evidence": "FixedTermLoanBook.cs \\u2014 simulated fixed-term loan models and schedules."
         },
         {
           "capabilityId": "ledger.simulation",
           "maturity": "stable",
-          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+          "evidence": "SimulationLedger.cs \\u2014 typed fictional balances, balanced postings, receipts; process-local only."
         }
       ],
       "supportedIntents": [
@@ -52,22 +52,22 @@
         {
           "capabilityId": "casino.blackjack",
           "maturity": "experimental",
-          "evidence": "BlackjackRules.cs and BlackjackSession.cs — deterministic rules and process-local sessions."
+          "evidence": "BlackjackRules.cs and BlackjackSession.cs \\u2014 deterministic rules and process-local sessions."
         },
         {
           "capabilityId": "casino.cashier",
           "maturity": "experimental",
-          "evidence": "CasinoWagerBook.cs — process-local cashier transfers and wager custody/settlement."
+          "evidence": "CasinoWagerBook.cs \\u2014 process-local cashier transfers and wager custody/settlement."
         },
         {
           "capabilityId": "casino.slot-rules",
           "maturity": "experimental",
-          "evidence": "SlotMachineRules.cs — deterministic payout rules with injected randomness; no wager orchestration."
+          "evidence": "SlotMachineRules.cs \\u2014 deterministic payout rules with injected randomness; no wager orchestration."
         },
         {
           "capabilityId": "ledger.simulation",
           "maturity": "stable",
-          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+          "evidence": "SimulationLedger.cs \\u2014 typed fictional balances, balanced postings, receipts; process-local only."
         }
       ],
       "supportedIntents": [
@@ -92,12 +92,12 @@
         {
           "capabilityId": "ledger.simulation",
           "maturity": "stable",
-          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+          "evidence": "SimulationLedger.cs \\u2014 typed fictional balances, balanced postings, receipts; process-local only."
         },
         {
           "capabilityId": "market.exchange",
           "maturity": "concept",
-          "evidence": "Economy #20 — deterministic simulated exchange is tracked; order book and trade settlement are not claimed."
+          "evidence": "Economy #20 \\u2014 deterministic simulated exchange is tracked; order book and trade settlement are not claimed."
         }
       ],
       "supportedIntents": [
@@ -120,17 +120,17 @@
         {
           "capabilityId": "commerce.shop-catalog",
           "maturity": "experimental",
-          "evidence": "CreatorShopCatalog.cs — canonical shop/catalog identity and schema-v1 export/import."
+          "evidence": "CreatorShopCatalog.cs \\u2014 canonical shop/catalog identity and schema-v1 export/import."
         },
         {
           "capabilityId": "commerce.simulated-purchases",
           "maturity": "experimental",
-          "evidence": "SimulationPurchaseBook.cs — process-local simulated purchase operations."
+          "evidence": "SimulationPurchaseBook.cs \\u2014 process-local simulated purchase operations."
         },
         {
           "capabilityId": "ledger.simulation",
           "maturity": "stable",
-          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+          "evidence": "SimulationLedger.cs \\u2014 typed fictional balances, balanced postings, receipts; process-local only."
         }
       ],
       "supportedIntents": [
@@ -154,12 +154,12 @@
         {
           "capabilityId": "ledger.simulation",
           "maturity": "stable",
-          "evidence": "SimulationLedger.cs — typed fictional balances, balanced postings, receipts; process-local only."
+          "evidence": "SimulationLedger.cs \\u2014 typed fictional balances, balanced postings, receipts; process-local only."
         },
         {
           "capabilityId": "vault.personal-custody",
           "maturity": "concept",
-          "evidence": "docs/PAGES_EXPERIENCE.md and Economy #42 — private vault/custody is specified; implementation is not claimed."
+          "evidence": "docs/PAGES_EXPERIENCE.md and Economy #42 \\u2014 private vault/custody is specified; implementation is not claimed."
         }
       ],
       "supportedIntents": [
@@ -187,17 +187,17 @@
         {
           "capabilityId": "commerce.shop-catalog",
           "maturity": "experimental",
-          "evidence": "CreatorShopCatalog.cs — canonical shop/catalog identity and schema-v1 export/import."
+          "evidence": "CreatorShopCatalog.cs \\u2014 canonical shop/catalog identity and schema-v1 export/import."
         },
         {
           "capabilityId": "commerce.simulated-purchases",
           "maturity": "experimental",
-          "evidence": "SimulationPurchaseBook.cs — process-local simulated purchase operations."
+          "evidence": "SimulationPurchaseBook.cs \\u2014 process-local simulated purchase operations."
         },
         {
           "capabilityId": "surps.book-semantics",
           "maturity": "concept",
-          "evidence": "SURPS #18 and Economy #33 — living-book consumer collaboration is specified; Economy does not own SURPS rules."
+          "evidence": "SURPS #18 and Economy #33 \\u2014 living-book consumer collaboration is specified; Economy does not own SURPS rules."
         }
       ],
       "supportedIntents": [
