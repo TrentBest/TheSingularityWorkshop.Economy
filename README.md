@@ -26,6 +26,7 @@ A .NET 10 test project and CI workflow now exercise the library, tests, and pack
 ## Start here
 
 - [Documentation index](DOCUMENTATION_INDEX.md)
+- [Economy Pages experience](docs/PAGES_EXPERIENCE.md) — the Exchange District, visitor journey, SURPS Shop collaboration, and publication boundaries.
 - [Economy architecture and ownership](ECONOMY_ARCHITECTURE.md)
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md)
 - [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md)
