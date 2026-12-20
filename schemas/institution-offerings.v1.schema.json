@@ -39,7 +39,7 @@
               "required": ["capabilityId", "maturity", "evidence"],
               "properties": {
                 "capabilityId": { "type": "string", "minLength": 1 },
-                "maturity": { "enum": ["concept", "specified", "experimental", "stable", "deprecated"] },
+                "maturity": { "enum": ["concept", "experimental", "preview", "stable"] },
                 "evidence": { "type": "string", "minLength": 1 }
               }
             }
