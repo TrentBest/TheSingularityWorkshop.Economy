@@ -30,6 +30,29 @@ classDiagram
         +CapabilityMaturity Maturity
         +string Evidence
     }
+
+    class InstitutionOfferingCatalogExport {
+        +int SchemaVersion
+        +string Provider
+        +string ProviderRevision
+        +IReadOnlyList~InstitutionOfferingExport~ Offerings
+        +Create(catalog, providerRevision) InstitutionOfferingCatalogExport
+        +ToJson() string
+    }
+    class InstitutionOfferingExport {
+        +string Id
+        +int Revision
+        +string Name
+        +string Kind
+        +string Maturity
+        +InstitutionOfferingProvenanceExport Provenance
+        +IReadOnlyList~InstitutionEconomicCapabilityExport~ Capabilities
+        +IReadOnlyList~string~ SupportedIntents
+        +IReadOnlyList~string~ AuthorizationRequirements
+    }
+    InstitutionOfferingCatalogExport "1" o-- "*" InstitutionOfferingExport : detached wire snapshot
+    InstitutionOfferingCatalogExport ..> InstitutionOfferingCatalog : exports
+
     class EconomyInstitutionOfferings {
         +CreateWorkshopDistrict() InstitutionOfferingCatalog
     }
@@ -49,3 +72,7 @@ classDiagram
 - **Renderer / Visualize** own spatial manifestation.
 
 The projection is descriptive data. It does not grant access, execute a capability, move value, or imply that a physical building exists.
+
+## Consumer wire contract
+
+The v1 JSON Schema lives at `schemas/institution-offerings.v1.schema.json`. The export is detached from the domain object model, uses camel-case property and enum tokens, and carries both the producing provider revision and each offering's historical evidence revision. Consumers must reject unsupported schema versions.
