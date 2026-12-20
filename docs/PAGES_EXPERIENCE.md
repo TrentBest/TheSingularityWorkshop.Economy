@@ -52,7 +52,7 @@ The same canonical Economy shop/catalog identities should be consumable by SURPS
 Relevant contracts:
 - Economy [#36 — creator-owned merch shops](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36).
 - SURPS [#18 — immersive shop and tabletop destination](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/18).
-- SURPS [#33 — living books and dual adapters](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/33).
+- Economy [#33 — SURPS living books and dual adapters](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/33).
 - Bunnies [visitor journey and cross-experience handoff](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/VISITOR_JOURNEY_AND_CROSS_EXPERIENCE_HANDOFF.md).
 
 ## Economic truth and evidence
