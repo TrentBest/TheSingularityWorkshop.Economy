@@ -69,10 +69,13 @@ public sealed record InstitutionOfferingProvenance
             throw new ArgumentException("Source repository must be an absolute HTTPS URI.", nameof(sourceRepository));
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceArtifact);
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceRevision);
+        var revision = sourceRevision.Trim();
+        if (revision.Length != 40 || revision.Any(character => !Uri.IsHexDigit(character)))
+            throw new ArgumentException("Source revision must be an immutable 40-character Git commit SHA.", nameof(sourceRevision));
 
         SourceRepository = sourceRepository;
         SourceArtifact = sourceArtifact.Trim();
-        SourceRevision = sourceRevision.Trim();
+        SourceRevision = revision.ToLowerInvariant();
     }
 
     public Uri SourceRepository { get; }
