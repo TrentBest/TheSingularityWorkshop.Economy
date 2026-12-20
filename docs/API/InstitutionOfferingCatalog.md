@@ -74,3 +74,26 @@ A `ProfileId` is an identity reference, never an access credential. Economy does
 ## Verification
 
 The contract and reference catalog are covered by `InstitutionOfferingCatalogTests`. CI must pass on the exact commit before treating the implementation as verified.
+
+## Versioned consumer export
+
+City and other consumers should read the detached v1 export rather than deserialize Economy domain objects.
+
+- Wire contract: `InstitutionOfferingCatalogExport`.
+- Schema: [`schemas/institution-offerings.v1.schema.json`](../../schemas/institution-offerings.v1.schema.json).
+- `schemaVersion` is exactly `1`; consumers must reject unknown versions.
+- `providerRevision` is the exact immutable commit that produced the export. The exporter supplies it because a Git commit cannot embed its own SHA without a self-reference.
+- Each offering retains its own source-artifact provenance and pinned `sourceRevision`; that evidence revision is distinct from the export-producing commit.
+- IDs and capability IDs are stable strings. Enum values and property names use camel case.
+- Offerings, capabilities, supported intents, and authorization requirements are emitted in deterministic order.
+- The export contains no balances, account identifiers, inventory, physical placement, visitor identity, or executable behavior.
+
+Example:
+
+```csharp
+var catalog = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+var export = InstitutionOfferingCatalogExport.Create(catalog, providerCommitSha);
+var json = export.ToJson();
+```
+
+The caller must pass the exact 40-character commit SHA corresponding to the source snapshot used to create the export. A mutable branch label is rejected.
