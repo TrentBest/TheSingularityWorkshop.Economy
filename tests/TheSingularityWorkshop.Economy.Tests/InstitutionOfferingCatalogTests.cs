@@ -244,4 +244,18 @@ public sealed class InstitutionOfferingCatalogTests
         Assert.Equal(new[] { "concept", "experimental", "preview", "stable" }, maturityValues);
     }
 
+
+    [Fact]
+    public void CanonicalExportFixtureMatchesTheDeterministicDomainExport()
+    {
+        const string providerRevision = "0a704072e945cb198f87622d401e57ab35d88594";
+        var fixturePath = Path.Combine(AppContext.BaseDirectory, "exports", "institution-offerings.v1.json");
+        var fixture = File.ReadAllText(fixturePath).Trim();
+        var generated = InstitutionOfferingCatalogExport
+            .Create(EconomyInstitutionOfferings.CreateWorkshopDistrict(), providerRevision)
+            .ToJson();
+
+        Assert.Equal(fixture, generated);
+    }
+
 }
