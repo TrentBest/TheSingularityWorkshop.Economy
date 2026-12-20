@@ -190,4 +190,34 @@ public sealed class InstitutionOfferingCatalogTests
         Assert.Contains("\"institution.personal-vault\"", firstJson);
         Assert.Contains("\"durableHostPersistence\"", firstJson);
     }
+
+    [Fact]
+    public void VersionedExportIsDeterministicAndCarriesProviderAndEvidenceRevisions()
+    {
+        const string providerRevision = "0123456789abcdef0123456789abcdef01234567";
+        var first = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+        var reversed = new InstitutionOfferingCatalog(first.Offerings.Reverse());
+
+        var firstJson = InstitutionOfferingCatalogExport.Create(first, providerRevision).ToJson();
+        var reversedJson = InstitutionOfferingCatalogExport.Create(reversed, providerRevision.ToUpperInvariant()).ToJson();
+
+        Assert.Equal(firstJson, reversedJson);
+        Assert.Contains("\"schemaVersion\": 1", firstJson);
+        Assert.Contains("\"providerRevision\": \"0123456789abcdef0123456789abcdef01234567\"", firstJson);
+        Assert.Contains("\"id\": \"institution.personal-vault\"", firstJson);
+        Assert.Contains("\"durableHostPersistence\"", firstJson);
+        Assert.Contains("\"sourceRevision\": \"b57e447aa8f9df270b149a1d7a3519fc27a0e900\"", firstJson);
+    }
+
+    [Fact]
+    public void VersionedExportRejectsMutableOrMalformedProviderRevision()
+    {
+        var catalog = EconomyInstitutionOfferings.CreateWorkshopDistrict();
+
+        Assert.Throws<ArgumentException>(() =>
+            InstitutionOfferingCatalogExport.Create(catalog, "development"));
+        Assert.Throws<ArgumentException>(() =>
+            InstitutionOfferingCatalogExport.Create(catalog, "not-a-commit"));
+    }
+
 }
