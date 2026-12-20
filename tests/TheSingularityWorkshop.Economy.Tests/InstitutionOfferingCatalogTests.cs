@@ -7,7 +7,7 @@ public sealed class InstitutionOfferingCatalogTests
 {
     private static InstitutionOfferingProvenance Provenance(string artifact) =>
         new(new Uri("https://github.com/TrentBest/TheSingularityWorkshop.Economy"),
-            artifact, "development");
+            artifact, "b57e447aa8f9df270b149a1d7a3519fc27a0e900");
 
     private static InstitutionOffering Offering(
         string id = "institution.exchange",
@@ -49,8 +49,22 @@ public sealed class InstitutionOfferingCatalogTests
         Assert.Single(offering.Capabilities);
         Assert.Equal(InstitutionInteractionIntent.InspectOffering, Assert.Single(offering.SupportedIntents));
         Assert.Equal("docs/PAGES_EXPERIENCE.md", offering.Provenance.SourceArtifact);
-        Assert.Equal("development", offering.Provenance.SourceRevision);
+        Assert.Equal("b57e447aa8f9df270b149a1d7a3519fc27a0e900", offering.Provenance.SourceRevision);
         Assert.Equal(2, offering.Revision);
+    }
+
+    [Fact]
+    public void ProvenanceRejectsMutableBranchNamesAndMalformedCommitIds()
+    {
+        var repository = new Uri("https://github.com/TrentBest/TheSingularityWorkshop.Economy");
+
+        Assert.Throws<ArgumentException>(() =>
+            new InstitutionOfferingProvenance(repository, "docs/PAGES_EXPERIENCE.md", "development"));
+        Assert.Throws<ArgumentException>(() =>
+            new InstitutionOfferingProvenance(repository, "docs/PAGES_EXPERIENCE.md", "not-a-commit"));
+        var uppercase = new InstitutionOfferingProvenance(
+            repository, "docs/PAGES_EXPERIENCE.md", "B57E447AA8F9DF270B149A1D7A3519FC27A0E900");
+        Assert.Equal("b57e447aa8f9df270b149a1d7a3519fc27a0e900", uppercase.SourceRevision);
     }
 
     [Fact]
