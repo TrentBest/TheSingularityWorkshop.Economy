@@ -19,5 +19,6 @@
   <ItemGroup>
     <ProjectReference Include="../../TheSingularityWorkshop.Economy.csproj" />
     <None Include="../../schemas/institution-offerings.v1.schema.json" Link="schemas/institution-offerings.v1.schema.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../exports/institution-offerings.v1.json" Link="exports/institution-offerings.v1.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
