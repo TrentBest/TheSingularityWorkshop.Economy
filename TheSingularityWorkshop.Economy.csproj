@@ -24,5 +24,6 @@
     <None Update="DOCUMENTATION_INDEX.md" Pack="true" PackagePath="/" />
     <None Update="ECONOMY_ARCHITECTURE.md" Pack="true" PackagePath="/" />
     <None Update="docs/**/*" Pack="true" PackagePath="%(Identity)" />
+    <None Update="schemas/**/*" Pack="true" PackagePath="%(Identity)" />
   </ItemGroup>
 </Project>
