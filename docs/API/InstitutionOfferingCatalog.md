@@ -81,6 +81,7 @@ City and other consumers should read the detached v1 export rather than deserial
 
 - Wire contract: `InstitutionOfferingCatalogExport`.
 - Schema: [`schemas/institution-offerings.v1.schema.json`](../../schemas/institution-offerings.v1.schema.json).
+- Canonical export snapshot: [`exports/institution-offerings.v1.json`](../../exports/institution-offerings.v1.json), pinned to the exact exporter/catalog commit in `providerRevision` and checked byte-for-byte against `ToJson()` in tests.
 - `schemaVersion` is exactly `1`; consumers must reject unknown versions.
 - `providerRevision` is the exact immutable commit that produced the export. The exporter supplies it because a Git commit cannot embed its own SHA without a self-reference.
 - Each offering retains its own source-artifact provenance and pinned `sourceRevision`; that evidence revision is distinct from the export-producing commit.
