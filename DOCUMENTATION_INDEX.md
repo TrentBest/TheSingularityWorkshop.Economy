@@ -11,6 +11,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
 - [Slot machine API](docs/API/SlotMachineRules.md) and [UML](docs/UML/SlotMachineRulesUML.md).
 - [Simulation issuance API](docs/API/SimulationIssuanceBook.md) and [UML](docs/UML/SimulationIssuanceBookUML.md).
+- [Institution offering catalog API](docs/API/InstitutionOfferingCatalog.md) and [UML](docs/UML/InstitutionOfferingCatalogUML.md) — source-backed Exchange, Casino, Bank, Market Hall, SURPS Shop, and Personal Vault projections for City consumers.
 - [Creator shop catalog contract](docs/CREATOR_SHOP_CATALOG_CONTRACT.md) — canonical shop/product catalog and consumer boundaries.
 - [Production and market scenario](docs/MARKET_PRODUCTION_SCENARIO.md) — deterministic production-to-purchase teaching scenario.
 
@@ -49,6 +50,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [#22 — composable capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/22)
 - [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
 - [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
+- [#43 — City-consumable institution and venue offerings](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/43)
 - [#42 — profile-owned personal vaults and auditable treasure custody](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/42)
 
 ## Pages maturity
