@@ -100,6 +100,7 @@ public sealed record VisitorCollectibleSaleReceipt(
 public sealed class VisitorCollectibleMarket
 {
     private readonly object _sync = new();
+    private readonly SimulationLedger _ledger;
     private readonly SimulationPurchaseBook _purchases;
     private readonly Guid _marketAccountId;
     private readonly EconomyEntityId _marketplace;
@@ -122,6 +123,7 @@ public sealed class VisitorCollectibleMarket
 
         ledger.ValidateAccountOwner(marketAccountId, marketplace);
         ledger.ValidateAccountCurrency(marketAccountId, currencyId);
+        _ledger = ledger;
         _purchases = new SimulationPurchaseBook(ledger);
         _marketAccountId = marketAccountId;
         _marketplace = marketplace;
@@ -157,6 +159,7 @@ public sealed class VisitorCollectibleMarket
             if (_awardIds.Contains(provenance.AwardId))
                 throw new InvalidOperationException($"Collectible award {provenance.AwardId} has already been listed.");
 
+            _ledger.ValidateAccountCurrency(sellerAccountId, CurrencyId);
             _purchases.RegisterListing(item, sellerAccountId, askingPrice, openingQuantity: 1);
             _listings.Add(item.Id, new Listing(item, provenance));
             _awardIds.Add(provenance.AwardId);
