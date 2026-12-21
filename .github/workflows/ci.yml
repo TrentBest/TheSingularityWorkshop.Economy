@@ -47,3 +47,4 @@ jobs:
           unzip -l "$package" | grep -F 'docs/PAGES_EXPERIENCE.md'
           unzip -l "$package" | grep -F 'schemas/institution-offerings.v1.schema.json'
           unzip -l "$package" | grep -F 'exports/institution-offerings.v1.json'
+          unzip -l "$package" | grep -F 'docs/INFORMAL_AND_SHADOW_MARKETS.md'
