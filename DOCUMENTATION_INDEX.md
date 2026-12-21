@@ -7,6 +7,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [README](README.md) — purpose, build target, and entry points.
 - [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
+- [Visitor collectible market API](docs/API/VisitorCollectibleMarket.md) — host-validated collectible provenance and one-time sale through the canonical simulated ledger.
 - [Pages experience contract](docs/PAGES_EXPERIENCE.md) — Exchange, Bank, Casino, Market Hall, SURPS Shop, visitor journey, and publication boundaries.
 - [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
 - [Slot machine API](docs/API/SlotMachineRules.md) and [UML](docs/UML/SlotMachineRulesUML.md).
@@ -20,6 +21,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [Market production scenario API](docs/API/MarketProductionScenario.md)
 - [Slot machine rules](docs/API/SlotMachineRules.md)
 - [Simulation issuance](docs/API/SimulationIssuanceBook.md)
+- [Visitor collectible market](docs/API/VisitorCollectibleMarket.md)
 
 ## UML
 
@@ -38,6 +40,7 @@ This index distinguishes source-backed capabilities from architectural direction
 | Slot-machine outcomes | SlotMachineRules.cs — deterministic payout rules; wager orchestration and visual host integration remain separate |
 | Policy-governed issuance | SimulationIssuanceBook.cs — explicit policy identity, per-operation and optional cumulative caps, idempotent ledger issuance |
 | Simulated purchases | SimulationPurchaseBook.cs |
+| Visitor collectible sales | VisitorCollectibleMarket.cs — host-validated provenance, one-item listing, idempotent market buyback |
 | Currency model definitions/runtime | CurrencyModelDefinition.cs, CurrencyModelRuntime.cs |
 | Production | Production.cs |
 | Project finance | ProjectFinance.cs, ProjectFinanceBook.cs |
@@ -51,6 +54,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
 - [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
 - [#43 — City-consumable institution and venue offerings](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/43)
+- [#44 — visitor-earned collectible to market sale to City spending](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/44)
 - [#42 — profile-owned personal vaults and auditable treasure custody](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/42)
 
 ## Pages maturity
