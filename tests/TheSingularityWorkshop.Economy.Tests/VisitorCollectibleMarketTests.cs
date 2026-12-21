@@ -5,6 +5,7 @@ namespace TheSingularityWorkshop.Economy.Tests;
 
 public sealed class VisitorCollectibleMarketTests
 {
+    private const string BunniesRevision = "f3d9d0f3baacf0b3771476627bc9d69ab276a846";
     private static readonly SimulatedCurrency Currency =
         new(new SimulatedCurrencyId(Guid.Parse("81000000-0000-0000-0000-000000000001")),
             "Singularity Simulation Credit", "SSC", 2);
@@ -15,7 +16,7 @@ public sealed class VisitorCollectibleMarketTests
         CommerceItem Item,
         Guid MarketAccountId,
         Guid SellerAccountId,
-        Guid AwardId);
+        string AwardId);
 
     private static Fixture Create(decimal marketOpeningBalance = 100m)
     {
@@ -35,10 +36,14 @@ public sealed class VisitorCollectibleMarketTests
             seller, "Lucky Warren Token", new Money(12.5m, "SSC"),
             kind: CommerceProductKind.Physical,
             catalogState: CommerceCatalogEntryState.Active);
-        var awardId = Guid.Parse("86000000-0000-0000-0000-000000000001");
+        const string awardId = "rabbit-foot:field-station-alpha:1";
         var provenance = new VisitorCollectibleProvenance(
-            awardId, "singularity-bunnies", "return-visit-keepsake",
-            "0123456789abcdef0123456789abcdef01234567", DateTimeOffset.UnixEpoch.AddHours(1));
+            awardId, "singularity-bunnies", "return-visit-rabbit-conversion",
+            BunniesRevision, DateTimeOffset.UnixEpoch.AddHours(1),
+            sourceInstanceId: "field-station-alpha",
+            sourceEntityId: "1",
+            sourceWorldRevision: 1,
+            sourceSimulationTick: 42);
         var market = new VisitorCollectibleMarket(ledger, marketAccount, marketplace, Currency.Id);
         market.RegisterCollectible(item, sellerAccount, new SimulatedAmount(12.5m, Currency.Id), provenance);
         return new Fixture(ledger, market, item, marketAccount, sellerAccount, awardId);
@@ -56,6 +61,11 @@ public sealed class VisitorCollectibleMarketTests
         Assert.Equal("Lucky Warren Token", receipt.ItemName);
         Assert.Equal(fixture.AwardId, receipt.Provenance.AwardId);
         Assert.Equal("singularity-bunnies", receipt.Provenance.SourceExperienceKey);
+        Assert.Equal("field-station-alpha", receipt.Provenance.SourceInstanceId);
+        Assert.Equal("1", receipt.Provenance.SourceEntityId);
+        Assert.Equal(1, receipt.Provenance.SourceWorldRevision);
+        Assert.Equal(42, receipt.Provenance.SourceSimulationTick);
+        Assert.Equal(BunniesRevision, receipt.Provenance.SourceRevision);
         Assert.Equal(12.5m, receipt.Purchase.Total.Value);
         Assert.Equal(SimulationLedgerOperationKind.Transfer, receipt.LedgerReceipt.Kind);
         Assert.Equal(87.5m, fixture.Ledger.GetBalance(fixture.MarketAccountId));
@@ -104,8 +114,8 @@ public sealed class VisitorCollectibleMarketTests
             kind: CommerceProductKind.Physical,
             catalogState: CommerceCatalogEntryState.Active);
         var provenance = new VisitorCollectibleProvenance(
-            fixture.AwardId, "singularity-bunnies", "return-visit-keepsake",
-            "0123456789abcdef0123456789abcdef01234567", DateTimeOffset.UnixEpoch);
+            fixture.AwardId, "singularity-bunnies", "return-visit-rabbit-conversion",
+            BunniesRevision, DateTimeOffset.UnixEpoch);
 
         Assert.Throws<InvalidOperationException>(() => fixture.Market.RegisterCollectible(
             duplicate, fixture.SellerAccountId, new SimulatedAmount(12.5m, Currency.Id), provenance));
@@ -128,9 +138,9 @@ public sealed class VisitorCollectibleMarketTests
             kind: CommerceProductKind.Physical,
             catalogState: CommerceCatalogEntryState.Active);
         var provenance = new VisitorCollectibleProvenance(
-            Guid.Parse("86000000-0000-0000-0000-000000000002"),
-            "singularity-bunnies", "return-visit-keepsake",
-            "0123456789abcdef0123456789abcdef01234567", DateTimeOffset.UnixEpoch);
+            "rabbit-foot:field-station-alpha:2",
+            "singularity-bunnies", "return-visit-rabbit-conversion",
+            BunniesRevision, DateTimeOffset.UnixEpoch);
 
         Assert.Throws<InvalidOperationException>(() => fixture.Market.RegisterCollectible(
             otherItem, wrongOwnerAccount, new SimulatedAmount(12.5m, Currency.Id), provenance));
@@ -140,7 +150,21 @@ public sealed class VisitorCollectibleMarketTests
     public void SourceRevisionMustBeAnImmutableFullCommitSha()
     {
         Assert.Throws<ArgumentException>(() => new VisitorCollectibleProvenance(
-            Guid.Parse("86000000-0000-0000-0000-000000000003"),
-            "singularity-bunnies", "return-visit-keepsake", "development", DateTimeOffset.UnixEpoch));
+            "rabbit-foot:field-station-alpha:3",
+            "singularity-bunnies", "return-visit-rabbit-conversion", "development", DateTimeOffset.UnixEpoch));
+    }
+
+    [Fact]
+    public void WorldProvenanceMustBeCompleteAndNonNegative()
+    {
+        Assert.Throws<ArgumentException>(() => new VisitorCollectibleProvenance(
+            "rabbit-foot:field-station-alpha:4",
+            "singularity-bunnies", "return-visit-rabbit-conversion", BunniesRevision, DateTimeOffset.UnixEpoch,
+            sourceInstanceId: "field-station-alpha", sourceEntityId: "4"));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new VisitorCollectibleProvenance(
+            "rabbit-foot:field-station-alpha:5",
+            "singularity-bunnies", "return-visit-rabbit-conversion", BunniesRevision, DateTimeOffset.UnixEpoch,
+            sourceInstanceId: "field-station-alpha", sourceEntityId: "5",
+            sourceWorldRevision: -1, sourceSimulationTick: 0));
     }
 }

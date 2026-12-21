@@ -1,40 +1,68 @@
 namespace TheSingularityWorkshop.Economy;
 
 /// <summary>
-/// Identifies a host-validated collectible award. The revision pins the source activity
-/// definition; AwardId identifies one award event without exposing a visitor identity.
+/// Identifies a host-validated collectible award. SourceRevision pins the source repository
+/// snapshot; optional world/entity fields preserve domain-event provenance without storing a
+/// visitor-session identifier.
 /// </summary>
 public sealed record VisitorCollectibleProvenance
 {
     public VisitorCollectibleProvenance(
-        Guid awardId,
+        string awardId,
         string sourceExperienceKey,
         string activityKey,
         string sourceRevision,
-        DateTimeOffset awardedAt)
+        DateTimeOffset awardedAt,
+        string? sourceInstanceId = null,
+        string? sourceEntityId = null,
+        long? sourceWorldRevision = null,
+        long? sourceSimulationTick = null)
     {
-        if (awardId == Guid.Empty)
-            throw new ArgumentException("A collectible award identifier is required.", nameof(awardId));
+        ArgumentException.ThrowIfNullOrWhiteSpace(awardId);
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceExperienceKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(activityKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceRevision);
+
+        var normalizedAwardId = awardId.Trim();
+        if (normalizedAwardId.Length > 256 || normalizedAwardId.Any(char.IsControl))
+            throw new ArgumentException("A collectible award identifier must be at most 256 printable characters.", nameof(awardId));
 
         var normalizedRevision = sourceRevision.Trim().ToLowerInvariant();
         if (normalizedRevision.Length != 40 || normalizedRevision.Any(character => !Uri.IsHexDigit(character)))
             throw new ArgumentException("The source revision must be a full 40-character Git commit SHA.", nameof(sourceRevision));
 
-        AwardId = awardId;
+        var hasWorldProvenance = sourceInstanceId is not null || sourceEntityId is not null
+            || sourceWorldRevision is not null || sourceSimulationTick is not null;
+        if (hasWorldProvenance)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(sourceInstanceId);
+            ArgumentException.ThrowIfNullOrWhiteSpace(sourceEntityId);
+            if (sourceWorldRevision is null || sourceSimulationTick is null)
+                throw new ArgumentException("World provenance requires both a world revision and simulation tick.");
+            if (sourceWorldRevision < 0 || sourceSimulationTick < 0)
+                throw new ArgumentOutOfRangeException(nameof(sourceWorldRevision), "World revision and simulation tick cannot be negative.");
+        }
+
+        AwardId = normalizedAwardId;
         SourceExperienceKey = NormalizeKey(sourceExperienceKey, nameof(sourceExperienceKey));
         ActivityKey = NormalizeKey(activityKey, nameof(activityKey));
         SourceRevision = normalizedRevision;
         AwardedAt = awardedAt;
+        SourceInstanceId = sourceInstanceId?.Trim();
+        SourceEntityId = sourceEntityId?.Trim();
+        SourceWorldRevision = sourceWorldRevision;
+        SourceSimulationTick = sourceSimulationTick;
     }
 
-    public Guid AwardId { get; }
+    public string AwardId { get; }
     public string SourceExperienceKey { get; }
     public string ActivityKey { get; }
     public string SourceRevision { get; }
     public DateTimeOffset AwardedAt { get; }
+    public string? SourceInstanceId { get; }
+    public string? SourceEntityId { get; }
+    public long? SourceWorldRevision { get; }
+    public long? SourceSimulationTick { get; }
 
     private static string NormalizeKey(string value, string parameterName)
     {
@@ -76,7 +104,7 @@ public sealed class VisitorCollectibleMarket
     private readonly Guid _marketAccountId;
     private readonly EconomyEntityId _marketplace;
     private readonly Dictionary<CommerceItemId, Listing> _listings = new();
-    private readonly HashSet<Guid> _awardIds = new();
+    private readonly HashSet<string> _awardIds = new(StringComparer.Ordinal);
 
     public VisitorCollectibleMarket(
         SimulationLedger ledger,

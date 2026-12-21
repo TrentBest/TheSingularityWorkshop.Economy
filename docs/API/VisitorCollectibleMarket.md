@@ -15,10 +15,20 @@ A browser-local visit count may reveal an invitation. It must not authorize an a
 ## Contract
 
 `VisitorCollectibleProvenance` records:
-- A unique award-event ID (not a visitor identity).
+- A stable award-event ID (the Bunnies conversion's `CollectibleId` is suitable); it is not a visitor identity.
 - Stable source Experience and activity keys.
 - The full immutable 40-character source commit SHA.
 - The award timestamp.
+- Optional source instance/entity IDs, world revision, and simulation tick. These preserve Bunnies' world-event provenance without copying its visitor-session identifier into Economy.
+
+For the current Bunnies conversion shape, the host maps:
+- `CollectibleId` → `AwardId`
+- `WorldId` → `SourceInstanceId`
+- `SourceRabbitId` → `SourceEntityId`
+- `SourceWorldRevision` and `SourceSimulationTick` → their matching provenance fields
+- The Bunnies source repository's immutable commit SHA → `SourceRevision`
+
+The host separately resolves the authorized visitor session to an Economy seller entity and registered account. Do not copy `OwnerVisitorId` into the economic provenance record.
 
 `VisitorCollectibleMarket` is configured with an existing `SimulationLedger`, a registered marketplace account, marketplace owner identity, and one simulated currency. The market account must belong to that marketplace and use the configured currency.
 
@@ -43,4 +53,4 @@ The market registers exactly one unit through the existing `SimulationPurchaseBo
 
 The ledger and purchase book are process-local and volatile. This API does not provide durable inventory custody, cross-process idempotency, distributed transactions, user authentication, profiles, or cross-device continuity. It does not create a second wallet or ledger. A host must reconcile physical custody with the sale through its own trusted inventory boundary; Economy's sale receipt alone does not move a 3D object or prove that pickup occurred.
 
-The first fictional keepsake may be named **Lucky Warren Token**. It is a folklore-inspired token, not a rabbit body part or an animal-harvesting mechanic.
+The first fictional keepsake may be named **Lucky Warren Token** or **Rabbit's Foot** in the scene. It is a simulated collectible, not a real-world animal product or redeemable asset.
