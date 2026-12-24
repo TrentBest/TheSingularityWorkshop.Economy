@@ -7,6 +7,7 @@ This index distinguishes source-backed capabilities from architectural direction
 - [README](README.md) — purpose, build target, and entry points.
 - [Economy architecture](ECONOMY_ARCHITECTURE.md) — domain ownership, implemented foundations, and gaps.
 - [Visitor-discovered economic experiences](docs/VISITOR_DISCOVERED_ECONOMIC_EXPERIENCES.md) — cross-experience activity composition, experimental issuance, and economic integrity.
+- [Employment and wage settlement API](docs/API/Employment.md) — host-authorized work completion settled through the canonical simulated ledger.
 - [Visitor collectible market API](docs/API/VisitorCollectibleMarket.md) — host-validated collectible provenance and one-time sale through the canonical simulated ledger.
 - [Pages experience contract](docs/PAGES_EXPERIENCE.md) — Exchange, Bank, Casino, Market Hall, SURPS Shop, visitor journey, and publication boundaries.
 - [Pages experience brief](docs/PAGES_EXPERIENCE_BRIEF.md) — the immersive Exchange District and casino destination.
@@ -19,6 +20,7 @@ This index distinguishes source-backed capabilities from architectural direction
 
 ## API documentation
 
+- [Employment and wage settlement](docs/API/Employment.md)
 - [Market production scenario API](docs/API/MarketProductionScenario.md)
 - [Slot machine rules](docs/API/SlotMachineRules.md)
 - [Simulation issuance](docs/API/SimulationIssuanceBook.md)
@@ -35,6 +37,7 @@ This index distinguishes source-backed capabilities from architectural direction
 | Domain | Source |
 |---|---|
 | Simulated currency and ledger | SimulationLedger.cs |
+| Employment agreements and wage settlement | Employment.cs |
 | Casino cashier and wager settlement | CasinoWagerBook.cs |
 | Blackjack rules and session | BlackjackRules.cs, BlackjackSession.cs |
 | Dice generation and rules | Dice.cs, DiceRules.cs |
@@ -52,6 +55,7 @@ This index distinguishes source-backed capabilities from architectural direction
 
 - [#14 — authoritative Singularity currency and casino simulation](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/14)
 - [#22 — composable capability catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/22)
+- [#23 — employment, property ownership, and the shared City progression loop](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/23)
 - [#26 — dice activity](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/26)
 - [#40 — composable casino activities and visitor-discovered economy](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/40)
 - [#43 — City-consumable institution and venue offerings](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/43)
