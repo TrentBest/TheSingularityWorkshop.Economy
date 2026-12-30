@@ -22,6 +22,9 @@ Economy core must not depend on CreatorNetwork, Experiences, WebPage, host UI, p
 | `CommerceVariant` | Selectable configuration such as size/color/edition | Stable variant `Guid` within its parent product |
 | `CommerceMediaReference` | Pointer to creator-supplied media | Metadata only; does not store or deliver bytes |
 | `MarketplaceOffer` | Immutable reference connecting a canonical item to a marketplace identity and creation time | Descriptive record, not an offer lifecycle |
+| `CommerceOffer` | Seller's offer snapshot for a product or one of its variants | Independent offer ID, optional positive quote, explicit offer state; does not own stock or settlement |
+
+`CommerceOffer` is the first explicit offer-lifecycle primitive. Its optional `Money` quote distinguishes “not configured” from a zero-price offer. Only an `Available` offer with a positive quote reports `IsPurchasable`; this is seller intent, not a stock guarantee or completed transaction. Variant selection is validated against the referenced product. Stock, reservations, purchase settlement, receipts, and custody remain separate authorities. The current schema-v1 `CreatorShopCatalog` export does not yet serialize `CommerceOffer` records, so this addition does not silently change the existing catalog wire format.
 | `CreatorShopCatalog` | Deterministic schema-v1 catalog serialization | Export/import preserves canonical IDs; conflicting content for an existing shop ID is rejected |
 
 Sources: [Commerce.cs](../Commerce.cs), [EconomyShop.cs](../EconomyShop.cs), [CreatorShopCatalog.cs](../CreatorShopCatalog.cs), and [CreatorShopCatalogEditor.cs](../CreatorShopCatalogEditor.cs).
